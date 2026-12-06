@@ -31,7 +31,7 @@ export default function SkillsWorkbench() {
         <span className={styles.selectionLine} aria-hidden="true" />
       </div>
 
-      <div className={styles.panels}>
+      <div className={styles.panels} data-tone="dark">
         {story.toolkit.map((discipline, index) => <div key={discipline.id} id={`skill-panel-${discipline.id}`} data-discipline={discipline.id} className={styles.panel} role="region" aria-labelledby={`skill-title-${discipline.id}`} tabIndex={0}>
           <div className={styles.story}>
             <div className={styles.panelTop}><span className={styles.eyebrow}>In my toolkit / {discipline.name}</span><span className={styles.index} aria-hidden="true">0{index + 1}<span>/</span></span></div>
@@ -47,6 +47,7 @@ export default function SkillsWorkbench() {
           <figure className={styles.diagram}>
             <figcaption><span className={styles.eyebrow}>A system, sketched</span><span className={styles.diagramName}>{discipline.diagram}</span></figcaption>
             <div className={styles.circuit}>
+              <span className={styles.packetGlow} aria-hidden="true"><i /></span>
               <svg className={styles.wires} viewBox="0 0 400 244" preserveAspectRatio="none" aria-hidden="true"><path d="M104 51H296V193H104" className={styles.baseWire} /><path d="M104 51H296V193H104" pathLength="100" className={styles.signal} /><path d="m190 46 7 5-7 5m101 60 5 7 5-7m-91 72-7 5 7 5" className={styles.arrows} /></svg>
               <ol className={styles.nodes}>{discipline.flow.map((step, stepIndex) => <li key={step} style={{ '--node-index': stepIndex } as CSSProperties}><span>0{stepIndex + 1}</span><strong>{step}</strong><i className={styles.nodeLight} aria-hidden="true" /></li>)}</ol>
               <span className={styles.circuitNote} aria-hidden="true">{discipline.diagramNote}</span>

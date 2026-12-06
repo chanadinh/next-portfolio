@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowUpRight, Flag } from 'lucide-react';
@@ -20,10 +21,13 @@ export default function Portfolio() {
     <a className={styles.skipLink} href="#main-content">Skip to content</a>
     <PortfolioHeader controls={<MotionToggle />} />
     <main id="main-content">
-      <section className={styles.hero} aria-labelledby="portfolio-name" data-motion-zone>
+      <section className={styles.hero} aria-labelledby="portfolio-name" data-motion-zone data-tone="dark">
         <div className={styles.container}>
           <div className={styles.heroTop}><span className={styles.label}>AI / Software / Cybersecurity</span><span className={styles.label}>Independent mind. Collaborative work.</span></div>
+          <div className={styles.nameStage}>
+          <div className={styles.startGantry} aria-hidden="true">{[0, 1, 2, 3, 4].map(light => <span className={styles.gantryPod} key={light} style={{ '--light': light } as CSSProperties}><i /><i /></span>)}</div>
           <h1 id="portfolio-name" className={styles.heroName} aria-label="Chan Dinh"><span className={styles.nameWord} aria-hidden="true">CHAN</span>{' '}<span className={styles.nameWord} aria-hidden="true">DINH</span><span className={styles.nameDot} aria-hidden="true">.</span></h1>
+          </div>
           <div className={styles.heroMain}>
             <div className={styles.heroNarrative}><p className={styles.overline}>The person behind the projects</p><h2 className={styles.heroHeading}>Driven by<br /><em>curiosity.</em></h2><p className={styles.heroCopy}>{story.introduction}</p>
               <div className={styles.actions}><a href="#work" className={styles.solidButton}>Explore my work <ArrowUpRight size={18} aria-hidden="true" /></a><a href="#story" className={styles.plainLink}>Read the story <ArrowDown size={17} aria-hidden="true" /></a></div>
@@ -40,14 +44,14 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="story" className={`${styles.lightSection} ${styles.section}`} aria-labelledby="foundation-title">
+      <section id="story" className={`${styles.lightSection} ${styles.section}`} aria-labelledby="foundation-title" data-tone="light" data-sector="1">
         <div className={styles.container}><Chapter number="01">Understand it. Then explain it.</Chapter><div className={styles.foundation}>
           <h2 id="foundation-title" className={styles.sectionHeading} data-reveal="left">Before the code,<br />there’s a <em>question.</em></h2>
           <div className={styles.prose} data-reveal="right">{story.foundation.map(paragraph => <p key={paragraph}>{paragraph}</p>)}<div className={styles.foundationDates}><span>2024–25 / Mathematical data annotation</span><span>2025 / Mathematics tutoring</span><span>Now / Computer Science at UCF</span></div></div>
         </div></div>
       </section>
 
-      <section id="experience" className={`${styles.darkSection} ${styles.section}`} aria-labelledby="experience-title">
+      <section id="experience" className={`${styles.darkSection} ${styles.section}`} aria-labelledby="experience-title" data-tone="dark" data-sector="2">
         <div className={styles.container}><Chapter number="02">Build for the people doing the work.</Chapter>
           <div className={styles.sectionIntro} data-reveal><h2 id="experience-title" className={styles.sectionHeading}>The theory meets<br /><em>the real world.</em></h2><p>At Siemens Energy, my work has grown from finding information with AI to building tools for cybersecurity workflows.</p></div>
           <div className={styles.experienceList}>{story.experience.map((item, index) => <article className={styles.experience} key={item.role} data-reveal>
@@ -58,7 +62,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="work" className={`${styles.lightSection} ${styles.section}`} aria-labelledby="work-title">
+      <section id="work" className={`${styles.lightSection} ${styles.section}`} aria-labelledby="work-title" data-tone="light" data-sector="3">
         <div className={styles.container}><Chapter number="03">Put it in people’s hands.</Chapter><div className={styles.sectionIntro} data-reveal><h2 id="work-title" className={styles.sectionHeading}>Made to work.<br /><em>Made to be used.</em></h2><p>Alongside my internship work, I build projects that connect people, interfaces, and the systems behind them.</p></div>
           <div className={styles.projectStories}>{story.projects.map(project => <article id={project.id} className={styles.projectStory} key={project.id}>
             <figure className={styles.projectVisual} data-reveal="image">
@@ -76,14 +80,14 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="off-duty" className={`${styles.racingSection} ${styles.section}`} aria-labelledby="racing-title" data-motion-zone>
+      <section id="off-duty" className={`${styles.racingSection} ${styles.section}`} aria-labelledby="racing-title" data-motion-zone data-tone="light" data-sector="4">
         <div className={styles.container}><Chapter number="04">There’s a person behind all of this.</Chapter><div className={styles.racingLayout}>
           <div className={styles.racingPoster} aria-hidden="true" data-reveal="left"><div className={styles.startLights}><i /><i /><i /><i /><i /></div><span>OFF<br />DUTY<span className={styles.racingSlash}>/</span></span><div className={styles.checkered} /><small>RACING. ENGINEERING. STRATEGY. PEOPLE.</small></div>
           <div className={styles.racingCopy} data-reveal="right"><Flag size={28} aria-hidden="true" /><h2 id="racing-title">Formula 1.<br /><em>All of it.</em></h2><p>{portfolio.offTheClock.description}</p><a className={styles.plainLink} href={`mailto:${portfolio.email}?subject=${encodeURIComponent('Let’s talk F1')}`}>Talk F1 with me <ArrowUpRight size={17} aria-hidden="true" /></a></div>
         </div></div>
       </section>
 
-      <section id="contact" className={`${styles.darkSection} ${styles.section} ${styles.contactSection}`} aria-labelledby="contact-title">
+      <section id="contact" className={`${styles.darkSection} ${styles.section} ${styles.contactSection}`} aria-labelledby="contact-title" data-tone="dark">
         <div className={styles.container}><p className={styles.label}>The next chapter</p><div className={styles.contactGrid}><div data-reveal="left"><h2 id="contact-title" className={styles.sectionHeading}>What should<br />we <em>build next?</em></h2><p>Have an AI, software, or cybersecurity problem to work on? I’d like to hear about it.</p><a className={styles.emailLink} href={`mailto:${portfolio.email}`}>{portfolio.email}<ArrowUpRight size={18} aria-hidden="true" /></a><div className={styles.socialLinks}><a href="https://github.com/chanadinh" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="/linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="/resume" target="_blank" rel="noopener noreferrer">Résumé ↗</a></div></div><ContactForm /></div></div>
       </section>
     </main>

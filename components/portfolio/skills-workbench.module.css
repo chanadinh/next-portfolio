@@ -55,7 +55,7 @@
 .wires{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#ff6248;stroke-width:1.2;vector-effect:non-scaling-stroke}
 .arrows{stroke-linecap:square}
 .nodes{position:relative;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:102px 102px;gap:40px 40px;margin:0;padding:0}
-.nodes li{align-self:center;background:#171b1e;border:1px solid #686c70;min-height:62px;padding:11px 10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.nodes li{align-self:center;background:#171b1e8f;-webkit-backdrop-filter:blur(6px) saturate(150%);backdrop-filter:blur(6px) saturate(150%);border:1px solid #686c70;min-height:62px;padding:11px 10px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .nodes li:nth-child(3){grid-column:2;grid-row:2}.nodes li:nth-child(4){grid-column:1;grid-row:2;border-color:#ff6248}
 .nodes span{font-family:var(--font-label),monospace;font-size:9px;color:#a3a6a9}.nodes strong{font-family:var(--font-label),monospace;font-size:10px;font-weight:400;line-height:1.7;overflow-wrap:anywhere}
 .circuitNote{position:absolute;left:0;top:108px;font-family:var(--font-label),monospace;font-size:9px;letter-spacing:.02em;color:#a3a6a9;background:#101214;padding:5px 7px}
@@ -90,7 +90,7 @@
 .diagram::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 45%,#ff62480d 50%,transparent 55%);transform:translateY(-90%)}
 .diagram figcaption,.circuit,.diagramFoot{position:relative}
 .baseWire{stroke:#ff62484d}.signal{stroke:#ffc2b5;stroke-width:2.8;stroke-linecap:round;stroke-dasharray:6 94;stroke-dashoffset:100;filter:drop-shadow(0 0 3px #ff6248)}
-.nodes li{position:relative;padding-right:22px;transition:border-color .3s,background .3s;box-shadow:0 5px 20px #00000020}
+.nodes li{position:relative;padding-right:22px;transition:border-color .3s,background .3s;box-shadow:0 5px 20px #00000020,inset 0 1px 0 #ffffff14}
 .nodeLight{position:absolute;top:13px;right:10px;width:4px;height:4px;border-radius:50%;background:#686c70}
 .inventory{gap:24px}.toolGroup ul{gap:9px}.toolGroup li{position:relative;isolation:isolate;flex:1 1 115px;min-height:52px;padding:10px;gap:10px;background:#171b1e;border-color:#343b40;overflow:hidden;transform:perspective(600px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .22s ease-out,border-color .3s,box-shadow .3s,background .3s}
 .toolGroup li::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(140px circle at var(--pointer-x,50%) var(--pointer-y,50%),#ff624827,transparent 80%);transition:opacity .3s}
@@ -104,8 +104,8 @@
 :global([data-motion=running]) .diagram{animation:diagramEnter .85s .08s cubic-bezier(.16,1,.3,1) backwards}
 :global([data-motion=running]) .diagram::before{animation:diagramScan 7s linear infinite}
 :global([data-motion=running]) .signal{animation:signalTravel 6s linear infinite}
-:global([data-motion=running]) .nodes li{animation:nodeBreathe 6s calc(var(--node-index)*1.5s) ease-in-out infinite}
-:global([data-motion=running]) .nodeLight{animation:nodeLight 6s calc(var(--node-index)*1.5s) ease-in-out infinite}
+:global([data-motion=running]) .nodes li{animation:nodeBreathe 6s var(--node-delay,0s) ease-in-out infinite}
+:global([data-motion=running]) .nodeLight{animation:nodeLight 6s var(--node-delay,0s) ease-in-out infinite}
 :global([data-motion=running]) .toolGroup h5{animation:skillStoryEnter .55s .12s ease-out backwards}
 :global([data-motion=running]) .toolGroup li{animation:toolEnter .6s calc(.12s + var(--tool-index)*.055s) cubic-bezier(.16,1,.3,1) backwards}
 :global([data-motion=running]) .index{animation:indexEnter .8s cubic-bezier(.16,1,.3,1) backwards}
@@ -116,7 +116,7 @@
 @keyframes diagramEnter{from{opacity:0;transform:translateX(24px) scale(.96)}to{opacity:1;transform:translateX(0) scale(1)}}
 @keyframes diagramScan{to{transform:translateY(90%)}}
 @keyframes signalTravel{to{stroke-dashoffset:0}}
-@keyframes nodeBreathe{0%,32%,100%{border-color:#45494d;background:#171b1e}10%,20%{border-color:#ff806a;background:#25201f}}
+@keyframes nodeBreathe{0%,32%,100%{border-color:#45494d;background:#171b1e8f}10%,20%{border-color:#ff806a;background:#3a1f1a99}}
 @keyframes nodeLight{0%,32%,100%{background:#686c70;box-shadow:none}10%,20%{background:#ff806a;box-shadow:0 0 9px #ff6248}}
 @keyframes toolEnter{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes indexEnter{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
@@ -124,3 +124,17 @@
 @media(max-width:680px){.ribbonGroup{gap:22px;padding-block:14px}.ribbonTool{font-size:11px;gap:9px}.ribbonTool i{margin-left:10px}.explorerTop>span{font-size:9px}.selectionLine{display:none}.selector{border-bottom:1px solid #c9c5be;padding-bottom:14px}.choice[value=ai]:checked~.choices [for=skill-ai],.choice[value=software]:checked~.choices [for=skill-software],.choice[value=security]:checked~.choices [for=skill-security],.choice[value=delivery]:checked~.choices [for=skill-delivery]{border-bottom-color:#a12e20}.toolGroup li{flex-basis:120px}.panels{border-top:3px solid #ff6248}}
 @media(prefers-reduced-motion:reduce){.workbench *,.workbench *::before,.workbench *::after{animation:none!important;transition:none!important}.toolGroup li,.toolGroup li:hover,.toolGroup li:hover .logoTile{transform:none!important}}
 @media(forced-colors:active){.number,.panels,.nodes li{border:1px solid CanvasText}.choice:checked~.choices .number{forced-color-adjust:auto}.signal{stroke:Highlight}.ribbon{mask-image:none}}
+
+/* The diagram's nodes are glass panes over the dotted grid. A glow rides the
+   signal underneath them, and each node lights as the signal reaches it.
+   Arrival times follow the wire: 192 + 142 + 192 units over 6 seconds. */
+.packetGlow{position:absolute;inset:0;pointer-events:none;opacity:0}
+.packetGlow i{position:absolute;left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:radial-gradient(circle,#ff6248b3 0,#ff624840 38%,transparent 70%)}
+:global([data-motion=running]) .packetGlow{animation:glowTravel 6s linear infinite}
+.nodes li:nth-child(1){--node-delay:-.9s}
+.nodes li:nth-child(2){--node-delay:1.29s}
+.nodes li:nth-child(3){--node-delay:2.91s}
+.nodes li:nth-child(4){--node-delay:5.1s}
+@keyframes glowTravel{0%{transform:translate(26%,20.9%);opacity:0}4%{opacity:1}36.5%{transform:translate(74%,20.9%)}63.5%{transform:translate(74%,79.1%)}96%{opacity:1}100%{transform:translate(26%,79.1%);opacity:0}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nodes li{background:#171b1e}}
+@media(forced-colors:active){.packetGlow{display:none}}
