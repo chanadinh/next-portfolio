@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { story } from '../../content/story';
 import SkillLogo from './SkillLogo';
+import GlassSelector from './GlassSelector';
 import { MotionToggle } from './PortfolioMotion';
 import styles from './skills-workbench.module.css';
 
@@ -29,6 +30,7 @@ export default function SkillsWorkbench() {
           <span className={styles.verb}>{discipline.verb}</span>
         </label>)}
         <span className={styles.selectionLine} aria-hidden="true" />
+        <GlassSelector options={story.toolkit.map(({ id, name, verb }) => ({ id, name, verb }))} />
       </div>
 
       <div className={styles.panels} data-tone="dark">

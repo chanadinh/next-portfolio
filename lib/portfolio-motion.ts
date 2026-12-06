@@ -127,7 +127,7 @@ export function mountPortfolioMotion(root: HTMLElement) {
       button.setAttribute('aria-pressed', String(!running));
       button.setAttribute('aria-label', reduce.matches ? 'Animations disabled by your reduced-motion preference' : running ? 'Pause animations' : 'Resume animations');
       const label = button.querySelector('[data-motion-label]');
-      if (label) label.textContent = reduce.matches ? 'Motion off' : running ? 'Pause motion' : 'Play motion';
+      if (label) label.textContent = running ? 'Motion on' : 'Motion off';
     });
     if (!running) {
       endIntro();

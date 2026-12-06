@@ -92,7 +92,7 @@ test('pause is restored, persisted, and keeps all reading content visible', () =
   const { root, button, label, below, saved } = setup({ paused: true });
   assert.equal(root.dataset.motion, 'paused');
   assert.equal(button.hidden, false);
-  assert.equal(label.textContent, 'Play motion');
+  assert.equal(label.textContent, 'Motion off');
   button.dispatchEvent(new Event('click'));
   assert.equal(root.dataset.motion, 'running');
   assert.equal(saved.get('portfolio-motion-paused'), 'false');

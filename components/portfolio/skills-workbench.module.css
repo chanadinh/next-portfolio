@@ -138,3 +138,20 @@
 @keyframes glowTravel{0%{transform:translate(26%,20.9%);opacity:0}4%{opacity:1}36.5%{transform:translate(74%,20.9%)}63.5%{transform:translate(74%,79.1%)}96%{opacity:1}100%{transform:translate(26%,79.1%);opacity:0}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nodes li{background:#171b1e}}
 @media(forced-colors:active){.packetGlow{display:none}}
+
+/* Glass selection lens (GlassSelector). The lens springs to the chosen
+   discipline and refracts a highlighted copy of the options, kept aligned by
+   moving the copy the opposite way. The real labels underneath stay the controls. */
+.glassLens{position:absolute;left:0;top:0;z-index:1;display:block;width:var(--lens-w,0px);height:var(--lens-h,0px);border-radius:22px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(var(--lens-x,0px),var(--lens-y,0px));box-shadow:0 12px 26px #1012141f,0 2px 6px #10121414}
+.glassLens[data-placed=true]{opacity:1}
+.glassLens::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,#ffffff59 0,#ffffff00 30%,#ffffff00 72%,#ffffff26 100%);box-shadow:inset 1.5px 1.5px 0 #ffffffe6,inset -1px -1px 0 #ffffff8c,inset 0 0 0 1px #1012141a}
+.lensContent{position:absolute;inset:0;display:block;overflow:hidden;background:#f9f7f2}
+.lensCopy{position:absolute;left:0;top:0;width:var(--track-w,100%);transform:translate(calc(var(--lens-x,0px) * -1),calc(var(--lens-y,0px) * -1))}
+.lensCopy .number{background:#101214;border-color:#101214;color:#ff806a}
+.lensCopy .discipline{color:#a12e20}
+.lensCopy .connector{background:#a12e20}
+.lensCopy .connector::after{border-color:#a12e20}
+.lensCopy .selector{border-bottom-color:#a12e20}
+.glassLens[data-ready=true],.glassLens[data-ready=true] .lensCopy{transition:transform .75s cubic-bezier(.3,1.25,.5,1);transition-timing-function:linear(0,.084,.268,.479,.671,.825,.934,1.003,1.04,1.053,1.053,1.044,1.033,1.022,1.013,1.006,1.001,.998,.997,.997,1)}
+.choice:focus-visible~.choices .glassLens{outline:2px solid #a12e20;outline-offset:3px}
+@media(forced-colors:active){.glassLens{display:none}}
