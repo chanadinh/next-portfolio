@@ -20,8 +20,8 @@ export default function LoadingScreen({ context = 'portfolio' }: { context?: Loa
       </div>
       <div className={styles.center}>
         <div className={styles.monogram} aria-hidden="true">CD<span>/</span></div>
-        <p className={styles.eyebrow}>Driven by curiosity.</p>
-        <h1 className={styles.title}>The next <span>chapter.</span></h1>
+        <p className={styles.eyebrow}>Chan Dinh</p>
+        <h1 className={styles.title}>One <span>moment.</span></h1>
         <div className={styles.track} aria-hidden="true"><span /></div>
         <p className={styles.status} role="status" aria-live="polite" aria-atomic="true">{status[context]}</p>
       </div>

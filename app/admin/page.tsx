@@ -302,7 +302,7 @@ export default function AdminPage() {
   return (
     <EditorialShell>
       <main id="page-content" className={styles.container}>
-        <PageIntro label="Private workspace / chandinh.dev" title="Portfolio studio.">Give the next chapter a little attention. Curate your work, update your profile, and see who is stopping by.</PageIntro>
+        <PageIntro label="Admin / chandinh.dev" title="Dashboard">Edit projects and profile details, and see site visits.</PageIntro>
         <div className={styles.paper}>
           <div className={styles.workspace}>
             <p>Your story, kept current.</p>

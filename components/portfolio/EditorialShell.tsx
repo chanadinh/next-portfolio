@@ -11,7 +11,7 @@ export default function EditorialShell({ children }: { children: ReactNode }) {
     <a href="#page-content" className={styles.skipLink}>Skip to content</a>
     <PortfolioHeader />
     {children}
-    <footer className={styles.footer}><span>Chan Dinh / Always in progress.</span><Link href="/">Back to the story ↗</Link></footer>
+    <footer className={styles.footer}><span>© Chan Dinh</span><Link href="/">Homepage ↗</Link></footer>
   </div>;
 }
 

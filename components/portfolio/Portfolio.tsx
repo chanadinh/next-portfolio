@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, ArrowUpRight, Flag, Gauge } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Flag, Trophy } from 'lucide-react';
 import { portfolio } from '../../content/portfolio';
 import { story } from '../../content/story';
 import { displayFont, labelFont } from '../../lib/portfolio-fonts';
@@ -17,14 +17,14 @@ function Chapter({ number, children }: { number: string; children: React.ReactNo
   return <p className={styles.chapter} data-reveal><span>{number}</span>{children}</p>;
 }
 
-// Highlights already told elsewhere on the page, pulled up front like a pit board.
+// Three numbers from further down the page, pulled up front like a pit board.
 const pitBoard = [
   { value: '80%+', label: 'less manual analysis time', source: 'RAG platform · Siemens Energy' },
-  { value: '4,600', label: 'requests in a six-hour live event', source: 'Escape Room Game' },
-  { value: 'P1', label: 'Best Personal Project', source: 'Nosu AI Hackathon · Paemon' },
+  { value: '4,600', label: 'requests during a six-hour live event', source: 'Escape Room Game' },
+  { value: 'P1', label: 'Best Personal Project award', source: 'Nosu AI Hackathon · Paemon' },
 ];
 
-// A stylised speed trace for the approach card: straights, braking, corners.
+// A stylised speed trace for the chapter 04 card: straights, braking, corners.
 const speedTrace = 'M0 64 L34 62 L52 24 L118 20 L132 58 L150 66 L176 60 L196 30 L250 26 L264 52 L288 56 L304 34 L332 18 L376 16 L392 44 L420 50';
 
 // An invented circuit, split into four sectors: one for each chapter of the page.
@@ -47,7 +47,6 @@ function Circuit() {
       </g>
     </svg>
     <div className={styles.circuitTop}><span>CD/ Circuit</span><span>Lap 01</span></div>
-    <div className={styles.circuitBottom}><span>Four sectors.<br />One story.</span></div>
   </div>;
 }
 
@@ -58,7 +57,7 @@ export default function Portfolio() {
     <main id="main-content">
       <section className={styles.hero} aria-labelledby="portfolio-name" data-motion-zone>
         <div className={styles.container}>
-          <div className={styles.heroTop}><span>AI / Software / Cybersecurity</span><span>Independent mind. Collaborative work.</span></div>
+          <div className={styles.heroTop}><span>AI / Software / Cybersecurity</span><span>Computer Science at UCF</span></div>
           <div className={styles.nameStage}>
             <div className={styles.startGantry} aria-hidden="true">{[0, 1, 2, 3, 4].map(light => <span className={styles.gantryPod} key={light} style={{ '--light': light } as CSSProperties}><i /><i /></span>)}</div>
             <h1 id="portfolio-name" className={styles.heroName} aria-label="Chan Dinh"><span className={styles.nameWord} aria-hidden="true">CHAN</span>{' '}<span className={styles.nameWord} aria-hidden="true">DINH</span><span className={styles.nameDot} aria-hidden="true">.</span></h1>
@@ -66,10 +65,10 @@ export default function Portfolio() {
           <div className={styles.heroMain}>
             <div className={`${styles.glass} ${styles.heroCard}`}>
               <div className={styles.heroNarrative}>
-                <p className={styles.overline}>The person behind the projects</p>
-                <h2 className={styles.heroHeading}>Driven by <em>curiosity.</em></h2>
+                <p className={styles.overline}>About me</p>
+                <h2 className={styles.heroHeading}>Hi, I’m <em>Chan.</em></h2>
                 <p className={styles.heroCopy}>{story.introduction}</p>
-                <div className={styles.actions}><a href="#work" className={styles.solidButton}>Explore my work <ArrowUpRight size={18} aria-hidden="true" /></a><a href="#story" className={styles.plainLink}>Read the story <ArrowDown size={17} aria-hidden="true" /></a></div>
+                <div className={styles.actions}><a href="#work" className={styles.solidButton}>See my projects <ArrowUpRight size={18} aria-hidden="true" /></a><a href="#story" className={styles.plainLink}>My background <ArrowDown size={17} aria-hidden="true" /></a></div>
               </div>
             </div>
             <figure className={styles.portraitStage} data-reveal="right">
@@ -79,18 +78,18 @@ export default function Portfolio() {
                   <Circuit />
                 </GlassRefract>
               </div>
-              <figcaption className={styles.portraitChips}><span>CS at UCF</span><span>Cybersecurity · Siemens Energy</span><span><Gauge size={13} aria-hidden="true" /> Engineered for pace</span></figcaption>
+              <figcaption className={styles.portraitChips}><span>CS at UCF</span><span>Cybersecurity · Siemens Energy</span><span><Trophy size={13} aria-hidden="true" /> Hackathon award, 2025</span></figcaption>
             </figure>
           </div>
           <ul className={styles.pitBoard} aria-label="Highlights">{pitBoard.map(item => <li className={styles.glass} key={item.value} data-reveal><strong>{item.value}</strong><span>{item.label}</span><small>{item.source}</small></li>)}</ul>
-          <div className={styles.heroBottom}><span>From mathematics to systems.<br />From ideas to things people use.</span><a href="#story" aria-label="Continue to the first chapter"><ArrowDown size={20} aria-hidden="true" /></a><span>Scroll to follow the story<br /><span className={styles.accent}>01 — 04</span></span></div>
+          <div className={styles.heroBottom}><span>Currently interning at<br />Siemens Energy</span><a href="#story" aria-label="Continue to my background"><ArrowDown size={20} aria-hidden="true" /></a><span>Four sections below<br /><span className={styles.accent}>01 – 04</span></span></div>
         </div>
       </section>
 
       <section id="story" className={styles.section} aria-labelledby="foundation-title" data-sector="1">
-        <div className={styles.container}><Chapter number="01">Understand it. Then explain it.</Chapter>
+        <div className={styles.container}><Chapter number="01">Background</Chapter>
           <div className={`${styles.glass} ${styles.foundation}`}>
-            <h2 id="foundation-title" className={styles.sectionHeading} data-reveal="left">Before the code,<br />there’s a <em>question.</em></h2>
+            <h2 id="foundation-title" className={styles.sectionHeading} data-reveal="left">I started<br />in <em>math.</em></h2>
             <div className={styles.prose} data-reveal="right">{story.foundation.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
             <ol className={styles.foundationDates} data-reveal><li><span>2024–25</span>Mathematical data annotation</li><li><span>2025</span>Mathematics tutoring</li><li><span>Now</span>Computer Science at UCF</li></ol>
           </div>
@@ -98,18 +97,17 @@ export default function Portfolio() {
       </section>
 
       <section id="experience" className={styles.section} aria-labelledby="experience-title" data-sector="2">
-        <div className={styles.container}><Chapter number="02">Build for the people doing the work.</Chapter>
-          <div className={styles.sectionIntro} data-reveal><h2 id="experience-title" className={styles.sectionHeading}>The theory meets<br /><em>the real world.</em></h2><p>At Siemens Energy, my work has grown from finding information with AI to building tools for cybersecurity workflows.</p></div>
+        <div className={styles.container}><Chapter number="02">Experience</Chapter>
+          <div className={styles.sectionIntro} data-reveal><h2 id="experience-title" className={styles.sectionHeading}>Two internships at<br /><em>Siemens Energy.</em></h2><p>The first was an AI search tool. In the one I’m in now, I build tools for the cybersecurity team.</p></div>
           <div className={styles.experienceList}>{story.experience.map((item, index) => <article className={`${styles.glass} ${styles.experience}`} key={item.role} data-reveal data-tilt>
             <div className={styles.experienceMeta}><span className={styles.datePill}>{item.date}</span><p className={styles.role}>{item.role}<br /><span>Siemens Energy</span></p><p className={styles.itemNumber} aria-hidden="true">0{index + 1}</p></div>
             <div><h3>{item.title}</h3><p className={styles.experienceBody}>{item.body}</p><ul className={styles.tags} aria-label="Technologies and focus">{item.tools.map(tool => <li key={tool}>{tool}</li>)}</ul></div>
           </article>)}</div>
-          <p className={styles.bridge} data-reveal>The work changes. The thread stays the same:<br /><strong>make complex systems useful to people.</strong></p>
         </div>
       </section>
 
       <section id="work" className={styles.section} aria-labelledby="work-title" data-sector="3">
-        <div className={styles.container}><Chapter number="03">Put it in people’s hands.</Chapter><div className={styles.sectionIntro} data-reveal><h2 id="work-title" className={styles.sectionHeading}>Made to work.<br /><em>Made to be used.</em></h2><p>Alongside my internship work, I build projects that connect people, interfaces, and the systems behind them.</p></div>
+        <div className={styles.container}><Chapter number="03">Projects</Chapter><div className={styles.sectionIntro} data-reveal><h2 id="work-title" className={styles.sectionHeading}>Things I’ve<br /><em>built.</em></h2><p>Projects outside my internship. These two were made for a live event and a hackathon.</p></div>
           <div className={styles.projectStories}>{story.projects.map(project => <article id={project.id} className={styles.projectStory} key={project.id}>
             <figure className={styles.projectVisual} data-reveal="image">
               <a className={styles.projectImageFrame} href={project.images[0].src} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.name} image at full size (opens a new tab)`}>
@@ -124,27 +122,26 @@ export default function Portfolio() {
           </article>)}</div>
           <ProjectLibrary />
           <SkillsWorkbench />
-          <Link className={styles.plainLink} href="/play">Small experiments live in the playground <ArrowUpRight size={17} aria-hidden="true" /></Link>
+          <Link className={styles.plainLink} href="/play">Smaller experiments are in the playground <ArrowUpRight size={17} aria-hidden="true" /></Link>
         </div>
       </section>
 
-      <section id="approach" className={styles.section} aria-labelledby="approach-title" data-motion-zone data-sector="4">
-        <div className={styles.container}><Chapter number="04">Small gains, every lap.</Chapter><div className={styles.racingLayout}>
+      <section id="now" className={styles.section} aria-labelledby="now-title" data-motion-zone data-sector="4">
+        <div className={styles.container}><Chapter number="04">Now</Chapter><div className={styles.racingLayout}>
           <div className={`${styles.glass} ${styles.racingPoster}`} aria-hidden="true" data-reveal="left">
             <div className={styles.startLights}><i /><i /><i /><i /><i /></div>
-            <span className={styles.posterTitle}>FULL<br />PACE<span className={styles.racingSlash}>/</span></span>
+            <span className={styles.posterTitle}>RIGHT<br />NOW<span className={styles.racingSlash}>/</span></span>
             <svg className={styles.speedTrace} viewBox="0 0 420 80" preserveAspectRatio="none"><path d={speedTrace} className={styles.traceBase} /><path d={speedTrace} pathLength={1} className={styles.traceLive} /></svg>
             <div className={styles.checkered} />
-            <small>MEASURE. ITERATE. STRATEGIZE. TOGETHER.</small>
           </div>
-          <div className={styles.racingCopy} data-reveal="right"><Flag size={28} aria-hidden="true" /><h2 id="approach-title">Built for pace.<br /><em>Tuned by data.</em></h2><p>{portfolio.approach.description}</p><a className={styles.plainLink} href={`mailto:${portfolio.email}?subject=${encodeURIComponent('Let’s build something')}`}>{portfolio.approach.invitation} <ArrowUpRight size={17} aria-hidden="true" /></a></div>
+          <div className={styles.racingCopy} data-reveal="right"><Flag size={28} aria-hidden="true" /><h2 id="now-title">What I’m doing<br /><em>right now.</em></h2><p>{portfolio.now.description}</p><a className={styles.plainLink} href={`mailto:${portfolio.email}`}>{portfolio.now.invitation} <ArrowUpRight size={17} aria-hidden="true" /></a></div>
         </div></div>
       </section>
 
       <section id="contact" className={`${styles.section} ${styles.contactSection}`} aria-labelledby="contact-title">
-        <div className={styles.container}><div className={`${styles.glass} ${styles.contactGrid}`}><div data-reveal="left"><p className={styles.overline}>The next chapter</p><h2 id="contact-title" className={styles.sectionHeading}>What should<br />we <em>build next?</em></h2><p>Have an AI, software, or cybersecurity problem to work on? I’d like to hear about it.</p><a className={styles.emailLink} href={`mailto:${portfolio.email}`}>{portfolio.email}<ArrowUpRight size={18} aria-hidden="true" /></a><div className={styles.socialLinks}><a href="https://github.com/chanadinh" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="/linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="/resume" target="_blank" rel="noopener noreferrer">Résumé ↗</a></div></div><ContactForm /></div></div>
+        <div className={styles.container}><div className={`${styles.glass} ${styles.contactGrid}`}><div data-reveal="left"><p className={styles.overline}>Contact</p><h2 id="contact-title" className={styles.sectionHeading}>Get in<br /><em>touch.</em></h2><p>Email is the quickest way to reach me. The form sends me an email too.</p><a className={styles.emailLink} href={`mailto:${portfolio.email}`}>{portfolio.email}<ArrowUpRight size={18} aria-hidden="true" /></a><div className={styles.socialLinks}><a href="https://github.com/chanadinh" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="/linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="/resume" target="_blank" rel="noopener noreferrer">Résumé ↗</a></div></div><ContactForm /></div></div>
       </section>
     </main>
-    <footer className={styles.footer}><Link href="/" className={styles.wordmark}>CD<span>/</span></Link><span>AI. Software. Cybersecurity. Built for pace.</span><a href="https://github.com/chanadinh/next-portfolio" target="_blank" rel="noopener noreferrer">Built by Chan Dinh ↗</a></footer>
+    <footer className={styles.footer}><Link href="/" className={styles.wordmark}>CD<span>/</span></Link><span>© Chan Dinh</span><a href="https://github.com/chanadinh/next-portfolio" target="_blank" rel="noopener noreferrer">Site code on GitHub ↗</a></footer>
   </PortfolioMotion>;
 }

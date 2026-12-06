@@ -111,12 +111,12 @@ export default function GraphPage() {
   }
 
   return <EditorialShell><main id="page-content" className={styles.container}>
-    <PageIntro label="Playground / Mathematics in motion" title="Follow the curve.">My background in mathematics started with questions like these. Plot a function, change a variable, and see where it takes you.</PageIntro>
+    <PageIntro label="Playground / Graphing" title="Graphing calculator">Type a function to plot it, or start from one of the examples below.</PageIntro>
     <section className={styles.paper} aria-label="Interactive graphing calculator">
       <div className={styles.calculatorBar}><span>01 / Graphing canvas</span><span>Powered by Desmos</span></div>
       <div ref={calculatorRef} className={styles.calculator} />
       <div className={styles.examples}>
-        <h2>Start with a little curiosity.</h2>
+        <h2>Examples</h2>
         <div className={styles.exampleGrid}>
           {[
             { title: 'Sine wave', formula: 'y = sin(x)', latex: 'y=\sin(x)', color: '#d62728' },

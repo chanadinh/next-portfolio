@@ -4,16 +4,16 @@ import './globals.css'
 import { Analytics } from '@vercel/analytics/next'
 
 export const metadata: Metadata = {
-  title: 'Chan Dinh — AI, Software & Cybersecurity',
-  description: 'AI and software developer building RAG systems, cybersecurity automation, and real-time applications. Explore projects and experience from Chan Dinh.',
+  title: 'Chan Dinh | AI, Software & Cybersecurity',
+  description: 'Chan Dinh studies Computer Science at UCF and builds AI tools and software as an intern on the cybersecurity team at Siemens Energy.',
   keywords: ['AI Developer', 'Cybersecurity', 'Machine Learning', 'Software Engineer', 'Full Stack Developer', 'Portfolio', 'Chan Dinh'],
   authors: [{ name: 'Chan Dinh' }],
   creator: 'Chan Dinh',
   metadataBase: new URL('https://chandinh.dev'),
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Chan Dinh — AI, Software & Cybersecurity',
-    description: 'The story behind my work in AI, software, and cybersecurity—from mathematics to useful systems, built with precision.',
+    title: 'Chan Dinh | AI, Software & Cybersecurity',
+    description: 'Chan Dinh studies Computer Science at UCF and builds AI tools and software as an intern on the cybersecurity team at Siemens Energy.',
     url: 'https://chandinh.dev',
     siteName: 'Chan Dinh Portfolio',
     images: [
@@ -29,8 +29,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Chan Dinh — AI, Software & Cybersecurity',
-    description: 'The story behind my work in AI, software, and cybersecurity—from mathematics to useful systems, built with precision.',
+    title: 'Chan Dinh | AI, Software & Cybersecurity',
+    description: 'Chan Dinh studies Computer Science at UCF and builds AI tools and software as an intern on the cybersecurity team at Siemens Energy.',
     images: ['/images/portfolio-share.png'],
   },
   icons: {

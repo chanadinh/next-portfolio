@@ -17,7 +17,7 @@ export default function ProjectArticle({ project, compact = false, headingLevel 
       </div>
       <div className={styles.body}>
         <div>
-          <p className={styles.kicker}>{project.featured ? 'Selected work' : project.placement === 'playground' ? 'Playground' : 'Project story'} / {compact ? 'Field notes' : 'Behind the build'}</p>
+          <p className={styles.kicker}>{project.featured ? 'Featured project' : project.placement === 'playground' ? 'Playground' : 'Project'}</p>
           <Heading className={styles.title}>{project.title || 'Untitled project'}</Heading>
           <p className={styles.description}>{project.description || 'Add a short project description.'}</p>
         </div>

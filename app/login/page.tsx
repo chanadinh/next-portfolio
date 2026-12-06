@@ -44,8 +44,8 @@ export default function LoginPage() {
 
   return <EditorialShell>
     <main id="page-content" className={`${styles.container} ${styles.login}`}>
-      <PageIntro label="Private access / Portfolio studio" title="Behind the story.">
-        A place to shape the next chapter. Manage project stories, update your profile, and keep your work current.
+      <PageIntro label="Private / Admin" title="Sign in">
+        Admin area for editing projects and profile details on this site.
       </PageIntro>
       <section className={`${styles.paper} ${styles.loginPanel}`} aria-labelledby="login-heading">
         <p className={styles.eyebrow}>01 / Workspace access</p>

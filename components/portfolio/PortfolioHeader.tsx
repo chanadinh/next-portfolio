@@ -6,7 +6,7 @@ export default function PortfolioHeader({ controls }: { controls?: React.ReactNo
   return <header className={styles.header} data-floating-header>
     <Link href="/" className={styles.wordmark} aria-label="Chan Dinh, home">CD<span aria-hidden="true">/</span></Link>
     <nav aria-label="Portfolio navigation" className={styles.navigation}>
-      <Link href="/#story">The story</Link><Link href="/#work">Selected work</Link><Link href="/#approach">How I work</Link>
+      <Link href="/#story">About</Link><Link href="/#work">Projects</Link><Link href="/#now">Now</Link>
     </nav>
     <div className={styles.headerActions}>{controls}<a href="/resume" target="_blank" rel="noopener noreferrer" className={styles.resumeLink}>Résumé <ArrowUpRight size={14} aria-hidden="true" /></a></div>
   </header>;

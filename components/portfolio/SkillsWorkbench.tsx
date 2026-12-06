@@ -10,14 +10,14 @@ export default function SkillsWorkbench() {
   const ribbonTools = ['Python', 'React', 'PyTorch', 'TypeScript', 'Docker', 'Kubernetes', 'MongoDB', 'Git/GitHub'];
   return <section id="skills" className={styles.workbench} aria-labelledby="skills-title" data-motion-zone>
     <div className={styles.heading} data-reveal>
-      <div><p className={styles.eyebrow}>Under the hood / The toolkit</p><h3 id="skills-title">Different tools.<br /><em>Connected thinking.</em></h3></div>
-      <p className={styles.intro}>The interesting part is how they work together. Choose a discipline to explore the tools and the work behind it.</p>
+      <div><p className={styles.eyebrow}>Skills</p><h3 id="skills-title">What I <em>work with.</em></h3></div>
+      <p className={styles.intro}>Pick an area to see the tools and where I used them.</p>
     </div>
 
     <div className={styles.ribbon} aria-hidden="true"><div className={styles.ribbonTrack}>
       {[0, 1].map(copy => <div className={styles.ribbonGroup} key={copy}>{ribbonTools.map(tool => <span className={styles.ribbonTool} key={tool}><SkillLogo name={tool} /><span>{tool}</span><i /></span>)}</div>)}
     </div></div>
-    <div className={styles.explorerTop}><span><i aria-hidden="true" />Follow the connections</span><MotionToggle /></div>
+    <div className={styles.explorerTop}><span><i aria-hidden="true" />Four areas</span><MotionToggle /></div>
 
     <fieldset className={styles.explorer}>
       <legend className={styles.srOnly}>Choose a skill discipline. Use the arrow keys to move between disciplines.</legend>
@@ -36,25 +36,25 @@ export default function SkillsWorkbench() {
       <div className={styles.panels} data-tone="dark">
         {story.toolkit.map((discipline, index) => <div key={discipline.id} id={`skill-panel-${discipline.id}`} data-discipline={discipline.id} className={styles.panel} role="region" aria-labelledby={`skill-title-${discipline.id}`} tabIndex={0}>
           <div className={styles.story}>
-            <div className={styles.panelTop}><span className={styles.eyebrow}>In my toolkit / {discipline.name}</span><span className={styles.index} aria-hidden="true">0{index + 1}<span>/</span></span></div>
+            <div className={styles.panelTop}><span className={styles.eyebrow}>Skills / {discipline.name}</span><span className={styles.index} aria-hidden="true">0{index + 1}<span>/</span></span></div>
             <h4 id={`skill-title-${discipline.id}`}>{discipline.title}</h4>
             <p className={styles.description}>{discipline.description}</p>
             <div className={styles.evidence}>
-              <span className={styles.eyebrow}>A connection to my work</span>
+              <span className={styles.eyebrow}>Where I used it</span>
               <p>{discipline.evidence}</p>
               <a href={discipline.href} target={discipline.href.startsWith('https://') ? '_blank' : undefined} rel={discipline.href.startsWith('https://') ? 'noopener noreferrer' : undefined}>{discipline.linkLabel}<ArrowUpRight size={15} aria-hidden="true" /></a>
             </div>
           </div>
 
           <figure className={styles.diagram}>
-            <figcaption><span className={styles.eyebrow}>A system, sketched</span><span className={styles.diagramName}>{discipline.diagram}</span></figcaption>
+            <figcaption><span className={styles.eyebrow}>How it works</span><span className={styles.diagramName}>{discipline.diagram}</span></figcaption>
             <div className={styles.circuit}>
               <span className={styles.packetGlow} aria-hidden="true"><i /></span>
               <svg className={styles.wires} viewBox="0 0 400 244" preserveAspectRatio="none" aria-hidden="true"><path d="M104 51H296V193H104" className={styles.baseWire} /><path d="M104 51H296V193H104" pathLength="100" className={styles.signal} /><path d="m190 46 7 5-7 5m101 60 5 7 5-7m-91 72-7 5 7 5" className={styles.arrows} /></svg>
               <ol className={styles.nodes}>{discipline.flow.map((step, stepIndex) => <li key={step} style={{ '--node-index': stepIndex } as CSSProperties}><span>0{stepIndex + 1}</span><strong>{step}</strong><i className={styles.nodeLight} aria-hidden="true" /></li>)}</ol>
               <span className={styles.circuitNote} aria-hidden="true">{discipline.diagramNote}</span>
             </div>
-            <p className={styles.diagramFoot}>Tools connect. Context matters.</p>
+            <p className={styles.diagramFoot}>A simplified diagram.</p>
           </figure>
 
           <div className={styles.inventory}>

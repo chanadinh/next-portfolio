@@ -2,17 +2,16 @@
 export const portfolio = {
   name: 'Chan Dinh',
   role: 'AI · Software · Cybersecurity',
-  headline: 'Driven by curiosity.',
-  description: 'I build AI tools for complex, real-world workflows—from retrieval-augmented search to cybersecurity automation and real-time applications.',
+  headline: 'Hi, I’m Chan.',
+  description: 'I build AI tools and software: retrieval search, cybersecurity automation and real-time apps.',
   about: 'I’m a Computer Science student at the University of Central Florida and an OES CYS Solution Intern at Siemens Energy. My work connects RAG systems, LLM-enabled automation, cybersecurity workflows, and full-stack interfaces. I care about making complex systems understandable and useful to the people working with them.',
   email: 'chandinh.jobs@gmail.com',
   website: 'https://chandinh.dev',
   resume: '/resume',
-  // How Chan works, in the language of a pit wall: the visuals carry the racing, the words stay on the work.
-  approach: {
-    eyebrow: 'How I work',
-    description: 'I work like a team chasing tenths: measure everything, change one thing at a time, and trust the people around me. Small, honest gains, lap after lap, are how complex systems get fast and stay reliable.',
-    invitation: 'Let’s build something fast',
+  // What Chan is doing right now, from the résumé.
+  now: {
+    description: 'I’m interning on the cybersecurity team at Siemens Energy, which I joined in October 2025, and studying for my Computer Science degree at UCF. If you’re hiring for AI, software or security work, I’d like to hear from you.',
+    invitation: 'Email me',
   },
 };
 export const experiences = [
