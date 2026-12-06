@@ -304,7 +304,7 @@
 
 .foundation { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 56px; padding: 52px; border-radius: 34px; }
 .prose { display: grid; gap: 18px; color: var(--body); font-size: 17px; line-height: 1.85; }
-.foundationDates { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+.foundationDates { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
 .foundationDates li { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 18px; color: #2c2f3a; font-size: 14px; background: #ffffff99; box-shadow: inset 0 0 0 1px #14152012, inset 0 1px 0 #fff; }
 .foundationDates span { color: var(--red-text); font-size: 10px; }
 
@@ -494,6 +494,10 @@
   .heroBottom > span:last-child { display: none; }
   .foundation, .contactGrid { padding: 26px 22px; border-radius: 28px; }
   .foundationDates { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 681px) and (max-width: 950px) {
+  .foundationDates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .prose { font-size: 16px; }
   .experience { padding: 26px 22px; }
   .projectStoryCopy, .racingPoster, .library { padding: 26px 22px; }

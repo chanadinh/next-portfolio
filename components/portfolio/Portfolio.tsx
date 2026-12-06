@@ -89,9 +89,9 @@ export default function Portfolio() {
       <section id="story" className={styles.section} aria-labelledby="foundation-title" data-sector="1">
         <div className={styles.container}><Chapter number="01">Background</Chapter>
           <div className={`${styles.glass} ${styles.foundation}`}>
-            <h2 id="foundation-title" className={styles.sectionHeading} data-reveal="left">I started<br />in <em>math.</em></h2>
+            <h2 id="foundation-title" className={styles.sectionHeading} data-reveal="left">It started with<br /><em>competitive coding.</em></h2>
             <div className={styles.prose} data-reveal="right">{story.foundation.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
-            <ol className={styles.foundationDates} data-reveal><li><span>2024–25</span>Mathematical data annotation</li><li><span>2025</span>Mathematics tutoring</li><li><span>Now</span>Computer Science at UCF</li></ol>
+            <ol className={styles.foundationDates} data-reveal><li><span>High school</span>Competitive coding</li><li><span>2024–25</span>Mathematical data annotation</li><li><span>2025</span>Mathematics tutoring</li><li><span>Now</span>Computer Science at UCF</li></ol>
           </div>
         </div>
       </section>

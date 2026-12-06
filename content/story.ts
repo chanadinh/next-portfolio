@@ -2,7 +2,9 @@
 export const story = {
   introduction: 'I study Computer Science at UCF and I’m an intern on the cybersecurity team at Siemens Energy, where I build AI tools and software for the team. This site has my work there and a couple of projects I built for a live event and a hackathon.',
   foundation: [
-    'Before I wrote much code, most of my work was math. At Seminole State College I tutored algebra, trigonometry, statistics and calculus, and learned to explain the same idea in different ways for different students.',
+    // Chan's own words.
+    'I got into CS in high school through competitive coding.',
+    'Math has been the other big part. At Seminole State College I tutored algebra, trigonometry, statistics and calculus, and learned to explain the same idea in different ways for different students.',
     'I also reviewed math datasets used to train AI models at Highbrow Technology. Now I’m working on a B.S. in Computer Science at the University of Central Florida.',
   ],
   experience: [
