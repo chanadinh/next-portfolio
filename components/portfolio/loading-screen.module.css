@@ -109,3 +109,8 @@
 @media (prefers-reduced-motion: reduce) {
   .track > span { animation: none; transform: translateX(75%); }
 }
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .screen { --muted: #43475a; }
+  .topline, .bottomline, .center > .monogram { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 1px #14152059; }
+}

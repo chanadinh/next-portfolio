@@ -74,28 +74,22 @@
   color: transparent;
 }
 
-/* ---------- The glass material ---------- */
+/* ---------- Cards and glass ----------
+   Glass is for the layer that floats above content: the header, buttons,
+   chips, the lap chip, the lenses. Content itself sits on solid cards, so
+   body text never depends on what drifts behind it, and the glass that is
+   left reads as intentional. */
 
-.glass, .library {
+.card, .library {
   position: relative;
   border-radius: 30px;
-  background: linear-gradient(160deg, #ffffffd1 0%, #ffffff94 50%, #ffffff7a 100%);
-  box-shadow: inset 0 1px 0 #ffffff, var(--edge), var(--lift);
+  background: #fffffff7;
+  box-shadow: 0 0 0 1px #1a1d2a14, 0 1px 2px #1a1d2a0a, 0 24px 48px -30px #2b1f4a33;
 }
 
-/* The rim: a 1px border of light, brightest top-left, fading round the shape. */
-.glass::before, .library::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  pointer-events: none;
-  background: var(--rim);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
+/* Controls inside a card are flat: glass would have nothing to show through. */
+.card .plainLink, .card .socialLinks a, .library .libraryTitle > a { background: #f4f2ef; box-shadow: inset 0 0 0 1px #14152014; }
+.card .plainLink:hover, .card .socialLinks a:hover, .library .libraryTitle > a:hover { background: #ece9e5; box-shadow: inset 0 0 0 1px #ff624859; }
 
 /* ---------- Buttons and links ---------- */
 
@@ -138,7 +132,7 @@
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 20px 0 0; padding: 0; font-size: 10px; }
-.tags li { padding: 5px 11px; border-radius: 999px; color: #3a3e4b; background: #ffffffb3; box-shadow: inset 0 0 0 1px #14152017, inset 0 1px 0 #fff; }
+.tags li { padding: 5px 11px; border-radius: 999px; color: #3a3e4b; background: #f4f2ef; box-shadow: inset 0 0 0 1px #14152012; }
 
 /* ---------- Header: a floating frosted bar ---------- */
 
@@ -181,8 +175,31 @@
 
 .wordmark { font-family: var(--font-display), sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -.09em; text-decoration: none; white-space: nowrap; }
 .wordmark span { color: var(--red, #ff6248); margin-left: 5px; }
-.navigation { display: flex; align-items: center; gap: 4px; }
-.navigation a { display: flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; text-decoration: none; transition: background .25s; }
+.navigation { position: relative; display: flex; align-items: center; gap: 4px; }
+.navigation a { position: relative; z-index: 1; display: flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; text-decoration: none; transition: background .25s, color .25s; }
+.navigation a[aria-current] { color: #14151b; }
+.navigation a[aria-current]:hover { background: transparent; }
+
+/* The nav lens: a drop of glass under the link for the part of the page you're
+   reading. It slides with a spring and squashes for a moment as it sets off. */
+.navLens {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: var(--nav-w, 0px);
+  height: 36px;
+  margin-top: -18px;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(var(--nav-x, 0px));
+  background: linear-gradient(180deg, #ffffff, #fff4f1);
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 -6px 10px -8px #ff624866, 0 0 0 1px #ff62482e, 0 6px 14px -6px #f24a2f59;
+  transition: transform .6s var(--spring, cubic-bezier(.3, 1.25, .5, 1)), width .6s var(--spring, cubic-bezier(.3, 1.25, .5, 1)), opacity .3s, scale .2s ease-out;
+}
+.navLens[data-placed=true] { opacity: 1; }
+.navLens[data-moving=true] { scale: 1.08 .88; }
+.navLens[data-instant] { transition: opacity .3s; }
 .navigation a:hover, .navigation a:focus-visible { background: #1415200f; }
 .headerActions { display: flex; align-items: center; gap: 14px; }
 .resumeLink { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 16px; border-radius: 999px; text-decoration: none; color: #1d0804 !important; background: linear-gradient(180deg, #ff8063, #f24a2f); box-shadow: inset 0 1px 0 #ffffff80, 0 8px 20px -10px #f24a2fb3; }
@@ -305,7 +322,7 @@
 .foundation { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 56px; padding: 52px; border-radius: 34px; }
 .prose { display: grid; gap: 18px; color: var(--body); font-size: 17px; line-height: 1.85; }
 .foundationDates { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
-.foundationDates li { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 18px; color: #2c2f3a; font-size: 14px; background: #ffffff99; box-shadow: inset 0 0 0 1px #14152012, inset 0 1px 0 #fff; }
+.foundationDates li { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 18px; color: #2c2f3a; font-size: 14px; background: #f6f4f1; }
 .foundationDates span { color: var(--red-text); font-size: 10px; }
 
 /* ---------- Experience ---------- */
@@ -351,7 +368,7 @@
 .projectStoryCopy details { margin-top: 24px; border-block: 1px solid var(--line); padding: 14px 0; }
 .projectStoryCopy summary { display: flex; justify-content: space-between; align-items: center; min-height: 36px; cursor: pointer; list-style: none; font-size: 14px; font-weight: 600; }
 .projectStoryCopy summary::-webkit-details-marker { display: none; }
-.projectStoryCopy summary > span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #ffffffcc; box-shadow: inset 0 0 0 1px #1415201a; transition: transform .35s var(--spring); }
+.projectStoryCopy summary > span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #f4f2ef; transition: transform .35s var(--spring); }
 .projectStoryCopy details[open] summary > span { transform: rotate(45deg); }
 .projectStoryCopy details > p { color: var(--body); font-size: 15px; line-height: 1.8; margin-top: 10px; }
 .projectDetailPhoto { margin-top: 18px !important; }
@@ -370,7 +387,7 @@
 .libraryList > li { border-bottom: 1px solid var(--line); }
 .libraryList > li:last-child { border-bottom: 0; }
 .libraryList a { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 12px; border-radius: 16px; text-decoration: none; transition: background .3s, padding .3s; }
-.libraryList a:hover { background: #ffffffb3; padding-inline: 18px; }
+.libraryList a:hover { background: #f6f4f1; padding-inline: 18px; }
 .libraryList h4 { font-family: var(--font-display), sans-serif; font-size: 17px; font-weight: 500; letter-spacing: -.03em; margin: 6px 0 4px; }
 .libraryList p { color: var(--muted); font-size: 14px; }
 .textButton { padding: 0; border: 0; background: none; color: var(--text); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
@@ -379,7 +396,7 @@
 /* ---------- Off duty ---------- */
 
 .racingLayout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; }
-.racingPoster { padding: 38px; border-radius: 34px; overflow: hidden; background: linear-gradient(160deg, #ff624838 0%, #ff624814 50%, #ffffff8c 100%), #ffffff73; }
+.racingPoster { padding: 38px; border-radius: 34px; overflow: hidden; background: linear-gradient(160deg, #ffd9cf 0%, #ffede8 50%, #fffaf8 100%); }
 .startLights { display: flex; gap: 10px; margin-bottom: 26px; }
 .startLights i { width: 18px; height: 18px; border-radius: 50%; background: #e4dcd8; box-shadow: inset 0 2px 4px #14152026, 0 0 0 1px #ffffff; }
 .posterTitle { display: block; position: relative; font-family: var(--font-display), sans-serif; font-weight: 700; font-size: clamp(60px, 8vw, 112px); line-height: .92; letter-spacing: -.065em; background: linear-gradient(180deg, #14151b 35%, #c4381f 130%); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -416,8 +433,8 @@
   font-size: 15px;
   letter-spacing: 0;
   text-transform: none;
-  background: #ffffffb3;
-  box-shadow: inset 0 1px 3px #1415200f;
+  background: #f8f7f5;
+  box-shadow: inset 0 1px 2px #1415200d;
   transition: border-color .25s, background .25s, box-shadow .25s;
 }
 .contactForm textarea { min-height: 130px; resize: vertical; }
@@ -603,15 +620,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .navLens { transition: opacity .2s; }
+  .navLens[data-moving=true] { scale: none; }
   .page *, .page *::before, .page *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .page [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
   .scrollProgress { display: none; }
 }
 
 @media (forced-colors: active) {
-  .glass::before, .library::before, .header::after, .portraitFrame::after, .projectGlass::after { display: none; }
-  .glass, .library, .header, .footer, .chapter, .plainLink, .solidButton, .resumeLink { border: 1px solid CanvasText; }
+  .header::after, .portraitFrame::after, .projectGlass::after { display: none; }
+  .card, .library, .header, .footer, .chapter, .plainLink, .solidButton, .resumeLink { border: 1px solid CanvasText; }
   .circuitCard { background: Canvas; }
+  .navLens { border: 2px solid Highlight; background: Canvas; }
   .circuitTrack, .circuitSectors { stroke: CanvasText; }
   .heroName > .nameWord, .heroHeading em, .sectionHeading em, .racingCopy em, .bridge strong, .pitBoard strong, .posterTitle { color: CanvasText; background: none; }
 }
@@ -671,3 +691,20 @@
 .motionToggle[hidden] { display: none; }
 .motionToggle:hover { opacity: 1; }
 .motionToggle:disabled { cursor: default; opacity: .65; }
+
+/* Reduce transparency / increase contrast: the floating glass turns opaque
+   with a firmer edge, and secondary text gets darker. Nothing changes place. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .page { --ghost: #fff; --ghost-edge: inset 0 0 0 1px #14152059; --muted: #43475a; --body: #33374a; }
+  .header, .portraitChips span, .imageExpand, .gantryPod, .lapChip, .footer {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 0 0 1px #14152059, 0 12px 30px -18px #2b1f4a4d;
+  }
+  .header::after { display: none; }
+  .navLens { background: #fff; box-shadow: 0 0 0 1.5px #c4381f; }
+  .card, .library { box-shadow: 0 0 0 1px #14152047, 0 24px 48px -30px #2b1f4a33; }
+  .card .plainLink, .card .socialLinks a, .library .libraryTitle > a, .footer > a:last-child { background: #fff; box-shadow: inset 0 0 0 1px #14152059; }
+  .navigation a:hover, .navigation a:focus-visible { background: #1415201f; }
+}

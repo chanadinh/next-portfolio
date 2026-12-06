@@ -63,7 +63,7 @@ export default function Portfolio() {
             <h1 id="portfolio-name" className={styles.heroName} aria-label="Chan Dinh"><span className={styles.nameWord} aria-hidden="true">CHAN</span>{' '}<span className={styles.nameWord} aria-hidden="true">DINH</span><span className={styles.nameDot} aria-hidden="true">.</span></h1>
           </div>
           <div className={styles.heroMain}>
-            <div className={`${styles.glass} ${styles.heroCard}`}>
+            <div className={`${styles.card} ${styles.heroCard}`}>
               <div className={styles.heroNarrative}>
                 <p className={styles.overline}>About me</p>
                 <h2 className={styles.heroHeading}>Hi, I’m <em>Chan.</em></h2>
@@ -81,14 +81,14 @@ export default function Portfolio() {
               <figcaption className={styles.portraitChips}><span>CS at UCF</span><span>Cybersecurity · Siemens Energy</span><span><Trophy size={13} aria-hidden="true" /> Hackathon award, 2025</span></figcaption>
             </figure>
           </div>
-          <ul className={styles.pitBoard} aria-label="Highlights">{pitBoard.map(item => <li className={styles.glass} key={item.value} data-reveal><strong>{item.value}</strong><span>{item.label}</span><small>{item.source}</small></li>)}</ul>
+          <ul className={styles.pitBoard} aria-label="Highlights">{pitBoard.map(item => <li className={styles.card} key={item.value} data-reveal><strong>{item.value}</strong><span>{item.label}</span><small>{item.source}</small></li>)}</ul>
           <div className={styles.heroBottom}><span>Currently interning at<br />Siemens Energy</span><a href="#story" aria-label="Continue to my background"><ArrowDown size={20} aria-hidden="true" /></a><span>Four sections below<br /><span className={styles.accent}>01 – 04</span></span></div>
         </div>
       </section>
 
       <section id="story" className={styles.section} aria-labelledby="foundation-title" data-sector="1">
         <div className={styles.container}><Chapter number="01">Background</Chapter>
-          <div className={`${styles.glass} ${styles.foundation}`}>
+          <div className={`${styles.card} ${styles.foundation}`}>
             <h2 id="foundation-title" className={styles.sectionHeading} data-reveal="left">It started with<br /><em>competitive coding.</em></h2>
             <div className={styles.prose} data-reveal="right">{story.foundation.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
             <ol className={styles.foundationDates} data-reveal><li><span>High school</span>Competitive coding</li><li><span>2024–25</span>Mathematical data annotation</li><li><span>2025</span>Mathematics tutoring</li><li><span>Now</span>Computer Science at UCF</li></ol>
@@ -99,7 +99,7 @@ export default function Portfolio() {
       <section id="experience" className={styles.section} aria-labelledby="experience-title" data-sector="2">
         <div className={styles.container}><Chapter number="02">Experience</Chapter>
           <div className={styles.sectionIntro} data-reveal><h2 id="experience-title" className={styles.sectionHeading}>Two internships at<br /><em>Siemens Energy.</em></h2><p>The first was an AI search tool. In the one I’m in now, I build tools for the cybersecurity team.</p></div>
-          <div className={styles.experienceList}>{story.experience.map((item, index) => <article className={`${styles.glass} ${styles.experience}`} key={item.role} data-reveal data-tilt>
+          <div className={styles.experienceList}>{story.experience.map((item, index) => <article className={`${styles.card} ${styles.experience}`} key={item.role} data-reveal data-tilt>
             <div className={styles.experienceMeta}><span className={styles.datePill}>{item.date}</span><p className={styles.role}>{item.role}<br /><span>Siemens Energy</span></p><p className={styles.itemNumber} aria-hidden="true">0{index + 1}</p></div>
             <div><h3>{item.title}</h3><p className={styles.experienceBody}>{item.body}</p><ul className={styles.tags} aria-label="Technologies and focus">{item.tools.map(tool => <li key={tool}>{tool}</li>)}</ul></div>
           </article>)}</div>
@@ -118,7 +118,7 @@ export default function Portfolio() {
               </a>
               <figcaption className={styles.projectCaption}><span>{project.index} / {project.images[0].caption}</span><a href={project.source.href} target="_blank" rel="noopener noreferrer">{project.source.label} <ArrowUpRight size={13} aria-hidden="true" /></a></figcaption>
             </figure>
-            <div className={`${styles.glass} ${styles.projectStoryCopy}`} data-reveal="right"><div className={styles.projectMeta}><span>{project.name}</span><span>{project.date}</span></div><h3>{project.title}</h3><p>{project.summary}</p><details><summary>Inside the build <span aria-hidden="true">+</span></summary><p>{project.contribution}</p><ul className={styles.tags} aria-label="Project technologies">{project.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>{project.images.slice(1).map(photo => <figure className={styles.projectDetailPhoto} key={photo.src}><a href={photo.src} target="_blank" rel="noopener noreferrer" aria-label={`View ${photo.caption.toLowerCase()} at full size (opens a new tab)`}><Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 680px) calc(100vw - 44px), 46vw" /></a><figcaption>{photo.caption}</figcaption></figure>)}</details><p className={styles.evidence}>{project.evidence}</p></div>
+            <div className={`${styles.card} ${styles.projectStoryCopy}`} data-reveal="right"><div className={styles.projectMeta}><span>{project.name}</span><span>{project.date}</span></div><h3>{project.title}</h3><p>{project.summary}</p><details><summary>Inside the build <span aria-hidden="true">+</span></summary><p>{project.contribution}</p><ul className={styles.tags} aria-label="Project technologies">{project.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>{project.images.slice(1).map(photo => <figure className={styles.projectDetailPhoto} key={photo.src}><a href={photo.src} target="_blank" rel="noopener noreferrer" aria-label={`View ${photo.caption.toLowerCase()} at full size (opens a new tab)`}><Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 680px) calc(100vw - 44px), 46vw" /></a><figcaption>{photo.caption}</figcaption></figure>)}</details><p className={styles.evidence}>{project.evidence}</p></div>
           </article>)}</div>
           <ProjectLibrary />
           <SkillsWorkbench />
@@ -128,7 +128,7 @@ export default function Portfolio() {
 
       <section id="now" className={styles.section} aria-labelledby="now-title" data-motion-zone data-sector="4">
         <div className={styles.container}><Chapter number="04">Now</Chapter><div className={styles.racingLayout}>
-          <div className={`${styles.glass} ${styles.racingPoster}`} aria-hidden="true" data-reveal="left">
+          <div className={`${styles.card} ${styles.racingPoster}`} aria-hidden="true" data-reveal="left">
             <div className={styles.startLights}><i /><i /><i /><i /><i /></div>
             <span className={styles.posterTitle}>RIGHT<br />NOW<span className={styles.racingSlash}>/</span></span>
             <svg className={styles.speedTrace} viewBox="0 0 420 80" preserveAspectRatio="none"><path d={speedTrace} className={styles.traceBase} /><path d={speedTrace} pathLength={1} className={styles.traceLive} /></svg>
@@ -139,7 +139,7 @@ export default function Portfolio() {
       </section>
 
       <section id="contact" className={`${styles.section} ${styles.contactSection}`} aria-labelledby="contact-title">
-        <div className={styles.container}><div className={`${styles.glass} ${styles.contactGrid}`}><div data-reveal="left"><p className={styles.overline}>Contact</p><h2 id="contact-title" className={styles.sectionHeading}>Get in<br /><em>touch.</em></h2><p>Email is the quickest way to reach me. The form sends me an email too.</p><a className={styles.emailLink} href={`mailto:${portfolio.email}`}>{portfolio.email}<ArrowUpRight size={18} aria-hidden="true" /></a><div className={styles.socialLinks}><a href="https://github.com/chanadinh" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="/linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="/resume" target="_blank" rel="noopener noreferrer">Résumé ↗</a></div></div><ContactForm /></div></div>
+        <div className={styles.container}><div className={`${styles.card} ${styles.contactGrid}`}><div data-reveal="left"><p className={styles.overline}>Contact</p><h2 id="contact-title" className={styles.sectionHeading}>Get in<br /><em>touch.</em></h2><p>Email is the quickest way to reach me. The form sends me an email too.</p><a className={styles.emailLink} href={`mailto:${portfolio.email}`}>{portfolio.email}<ArrowUpRight size={18} aria-hidden="true" /></a><div className={styles.socialLinks}><a href="https://github.com/chanadinh" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="/linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="/resume" target="_blank" rel="noopener noreferrer">Résumé ↗</a></div></div><ContactForm /></div></div>
       </section>
     </main>
     <footer className={styles.footer}><Link href="/" className={styles.wordmark}>CD<span>/</span></Link><span>© Chan Dinh</span><a href="https://github.com/chanadinh/next-portfolio" target="_blank" rel="noopener noreferrer">Site code on GitHub ↗</a></footer>

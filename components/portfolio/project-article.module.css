@@ -1,6 +1,6 @@
-/* Project stories as glass panels in the lit room: the same tint, rim of light
-   and soft highlight as the homepage. Used by the playground list, project
-   pages, and the admin preview (which so shows what visitors will see). */
+/* Project stories as solid cards, like the homepage's content: glass is kept
+   for the controls that float. Used by the playground list, project pages,
+   and the admin preview (which so shows what visitors will see). */
 
 .article {
   --text: #14151b;
@@ -16,24 +16,9 @@
   overflow: hidden;
   color: var(--text);
   font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  background: linear-gradient(160deg, #ffffffd9 0%, #ffffff9e 50%, #ffffff85 100%);
-  box-shadow: inset 0 1px 0 #ffffff, 0 0 0 1px #1a1d2a12, 0 30px 60px -30px #2b1f4a38, 0 2px 6px #1a1d2a0d;
+  background: #fffffff7;
+  box-shadow: 0 0 0 1px #1a1d2a14, 0 1px 2px #1a1d2a0a, 0 24px 48px -30px #2b1f4a33;
   transition: transform .45s cubic-bezier(.3, 1.25, .5, 1), box-shadow .35s;
-}
-
-/* The rim: a 1px border of light, bright top-left, fading round the card. */
-.article::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  padding: 1px;
-  pointer-events: none;
-  background: linear-gradient(150deg, #ffffff 0%, #ffffffb3 30%, #ffffff40 60%, #ffffffd9 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 
 .cover {
@@ -69,7 +54,7 @@
 .description { font-size: 17px; line-height: 1.85; color: var(--body); white-space: pre-line; overflow-wrap: anywhere; margin: 18px 0 0 !important; }
 
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; }
-.tags li { padding: 5px 11px; border-radius: 999px; font-family: var(--font-label), monospace; font-size: 10px; letter-spacing: .05em; text-transform: uppercase; color: #3a3e4b; background: #ffffffb3; box-shadow: inset 0 0 0 1px #14152017, inset 0 1px 0 #fff; overflow-wrap: anywhere; }
+.tags li { padding: 5px 11px; border-radius: 999px; font-family: var(--font-label), monospace; font-size: 10px; letter-spacing: .05em; text-transform: uppercase; color: #3a3e4b; background: #f4f2ef; box-shadow: inset 0 0 0 1px #14152012; overflow-wrap: anywhere; }
 
 .chapter { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: 30px; margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); }
 .chapter h3, .article .chapter h3 { margin: 0 !important; font-family: var(--font-label), monospace; font-size: 11px; font-weight: 400; letter-spacing: .04em; line-height: 1.8; text-transform: uppercase; color: var(--muted); }
@@ -85,12 +70,12 @@
   border-radius: 999px;
   color: var(--text);
   text-decoration: none !important;
-  background: #ffffffa6;
-  box-shadow: inset 0 0 0 1px #1415201a, inset 0 1px 0 #ffffff, 0 6px 16px -10px #2b1f4a40;
+  background: #f4f2ef;
+  box-shadow: inset 0 0 0 1px #14152014;
   transition: background .25s, box-shadow .25s;
 }
 .links a:first-child { color: #1d0804; background: linear-gradient(180deg, #ff8063, #f24a2f); box-shadow: inset 0 1px 0 #ffffff80, 0 10px 24px -12px #f24a2fb3; }
-.links a:hover { background: #ffffffe6; box-shadow: inset 0 0 0 1px #ff624866, inset 0 1px 0 #ffffff; }
+.links a:hover { background: #ece9e5; box-shadow: inset 0 0 0 1px #ff624859; }
 .links a:first-child:hover { background: linear-gradient(180deg, #ff917a, #ff5a3f); }
 .links a:focus-visible { outline: 2px solid #c4381f; outline-offset: 4px; }
 
@@ -100,7 +85,7 @@
 .compact .description { font-size: 15px; margin-top: 14px !important; }
 
 @media (hover: hover) and (pointer: fine) {
-  .compact:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 #ffffff, 0 0 0 1px #ff624838, 0 40px 70px -30px #2b1f4a59; }
+  .compact:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px #ff624838, 0 40px 70px -30px #2b1f4a59; }
   .compact:hover .cover img { transform: scale(1.03); }
 }
 
@@ -115,11 +100,11 @@
 .collectionHeader a:focus-visible { outline: 2px solid #c4381f; outline-offset: 4px; }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 
-.status { padding: 30px 32px; border-radius: 26px; color: #474b58; font-size: 15px; line-height: 1.85; background: linear-gradient(160deg, #ffffffd1, #ffffff8c); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px #1a1d2a12, 0 24px 50px -30px #2b1f4a38; }
+.status { padding: 30px 32px; border-radius: 26px; color: #474b58; font-size: 15px; line-height: 1.85; background: #fffffff7; box-shadow: 0 0 0 1px #1a1d2a14, 0 24px 48px -30px #2b1f4a33; }
 .status p { margin: 0; }
 .status a { text-decoration: underline; text-underline-offset: 4px; }
-.status button { margin-top: 18px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; color: #14151b; font-size: 13px; cursor: pointer; background: #ffffffcc; box-shadow: inset 0 0 0 1px #1415201f, inset 0 1px 0 #fff; }
-.status button:hover { background: #fff; }
+.status button { margin-top: 18px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; color: #14151b; font-size: 13px; cursor: pointer; background: #f4f2ef; box-shadow: inset 0 0 0 1px #1415201f; }
+.status button:hover { background: #ece9e5; }
 .status button:focus-visible { outline: 2px solid #c4381f; outline-offset: 4px; }
 
 @media (max-width: 680px) {
@@ -142,6 +127,13 @@
 }
 
 @media (forced-colors: active) {
-  .article::before, .cover::after { display: none; }
+  .cover::after { display: none; }
   .article, .status, .links a { border: 1px solid CanvasText; }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .article { --muted: #43475a; --body: #33374a; }
+  .article, .status { box-shadow: 0 0 0 1px #14152047, 0 24px 48px -30px #2b1f4a33; }
+  .links a, .tags li, .status button, .collectionHeader a { background: #fff; box-shadow: inset 0 0 0 1px #14152059; }
+  .cover::after { display: none; }
 }

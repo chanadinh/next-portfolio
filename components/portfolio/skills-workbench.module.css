@@ -166,7 +166,7 @@
 .heading .eyebrow,.heading h3 em{color:#c4381f}
 .heading .intro,.discipline,.explorerTop>span{color:#5a5f6d}
 .explorerTop>span>i{background:#ff6248}
-.number{border-color:#1415202e;color:#5a5f6d;background:#ffffffb3;border-radius:10px}
+.number{border-color:#1415202e;color:#5a5f6d;background:#fff;border-radius:10px}
 .connector{background:#14152024}.connector::after{border-color:#14152040}
 .selector:hover .number{border-color:#c4381f;color:#c4381f}.selector:hover .connector{background:#c4381f80}
 .choice[value=ai]:checked~.choices [for=skill-ai] .number,
@@ -181,7 +181,7 @@
 .ribbon{border-block-color:#14152014}
 .ribbonTool{color:#3a3e4b}.ribbonTool .logoTile{background:#ffffffcc;box-shadow:0 0 0 1px #14152012}.ribbonTool i{background:#ff6248}
 
-.panels{color:#14151b;border-top:0;border-radius:28px;background:linear-gradient(160deg,#ffffffd1,#ffffff94 50%,#ffffff7a);box-shadow:inset 0 1px 0 #fff,0 0 0 1px #1a1d2a12,0 30px 60px -30px #2b1f4a38}
+.panels{color:#14151b;border-top:0;border-radius:28px;background:#fffffff7;box-shadow:0 0 0 1px #1a1d2a14,0 1px 2px #1a1d2a0a,0 24px 48px -30px #2b1f4a33}
 .panels::before{inset:0 auto auto 6%;background:linear-gradient(90deg,transparent,#ff6248,transparent)}
 .panel{background:radial-gradient(ellipse at 100% 0,#ff62480f,transparent 60%)}
 .panel:focus-visible{outline-color:#c4381f}
@@ -189,23 +189,23 @@
 .index{color:#9a9eab}.index>span{color:#ff6248}
 .story .description,.evidence p{color:#474b58}
 .evidence{border-left-color:#ff6248}.evidence>.eyebrow{color:#c4381f}.evidence a:hover{color:#c4381f}
-.diagram{border-color:#1415201a;border-radius:20px;background-color:#ffffff73;background-image:radial-gradient(#14152024 1px,transparent 1px)}
+.diagram{border-color:#1415201a;border-radius:20px;background-color:#f8f7f5;background-image:radial-gradient(#14152024 1px,transparent 1px)}
 .diagram::before{background:linear-gradient(180deg,transparent 45%,#ff624812 50%,transparent 55%)}
 .diagram .diagramFoot,.inventory{border-top-color:#14152014}
 .circuitNote{background:#fffffff2;border-radius:6px;box-shadow:0 0 0 1px #14152012}
 .baseWire{stroke:#ff624866}.signal{stroke:#ff6248;filter:drop-shadow(0 0 3px #ff624899)}
-.nodes li{border-radius:12px;border-color:#14152024;background:#ffffffb3;box-shadow:inset 0 1px 0 #fff,0 6px 16px -8px #2b1f4a33}
+.nodes li{border-radius:12px;border-color:#14152024;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 4px 10px -6px #2b1f4a33}
 .nodes li:nth-child(4){border-color:#ff6248}
 .nodeLight{background:#c9c6c2}
 .packetGlow i{background:radial-gradient(circle,#ff624873 0,#ff624826 38%,transparent 70%)}
 .toolGroup h5{color:#c4381f}
-.toolGroup li{border-radius:14px;color:#2c2f3a;background:#ffffffa6;border-color:#14152017;box-shadow:inset 0 1px 0 #fff}
+.toolGroup li{border-radius:14px;color:#2c2f3a;background:#f6f4f1;border-color:#14152012;box-shadow:none}
 .toolGroup li::before{background:radial-gradient(140px circle at var(--pointer-x,50%) var(--pointer-y,50%),#ff62481f,transparent 80%)}
 .logoTile{border-radius:6px;background:#fff;box-shadow:0 0 0 1px #14152012}
 .conceptTile{background:#ff624814;color:#c4381f;border-color:#ff624833}
-@keyframes nodeBreathe{0%,32%,100%{border-color:#14152024;background:#ffffffb3}10%,20%{border-color:#ff6248;background:#fff1ed}}
+@keyframes nodeBreathe{0%,32%,100%{border-color:#14152024;background:#fff}10%,20%{border-color:#ff6248;background:#fff1ed}}
 @keyframes nodeLight{0%,32%,100%{background:#c9c6c2;box-shadow:none}10%,20%{background:#ff6248;box-shadow:0 0 9px #ff6248}}
-@media(hover:hover) and (pointer:fine){:global([data-motion=running]) .toolGroup li:hover{border-color:#ff624866;box-shadow:inset 0 1px 0 #fff,0 12px 24px -12px #2b1f4a4d}}
+@media(hover:hover) and (pointer:fine){:global([data-motion=running]) .toolGroup li:hover{border-color:#ff624866;background:#fff;box-shadow:0 12px 24px -12px #2b1f4a4d}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nodes li{background:#fff}}
 @media(max-width:680px){.selector{border-bottom-color:#1415201a}}
 
@@ -216,3 +216,4 @@
 .lensCopy .connector{background:#c4381f}
 .lensCopy .connector::after{border-color:#c4381f}
 .lensCopy .selector{border-bottom-color:#c4381f}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.panels{box-shadow:0 0 0 1px #14152047}.nodes li,.toolGroup li,.number{background:#fff;border-color:#14152059}}
