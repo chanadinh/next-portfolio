@@ -267,6 +267,17 @@
 .circuitTop { top: 16px; }
 .circuitBottom { bottom: 14px; justify-content: flex-end; }
 .circuitBottom > span { text-align: right; }
+
+/* The circuit in 3D (Circuit3D): a canvas laid exactly over the card, faded in
+   once its first frame is drawn, when the flat map underneath steps aside. */
+.circuit3d, .circuit3dLabels { position: absolute; z-index: 2; top: 24px; bottom: 24px; left: 0; width: 100%; height: calc(100% - 48px); border-radius: 30px; opacity: 0; pointer-events: none; transition: opacity .6s ease; }
+.circuit3d { touch-action: pan-y; cursor: grab; }
+.circuit3d[data-dragging] { cursor: grabbing; }
+.circuit3dLabels { overflow: hidden; }
+.circuit3dLabels span { position: absolute; left: 0; top: 0; color: #ffffffe6; font-family: var(--font-label), monospace; font-size: 10px; letter-spacing: .06em; text-shadow: 0 1px 4px #5a1f4a66; will-change: transform; }
+.portraitStage[data-circuit='3d'] .circuit3d { opacity: 1; pointer-events: auto; }
+.portraitStage[data-circuit='3d'] .circuit3dLabels { opacity: 1; }
+.portraitStage[data-circuit='3d'] .circuitMap { visibility: hidden; }
 .portraitFrame::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(155deg, #ffffff47 0%, #ffffff00 28%, #ffffff00 70%, #ff62481f 100%); box-shadow: inset 0 1px 0 #ffffff99, inset 0 0 0 1px #ffffff33; }
 
 /* Glass slats behind the portrait, lit coral from inside. */
@@ -639,6 +650,7 @@
   .card, .library, .header, .footer, .chapter, .plainLink, .solidButton, .resumeLink { border: 1px solid CanvasText; }
   .circuitCard { background: Canvas; }
   .navLens { border: 2px solid Highlight; background: Canvas; }
+  .circuit3d, .circuit3dLabels { display: none; }
   .circuitTrack, .circuitSectors { stroke: CanvasText; }
   .heroName > .nameWord, .heroHeading em, .sectionHeading em, .racingCopy em, .bridge strong, .pitBoard strong, .posterTitle { color: CanvasText; background: none; }
 }

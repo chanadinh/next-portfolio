@@ -9,6 +9,7 @@ import PortfolioHeader from './PortfolioHeader';
 import ContactForm from './ContactForm';
 import ProjectLibrary from './ProjectLibrary';
 import SkillsWorkbench from './SkillsWorkbench';
+import Circuit3D from './Circuit3D';
 import GlassRefract from './GlassRefract';
 import PortfolioMotion, { MotionToggle } from './PortfolioMotion';
 import styles from './portfolio.module.css';
@@ -31,7 +32,7 @@ const speedTrace = 'M0 64 L34 62 L52 24 L118 20 L132 58 L150 66 L176 60 L196 30 
 const circuit = 'M50 236 L176 236 Q208 236 206 204 L200 140 Q198 118 214 104 Q228 90 214 72 Q198 54 172 64 L104 92 Q84 100 78 80 Q72 58 50 62 Q30 66 32 92 L36 150 Q38 172 58 178 Q74 184 64 200 L44 224 Q38 236 50 236 Z';
 const sectorLabels = [{ label: 'S1', x: 128, y: 222 }, { label: 'S2', x: 162, y: 204 }, { label: 'S3', x: 140, y: 106 }, { label: 'S4', x: 56, y: 132 }];
 
-/** The hero artwork: a lap of a glass circuit, with a car running the racing line. Decorative. */
+/** The hero artwork: a lap of a glass circuit, with a car running the racing line. Decorative; Circuit3D replaces the map with a model once it can. */
 function Circuit() {
   return <div className={styles.circuitCard} aria-hidden="true">
     <svg className={styles.circuitMap} viewBox="0 0 240 300">
@@ -46,7 +47,7 @@ function Circuit() {
       {sectorLabels.map(({ label, x, y }) => <text key={label} x={x} y={y} className={styles.circuitLabel}>{label}</text>)}
       </g>
     </svg>
-    <div className={styles.circuitTop}><span>CD/ Circuit</span><span>Lap 01</span></div>
+    <div className={styles.circuitTop}><span>CD/ Circuit</span><span data-lap-count>Lap 01</span></div>
   </div>;
 }
 
@@ -71,12 +72,13 @@ export default function Portfolio() {
                 <div className={styles.actions}><a href="#work" className={styles.solidButton}>See my projects <ArrowUpRight size={18} aria-hidden="true" /></a><a href="#story" className={styles.plainLink}>My background <ArrowDown size={17} aria-hidden="true" /></a></div>
               </div>
             </div>
-            <figure className={styles.portraitStage} data-reveal="right">
+            <figure className={styles.portraitStage} data-reveal="right" data-circuit-stage>
               <div className={styles.portraitArtwork}>
                 <div className={styles.speedLines} aria-hidden="true"><i /><i /><i /></div>
                 <GlassRefract className={styles.portraitFrame} radius={30} bevel={26} shift={16} chroma={0.12}>
                   <Circuit />
                 </GlassRefract>
+                <Circuit3D path={circuit} labels={sectorLabels} />
               </div>
               <figcaption className={styles.portraitChips}><span>CS at UCF</span><span>Cybersecurity · Siemens Energy</span><span><Trophy size={13} aria-hidden="true" /> Hackathon award, 2025</span></figcaption>
             </figure>
