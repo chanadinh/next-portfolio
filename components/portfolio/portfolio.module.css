@@ -209,6 +209,13 @@
   .header { background: #fffffff2; }
 }
 
+/* Chromium only (HeaderRefraction): the rim bends what passes under the bar.
+   A little more see-through, so there is something to bend. */
+.header[data-refract] {
+  background: linear-gradient(180deg, #ffffffb8, #ffffff80);
+  backdrop-filter: var(--header-bend) blur(10px) saturate(180%);
+}
+
 /* ---------- Hero ---------- */
 
 .hero { padding: 64px 0 30px; }
