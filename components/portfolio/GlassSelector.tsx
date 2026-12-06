@@ -24,6 +24,7 @@ export default function GlassSelector({ options }: { options: Option[] }) {
   const lens = useRef<HTMLSpanElement>(null);
   const [box, setBox] = useState<Box | null>(null);
   const [ready, setReady] = useState(false);
+  const [moving, setMoving] = useState(false);
   const map = useGlassMap(box ? { width: box.width, height: box.height, radius: LENS.radius, bevel: LENS.bevel } : null);
 
   useEffect(() => {
@@ -32,6 +33,7 @@ export default function GlassSelector({ options }: { options: Option[] }) {
     if (!track || !group) return;
     const choices = track, fieldset = group;
     let frame = 0;
+    let settle: ReturnType<typeof setTimeout> | undefined;
     function measure() {
       const checked = fieldset.querySelector<HTMLInputElement>('input[type=radio]:checked');
       const label = checked && choices.querySelector<HTMLElement>(`label[for="${checked.id}"]`);
@@ -42,17 +44,24 @@ export default function GlassSelector({ options }: { options: Option[] }) {
     measure();
     // Turn on the glide only after the lens has been placed, so it appears in place.
     frame = requestAnimationFrame(() => { frame = requestAnimationFrame(() => setReady(true)); });
-    fieldset.addEventListener('change', measure);
+    // A new choice squishes the lens along its path; it springs back as it lands.
+    function choose() {
+      measure();
+      setMoving(true);
+      clearTimeout(settle);
+      settle = setTimeout(() => setMoving(false), 180);
+    }
+    fieldset.addEventListener('change', choose);
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
     observer?.observe(choices);
-    return () => { cancelAnimationFrame(frame); fieldset.removeEventListener('change', measure); observer?.disconnect(); };
+    return () => { cancelAnimationFrame(frame); clearTimeout(settle); fieldset.removeEventListener('change', choose); observer?.disconnect(); };
   }, []);
 
   const position = box ? {
     '--lens-x': `${box.x}px`, '--lens-y': `${box.y}px`, '--lens-w': `${box.width}px`, '--lens-h': `${box.height}px`, '--track-w': `${box.track}px`,
   } as CSSProperties : undefined;
 
-  return <span ref={lens} className={styles.glassLens} style={position} data-placed={box ? 'true' : 'false'} data-ready={ready ? 'true' : 'false'} aria-hidden="true">
+  return <span ref={lens} className={styles.glassLens} style={position} data-placed={box ? 'true' : 'false'} data-ready={ready ? 'true' : 'false'} data-moving={moving ? 'true' : 'false'} aria-hidden="true">
     {map && <GlassFilter map={map} shift={LENS.shift} chroma={LENS.chroma} />}
     <span className={styles.lensContent} style={map ? { filter: `url(#${map.id})` } : undefined}>
       <span className={`${styles.choices} ${styles.lensCopy}`}>

@@ -142,10 +142,11 @@
 /* Glass selection lens (GlassSelector). The lens springs to the chosen
    discipline and refracts a highlighted copy of the options, kept aligned by
    moving the copy the opposite way. The real labels underneath stay the controls. */
-.glassLens{position:absolute;left:0;top:0;z-index:1;display:block;width:var(--lens-w,0px);height:var(--lens-h,0px);border-radius:22px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(var(--lens-x,0px),var(--lens-y,0px));box-shadow:0 12px 26px #1012141f,0 2px 6px #10121414}
+.glassLens{position:absolute;left:0;top:0;z-index:1;display:block;width:var(--lens-w,0px);height:var(--lens-h,0px);border-radius:22px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(var(--lens-x,0px),var(--lens-y,0px));box-shadow:0 1px 1px #1012140f,0 10px 22px -10px #10121440,0 28px 46px -26px #ff624873}
 .glassLens[data-placed=true]{opacity:1}
-.glassLens::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,#ffffff59 0,#ffffff00 30%,#ffffff00 72%,#ffffff26 100%);box-shadow:inset 1.5px 1.5px 0 #ffffffe6,inset -1px -1px 0 #ffffff8c,inset 0 0 0 1px #1012141a}
-.lensContent{position:absolute;inset:0;display:block;overflow:hidden;background:#f9f7f2}
+.glassLens::before{content:'';position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(140deg,#fff 0%,#ffffffa6 18%,#ffffff26 45%,#ffffff14 62%,#ffffffbf 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.glassLens::after{content:'';position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 20% at 50% 0%,#ffffffb3,#ffffff00),radial-gradient(70% 40% at 80% 110%,#ff624824,#ff624800);box-shadow:inset 0 -12px 18px -16px #ffffff,inset 0 0 0 .5px #1012141f}
+.lensContent{position:absolute;inset:0;display:block;overflow:hidden;background:linear-gradient(180deg,#f7f4ee,#f0ece4)}
 .lensCopy{position:absolute;left:0;top:0;width:var(--track-w,100%);transform:translate(calc(var(--lens-x,0px) * -1),calc(var(--lens-y,0px) * -1))}
 .lensCopy .number{background:#101214;border-color:#101214;color:#ff806a}
 .lensCopy .discipline{color:#a12e20}
@@ -153,5 +154,7 @@
 .lensCopy .connector::after{border-color:#a12e20}
 .lensCopy .selector{border-bottom-color:#a12e20}
 .glassLens[data-ready=true],.glassLens[data-ready=true] .lensCopy{transition:transform .75s cubic-bezier(.3,1.25,.5,1);transition-timing-function:linear(0,.084,.268,.479,.671,.825,.934,1.003,1.04,1.053,1.053,1.044,1.033,1.022,1.013,1.006,1.001,.998,.997,.997,1)}
+.glassLens[data-ready=true]{transition:transform .75s cubic-bezier(.3,1.25,.5,1),scale .55s cubic-bezier(.3,1.25,.5,1);transition-timing-function:linear(0,.084,.268,.479,.671,.825,.934,1.003,1.04,1.053,1.053,1.044,1.033,1.022,1.013,1.006,1.001,.998,.997,.997,1),linear(0,.084,.268,.479,.671,.825,.934,1.003,1.04,1.053,1.053,1.044,1.033,1.022,1.013,1.006,1.001,.998,.997,.997,1)}
+.glassLens[data-moving=true]{scale:1.07 .92;transition-duration:.75s,.18s;transition-timing-function:linear(0,.084,.268,.479,.671,.825,.934,1.003,1.04,1.053,1.053,1.044,1.033,1.022,1.013,1.006,1.001,.998,.997,.997,1),ease-out}
 .choice:focus-visible~.choices .glassLens{outline:2px solid #a12e20;outline-offset:3px}
 @media(forced-colors:active){.glassLens{display:none}}
