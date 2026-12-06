@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, ArrowUpRight, Flag } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Flag, Gauge } from 'lucide-react';
 import { portfolio } from '../../content/portfolio';
 import { story } from '../../content/story';
 import { displayFont, labelFont } from '../../lib/portfolio-fonts';
@@ -24,7 +24,7 @@ const pitBoard = [
   { value: 'P1', label: 'Best Personal Project', source: 'Nosu AI Hackathon · Paemon' },
 ];
 
-// A stylised speed trace for the off-duty card: straights, braking, corners.
+// A stylised speed trace for the approach card: straights, braking, corners.
 const speedTrace = 'M0 64 L34 62 L52 24 L118 20 L132 58 L150 66 L176 60 L196 30 L250 26 L264 52 L288 56 L304 34 L332 18 L376 16 L392 44 L420 50';
 
 // An invented circuit, split into four sectors: one for each chapter of the page.
@@ -79,7 +79,7 @@ export default function Portfolio() {
                   <Circuit />
                 </GlassRefract>
               </div>
-              <figcaption className={styles.portraitChips}><span>CS at UCF</span><span>Cybersecurity · Siemens Energy</span><span><Flag size={13} aria-hidden="true" /> F1, through and through</span></figcaption>
+              <figcaption className={styles.portraitChips}><span>CS at UCF</span><span>Cybersecurity · Siemens Energy</span><span><Gauge size={13} aria-hidden="true" /> Engineered for pace</span></figcaption>
             </figure>
           </div>
           <ul className={styles.pitBoard} aria-label="Highlights">{pitBoard.map(item => <li className={styles.glass} key={item.value} data-reveal><strong>{item.value}</strong><span>{item.label}</span><small>{item.source}</small></li>)}</ul>
@@ -128,16 +128,16 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="off-duty" className={styles.section} aria-labelledby="racing-title" data-motion-zone data-sector="4">
-        <div className={styles.container}><Chapter number="04">There’s a person behind all of this.</Chapter><div className={styles.racingLayout}>
+      <section id="approach" className={styles.section} aria-labelledby="approach-title" data-motion-zone data-sector="4">
+        <div className={styles.container}><Chapter number="04">Small gains, every lap.</Chapter><div className={styles.racingLayout}>
           <div className={`${styles.glass} ${styles.racingPoster}`} aria-hidden="true" data-reveal="left">
             <div className={styles.startLights}><i /><i /><i /><i /><i /></div>
-            <span className={styles.posterTitle}>OFF<br />DUTY<span className={styles.racingSlash}>/</span></span>
+            <span className={styles.posterTitle}>FULL<br />PACE<span className={styles.racingSlash}>/</span></span>
             <svg className={styles.speedTrace} viewBox="0 0 420 80" preserveAspectRatio="none"><path d={speedTrace} className={styles.traceBase} /><path d={speedTrace} pathLength={1} className={styles.traceLive} /></svg>
             <div className={styles.checkered} />
-            <small>RACING. ENGINEERING. STRATEGY. PEOPLE.</small>
+            <small>MEASURE. ITERATE. STRATEGIZE. TOGETHER.</small>
           </div>
-          <div className={styles.racingCopy} data-reveal="right"><Flag size={28} aria-hidden="true" /><h2 id="racing-title">Formula 1.<br /><em>All of it.</em></h2><p>{portfolio.offTheClock.description}</p><a className={styles.plainLink} href={`mailto:${portfolio.email}?subject=${encodeURIComponent('Let’s talk F1')}`}>Talk F1 with me <ArrowUpRight size={17} aria-hidden="true" /></a></div>
+          <div className={styles.racingCopy} data-reveal="right"><Flag size={28} aria-hidden="true" /><h2 id="approach-title">Built for pace.<br /><em>Tuned by data.</em></h2><p>{portfolio.approach.description}</p><a className={styles.plainLink} href={`mailto:${portfolio.email}?subject=${encodeURIComponent('Let’s build something')}`}>{portfolio.approach.invitation} <ArrowUpRight size={17} aria-hidden="true" /></a></div>
         </div></div>
       </section>
 
@@ -145,6 +145,6 @@ export default function Portfolio() {
         <div className={styles.container}><div className={`${styles.glass} ${styles.contactGrid}`}><div data-reveal="left"><p className={styles.overline}>The next chapter</p><h2 id="contact-title" className={styles.sectionHeading}>What should<br />we <em>build next?</em></h2><p>Have an AI, software, or cybersecurity problem to work on? I’d like to hear about it.</p><a className={styles.emailLink} href={`mailto:${portfolio.email}`}>{portfolio.email}<ArrowUpRight size={18} aria-hidden="true" /></a><div className={styles.socialLinks}><a href="https://github.com/chanadinh" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="/linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="/resume" target="_blank" rel="noopener noreferrer">Résumé ↗</a></div></div><ContactForm /></div></div>
       </section>
     </main>
-    <footer className={styles.footer}><Link href="/" className={styles.wordmark}>CD<span>/</span></Link><span>AI. Software. Cybersecurity. A little F1.</span><a href="https://github.com/chanadinh/next-portfolio" target="_blank" rel="noopener noreferrer">Built by Chan Dinh ↗</a></footer>
+    <footer className={styles.footer}><Link href="/" className={styles.wordmark}>CD<span>/</span></Link><span>AI. Software. Cybersecurity. Built for pace.</span><a href="https://github.com/chanadinh/next-portfolio" target="_blank" rel="noopener noreferrer">Built by Chan Dinh ↗</a></footer>
   </PortfolioMotion>;
 }

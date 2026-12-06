@@ -22,7 +22,7 @@ export default function ContactForm() {
   return <form className={styles.contactForm} onSubmit={submit} data-reveal="right">
     <fieldset disabled={pending}><legend className={styles.srOnly}>Send Chan a message</legend>
       <div className={styles.formRow}><label>Name<input name="name" autoComplete="name" required maxLength={120} /></label><label>Email<input name="email" type="email" autoComplete="email" required maxLength={254} /></label></div>
-      <label>What’s on your mind?<input name="subject" required maxLength={200} placeholder="A role, a project, a race…" /></label>
+      <label>What’s on your mind?<input name="subject" required maxLength={200} placeholder="A role, a project, an idea…" /></label>
       <label>Your message<textarea name="message" required rows={4} maxLength={5000} /></label>
       <button className={styles.solidButton} type="submit">{pending ? 'Sending…' : 'Send message'}<ArrowUpRight size={17} aria-hidden="true" /></button>
     </fieldset>

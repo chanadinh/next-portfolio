@@ -8,11 +8,11 @@ export const portfolio = {
   email: 'chandinh.jobs@gmail.com',
   website: 'https://chandinh.dev',
   resume: '/resume',
-  offTheClock: {
-    eyebrow: 'Off the clock',
-    title: 'Formula 1, all of it.',
-    description: 'Away from code, I’m an F1 fan—the racing, the engineering, the strategy, and the personalities. I’m here for the whole sport.',
-    invitation: 'Talk F1 with me',
+  // How Chan works, in the language of a pit wall: the visuals carry the racing, the words stay on the work.
+  approach: {
+    eyebrow: 'How I work',
+    description: 'I work like a team chasing tenths: measure everything, change one thing at a time, and trust the people around me. Small, honest gains, lap after lap, are how complex systems get fast and stay reliable.',
+    invitation: 'Let’s build something fast',
   },
 };
 export const experiences = [
