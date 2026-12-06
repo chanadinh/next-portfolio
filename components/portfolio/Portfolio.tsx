@@ -30,7 +30,7 @@ const speedTrace = 'M0 64 L34 62 L52 24 L118 20 L132 58 L150 66 L176 60 L196 30 
 
 // An invented circuit, split into four sectors: one for each chapter of the page.
 const circuit = 'M50 236 L176 236 Q208 236 206 204 L200 140 Q198 118 214 104 Q228 90 214 72 Q198 54 172 64 L104 92 Q84 100 78 80 Q72 58 50 62 Q30 66 32 92 L36 150 Q38 172 58 178 Q74 184 64 200 L44 224 Q38 236 50 236 Z';
-const sectorLabels = [{ label: 'S1', x: 128, y: 222 }, { label: 'S2', x: 162, y: 204 }, { label: 'S3', x: 140, y: 106 }, { label: 'S4', x: 56, y: 132 }];
+const sectorLabels = [{ label: 'S1', x: 128, y: 222 }, { label: 'S2', x: 174, y: 128 }, { label: 'S3', x: 140, y: 106 }, { label: 'S4', x: 56, y: 132 }];
 
 /** The hero artwork: a lap of a glass circuit, with a car running the racing line. Decorative; Circuit3D replaces the map with a model once it can. */
 function Circuit() {
