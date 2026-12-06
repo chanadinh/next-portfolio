@@ -158,3 +158,52 @@
 .glassLens[data-moving=true]{scale:1.07 .92;transition-duration:.75s,.18s;transition-timing-function:linear(0,.084,.268,.479,.671,.825,.934,1.003,1.04,1.053,1.053,1.044,1.033,1.022,1.013,1.006,1.001,.998,.997,.997,1),ease-out}
 .choice:focus-visible~.choices .glassLens{outline:2px solid #a12e20;outline-offset:3px}
 @media(forced-colors:active){.glassLens{display:none}}
+
+/* Liquid glass. The workbench now sits in the dark lit room with the rest of
+   the page: the selector reads light-on-dark, the panels are a glass slab,
+   and the lens is a raised pane of tinted glass. */
+.workbench{color:#f2f1ee}
+.heading .eyebrow,.heading h3 em{color:#ff9a84}
+.heading .intro,.discipline,.explorerTop>span{color:#a6abb8}
+.explorerTop>span>i{background:#ff6248}
+.number{border-color:#ffffff33;color:#a6abb8;background:#ffffff0a;border-radius:10px}
+.connector{background:#ffffff1f}.connector::after{border-color:#ffffff40}
+.selector:hover .number{border-color:#ff9a84;color:#ff9a84}.selector:hover .connector{background:#ff9a8480}
+.choice[value=ai]:checked~.choices [for=skill-ai] .number,
+.choice[value=software]:checked~.choices [for=skill-software] .number,
+.choice[value=security]:checked~.choices [for=skill-security] .number,
+.choice[value=delivery]:checked~.choices [for=skill-delivery] .number{background:linear-gradient(180deg,#ff8063,#f24a2f);border-color:transparent;color:#1d0804}
+.choice[value=ai]:checked~.choices [for=skill-ai] .discipline,
+.choice[value=software]:checked~.choices [for=skill-software] .discipline,
+.choice[value=security]:checked~.choices [for=skill-security] .discipline,
+.choice[value=delivery]:checked~.choices [for=skill-delivery] .discipline{color:#ff9a84}
+.choice[value=ai]:focus-visible~.choices [for=skill-ai],
+.choice[value=software]:focus-visible~.choices [for=skill-software],
+.choice[value=security]:focus-visible~.choices [for=skill-security],
+.choice[value=delivery]:focus-visible~.choices [for=skill-delivery]{outline-color:#ff6248}
+.selectionLine{border-radius:999px;box-shadow:0 0 12px #ff6248}
+.ribbon{border-block-color:#ffffff14}
+.ribbonTool{color:#c7cad3}.ribbonTool .logoTile{background:#f5f3ef}.ribbonTool i{background:#ff6248}
+.panels{border-top:0;border-radius:28px;background:linear-gradient(160deg,#ffffff14,#ffffff05 50%),#0b0c1399;box-shadow:inset 0 1px 0 #ffffff1f,inset 0 0 0 1px #ffffff17,0 40px 80px -36px #000000f2}
+.panels::before{inset:0 auto auto 6%}
+.diagram{border-color:#ffffff1a;border-radius:20px;background-color:#ffffff06;background-image:radial-gradient(#ffffff1f 1px,transparent 1px)}
+.diagram .diagramFoot,.inventory{border-top-color:#ffffff14}
+.circuitNote{background:#0e0f17;border-radius:6px}
+.nodes li{border-radius:12px;border-color:#ffffff2e;background:#ffffff0d}
+.nodes li:nth-child(4){border-color:#ff6248}
+.toolGroup li{border-radius:14px;background:#ffffff08;border-color:#ffffff17}
+.conceptTile{background:#ff62481a;border-color:#ff624840;border-radius:6px}
+.logoTile{border-radius:6px}
+@keyframes nodeBreathe{0%,32%,100%{border-color:#ffffff2e;background:#ffffff0d}10%,20%{border-color:#ff806a;background:#ff624826}}
+@media(max-width:680px){.selector{border-bottom-color:#ffffff1a}}
+
+.glassLens{box-shadow:0 1px 1px #0000004d,0 12px 26px -10px #000000cc,0 28px 46px -26px #ff6248a6}
+.glassLens::before{background:linear-gradient(140deg,#ffffffd9 0%,#ffffff73 18%,#ffffff1a 45%,#ffffff0d 62%,#ffffff8c 100%)}
+.glassLens::after{background:radial-gradient(120% 22% at 50% 0%,#ffffff4d,#ffffff00),radial-gradient(70% 40% at 80% 110%,#ff624833,#ff624800);box-shadow:inset 0 -12px 18px -16px #ffffff99,inset 0 0 0 .5px #ffffff1f}
+.lensContent{background:linear-gradient(180deg,#2b2731,#1a1b24)}
+.lensCopy .number{background:linear-gradient(180deg,#ff8063,#f24a2f);border-color:transparent;color:#1d0804}
+.lensCopy .discipline{color:#ff9a84}
+.lensCopy .connector{background:#ff9a84}
+.lensCopy .connector::after{border-color:#ff9a84}
+.lensCopy .selector{border-bottom-color:#ff9a84}
+.choice:focus-visible~.choices .glassLens{outline-color:#ff6248}

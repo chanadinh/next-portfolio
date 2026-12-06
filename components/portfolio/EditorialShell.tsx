@@ -2,10 +2,12 @@ import { ReactNode } from 'react';
 import Link from 'next/link';
 import { displayFont, labelFont } from '../../lib/portfolio-fonts';
 import PortfolioHeader from './PortfolioHeader';
+import Aurora from './Aurora';
 import styles from './editorial.module.css';
 
 export default function EditorialShell({ children }: { children: ReactNode }) {
   return <div className={`${styles.shell} ${displayFont.variable} ${labelFont.variable}`}>
+    <Aurora />
     <a href="#page-content" className={styles.skipLink}>Skip to content</a>
     <PortfolioHeader />
     {children}

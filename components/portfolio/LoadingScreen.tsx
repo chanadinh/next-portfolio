@@ -1,4 +1,5 @@
 import { displayFont, labelFont } from '../../lib/portfolio-fonts';
+import Aurora from './Aurora';
 import styles from './loading-screen.module.css';
 
 type LoadingContext = 'portfolio' | 'dashboard' | 'session';
@@ -12,6 +13,7 @@ const status: Record<LoadingContext, string> = {
 export default function LoadingScreen({ context = 'portfolio' }: { context?: LoadingContext }) {
   return (
     <section className={`${styles.screen} ${displayFont.variable} ${labelFont.variable}`} aria-label={status[context]}>
+      <Aurora />
       <div className={styles.topline} aria-hidden="true">
         <span>Chan Dinh <span className={styles.slash}>/</span> {context === 'portfolio' ? 'Portfolio' : 'Dashboard'}</span>
         <span>chandinh.dev</span>

@@ -53,7 +53,10 @@ export function mountPortfolioMotion(root: HTMLElement) {
     frame = 0;
     if (!running || document.hidden) return;
     const distance = document.documentElement.scrollHeight - window.innerHeight;
-    progress?.style.setProperty('--scroll-progress', String(distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0));
+    const scrolled = String(distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0);
+    progress?.style.setProperty('--scroll-progress', scrolled);
+    // The background light drifts with the page, so each chapter sits in its own glow.
+    root.style.setProperty('--page-progress', scrolled);
     drawSectors();
     if (tiltTarget && pointer) {
       const rect = tiltTarget.getBoundingClientRect();

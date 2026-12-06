@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { mountPortfolioMotion } from '../../lib/portfolio-motion';
 import { mountFloatingHeader } from '../../lib/floating-header';
 import GlassFilter, { useGlassMap } from './GlassFilter';
+import Aurora from './Aurora';
 import styles from './portfolio.module.css';
 
 const SECTORS = [1, 2, 3, 4];
@@ -19,6 +20,7 @@ export default function PortfolioMotion({ children, className }: { children: Rea
     return () => { unmountMotion(); unmountHeader(); };
   }, []);
   return <div ref={root} className={className} data-portfolio-motion data-motion="paused">
+    <Aurora />
     <div className={styles.scrollProgress} data-scroll-progress aria-hidden="true">
       {SECTORS.map(sector => <span className={styles.sector} key={sector}><i data-sector-fill /></span>)}
     </div>
