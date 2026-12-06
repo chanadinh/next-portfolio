@@ -27,8 +27,13 @@ export default function GlassRefract({ children, className, radius, bevel = 22, 
     return () => observer.disconnect();
   }, []);
 
+  // The outer element clips to the rounded shape; the inner one is refracted.
+  // Filtering after the clip would pull the empty corners into the image and
+  // push bent pixels outside the shape.
   return <>
     {map && <GlassFilter map={map} shift={shift} chroma={chroma} />}
-    <div ref={element} className={className} style={map ? { filter: `url(#${map.id})` } : undefined}>{children}</div>
+    <div ref={element} className={className}>
+      <div style={map ? { filter: `url(#${map.id})` } : undefined}>{children}</div>
+    </div>
   </>;
 }
