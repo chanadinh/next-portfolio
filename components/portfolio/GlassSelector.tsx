@@ -5,7 +5,7 @@ import GlassFilter, { useGlassMap } from './GlassFilter';
 import styles from './skills-workbench.module.css';
 
 type Option = { id: string; name: string; verb: string };
-type Box = { x: number; y: number; width: number; height: number; track: number };
+type Box = { x: number; y: number; width: number; height: number; track: number; compact: boolean };
 
 // The lens reaches past the label on the left (into the previous option's right
 // padding) and above and below it, so the label sits on the flat middle of the
@@ -14,6 +14,12 @@ const REACH_LEFT = 16;
 const REACH_Y = 10;
 const TRIM_RIGHT = 4;
 const LENS = { radius: 22, bevel: 12, shift: 10, chroma: 0.08 };
+// On phones the options sit in two columns with no gutter to borrow: the lens
+// barely leaves the column, covers the whole option (its underline too, so the
+// rim never bends it), and has a thinner rim so the number and the arrow stay
+// on the flat glass. Matches the stylesheet's two-column breakpoint.
+const COMPACT = '(max-width: 680px)';
+const COMPACT_LENS = { reachLeft: 8, reachY: 8, trimRight: 0, bevel: 8, shift: 8 };
 
 /**
  * The selection indicator for the skill disciplines: a glass lens that springs
@@ -25,7 +31,7 @@ export default function GlassSelector({ options }: { options: Option[] }) {
   const [box, setBox] = useState<Box | null>(null);
   const [ready, setReady] = useState(false);
   const [moving, setMoving] = useState(false);
-  const map = useGlassMap(box ? { width: box.width, height: box.height, radius: LENS.radius, bevel: LENS.bevel } : null);
+  const map = useGlassMap(box ? { width: box.width, height: box.height, radius: LENS.radius, bevel: box.compact ? COMPACT_LENS.bevel : LENS.bevel } : null);
 
   useEffect(() => {
     const track = lens.current?.parentElement;
@@ -38,10 +44,15 @@ export default function GlassSelector({ options }: { options: Option[] }) {
       const checked = fieldset.querySelector<HTMLInputElement>('input[type=radio]:checked');
       const label = checked && choices.querySelector<HTMLElement>(`label[for="${checked.id}"]`);
       if (!label) return;
-      const x = label.offsetLeft - REACH_LEFT;
-      setBox({ x, y: label.offsetTop - REACH_Y, width: label.offsetWidth + REACH_LEFT - TRIM_RIGHT, height: label.offsetHeight + REACH_Y * 2, track: choices.offsetWidth });
+      const compact = window.matchMedia(COMPACT).matches;
+      const reachLeft = compact ? COMPACT_LENS.reachLeft : REACH_LEFT;
+      const reachY = compact ? COMPACT_LENS.reachY : REACH_Y;
+      const trimRight = compact ? COMPACT_LENS.trimRight : TRIM_RIGHT;
+      setBox({ x: label.offsetLeft - reachLeft, y: label.offsetTop - reachY, width: label.offsetWidth + reachLeft - trimRight, height: label.offsetHeight + reachY * 2, track: choices.offsetWidth, compact });
     }
     measure();
+    // With the lens in place it marks the choice, so the plain underline can rest.
+    choices.dataset.lens = 'true';
     // Turn on the glide only after the lens has been placed, so it appears in place.
     frame = requestAnimationFrame(() => { frame = requestAnimationFrame(() => setReady(true)); });
     // A new choice squishes the lens along its path; it springs back as it lands.
@@ -54,7 +65,7 @@ export default function GlassSelector({ options }: { options: Option[] }) {
     fieldset.addEventListener('change', choose);
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
     observer?.observe(choices);
-    return () => { cancelAnimationFrame(frame); clearTimeout(settle); fieldset.removeEventListener('change', choose); observer?.disconnect(); };
+    return () => { cancelAnimationFrame(frame); clearTimeout(settle); fieldset.removeEventListener('change', choose); observer?.disconnect(); delete choices.dataset.lens; };
   }, []);
 
   const position = box ? {
@@ -62,7 +73,7 @@ export default function GlassSelector({ options }: { options: Option[] }) {
   } as CSSProperties : undefined;
 
   return <span ref={lens} className={styles.glassLens} style={position} data-placed={box ? 'true' : 'false'} data-ready={ready ? 'true' : 'false'} data-moving={moving ? 'true' : 'false'} aria-hidden="true">
-    {map && <GlassFilter map={map} shift={LENS.shift} chroma={LENS.chroma} />}
+    {map && <GlassFilter map={map} shift={box?.compact ? COMPACT_LENS.shift : LENS.shift} chroma={LENS.chroma} />}
     <span className={styles.lensContent} style={map ? { filter: `url(#${map.id})` } : undefined}>
       <span className={`${styles.choices} ${styles.lensCopy}`}>
         {options.map((option, index) => <span className={styles.selector} key={option.id}>

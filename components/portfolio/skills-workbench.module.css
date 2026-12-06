@@ -217,3 +217,5 @@
 .lensCopy .connector::after{border-color:#c4381f}
 .lensCopy .selector{border-bottom-color:#c4381f}
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.panels{box-shadow:0 0 0 1px #14152047}.nodes li,.toolGroup li,.number{background:#fff;border-color:#14152059}}
+/* Phones: the lens covers the whole option, so the copy inside it drops the underline the rim would bend. */
+@media(max-width:680px){.lensCopy .selector{border-bottom-color:transparent}.choices[data-lens] > .selector{border-bottom-color:#1415201f!important}}
