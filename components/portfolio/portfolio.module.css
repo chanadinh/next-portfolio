@@ -219,7 +219,30 @@
 .portraitStage { position: relative; justify-self: center; width: 100%; max-width: 330px; }
 .portraitArtwork { position: relative; isolation: isolate; padding: 24px 0; }
 .portraitFrame { position: relative; z-index: 1; width: 100%; border-radius: 30px; overflow: hidden; box-shadow: 0 40px 70px -32px #2b1f4a73, 0 0 0 1px #ffffff, 0 0 0 2px #1a1d2a12; }
-.portraitFrame img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+
+/* The circuit card: a slab of coral-to-violet glass with a lap drawn on it. */
+.circuitCard {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(80% 60% at 15% 5%, #ffb199 0%, #ffb19900 60%),
+    radial-gradient(70% 55% at 100% 100%, #8f6bff 0%, #8f6bff00 65%),
+    radial-gradient(60% 50% at 0% 100%, #3fd3c0b3 0%, #3fd3c000 60%),
+    linear-gradient(155deg, #ff7a5c 0%, #f0608f 48%, #a17cff 100%);
+}
+.circuitMap { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.circuitKerb { stroke: #ffffff4d; stroke-width: 22; }
+.circuitTrack { stroke: #fffffff2; stroke-width: 13; filter: drop-shadow(0 6px 10px #5a1f4a40); }
+.circuitSectors { stroke: #14151b; stroke-width: 13; stroke-linecap: butt; stroke-dasharray: .45 24.55; }
+.circuitTrail { stroke: #ff6248; stroke-width: 4; stroke-dasharray: 14 86; stroke-dashoffset: -26; opacity: .75; }
+.circuitCar { stroke: #ff3a22; stroke-width: 9; stroke-dasharray: .01 99.99; stroke-dashoffset: -40; filter: drop-shadow(0 0 4px #ff3a22) drop-shadow(0 0 1px #fff); }
+.circuitLabel { fill: #ffffffe6; stroke: none; font-family: var(--font-label), monospace; font-size: 10px; letter-spacing: .06em; }
+.circuitTop, .circuitBottom { position: absolute; left: 18px; right: 18px; display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-label), monospace; font-size: 10px; letter-spacing: .06em; line-height: 1.5; text-transform: uppercase; text-shadow: 0 1px 6px #5a1f4a40; }
+.circuitTop { top: 16px; }
+.circuitBottom { bottom: 14px; justify-content: flex-end; }
+.circuitBottom > span { text-align: right; }
 .portraitFrame::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(155deg, #ffffff47 0%, #ffffff00 28%, #ffffff00 70%, #ff62481f 100%); box-shadow: inset 0 1px 0 #ffffff99, inset 0 0 0 1px #ffffff33; }
 
 /* Glass slats behind the portrait, lit coral from inside. */
@@ -517,6 +540,8 @@
 .page[data-motion=running] .portraitChips span:nth-child(2) { animation-delay: -2.4s; }
 .page[data-motion=running] .portraitChips span:nth-child(3) { animation-delay: -4.6s; }
 .page[data-motion=running] .heroBottom > a svg { animation: scrollNudge 2.8s ease-in-out infinite; }
+.page[data-motion=running] .circuitCar { animation: circuitLap 7s linear infinite; }
+.page[data-motion=running] .circuitTrail { animation: circuitTrail 7s linear infinite; }
 
 .page[data-motion=running] .startLights i { animation: startingGrid 6s ease-in-out infinite; }
 .page[data-motion=running] .startLights i:nth-child(2) { animation-delay: .3s; }
@@ -552,6 +577,8 @@
 @keyframes traceDraw { 0% { stroke-dashoffset: 1; } 55%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
 @keyframes checkeredRun { to { background-position: 32px 0; } }
 @keyframes racingDrift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(14px); } }
+@keyframes circuitLap { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+@keyframes circuitTrail { from { stroke-dashoffset: 14; } to { stroke-dashoffset: -86; } }
 @keyframes flagWave { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(9deg); } }
 
 /* Lights out. On the first visit of a session five lamps light one by one,
@@ -580,6 +607,8 @@
 @media (forced-colors: active) {
   .glass::before, .library::before, .header::after, .portraitFrame::after, .projectGlass::after { display: none; }
   .glass, .library, .header, .footer, .chapter, .plainLink, .solidButton, .resumeLink { border: 1px solid CanvasText; }
+  .circuitCard { background: Canvas; }
+  .circuitTrack, .circuitSectors { stroke: CanvasText; }
   .heroName > .nameWord, .heroHeading em, .sectionHeading em, .racingCopy em, .bridge strong, .pitBoard strong, .posterTitle { color: CanvasText; background: none; }
 }
 

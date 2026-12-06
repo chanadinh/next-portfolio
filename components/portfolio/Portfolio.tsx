@@ -27,6 +27,30 @@ const pitBoard = [
 // A stylised speed trace for the off-duty card: straights, braking, corners.
 const speedTrace = 'M0 64 L34 62 L52 24 L118 20 L132 58 L150 66 L176 60 L196 30 L250 26 L264 52 L288 56 L304 34 L332 18 L376 16 L392 44 L420 50';
 
+// An invented circuit, split into four sectors: one for each chapter of the page.
+const circuit = 'M50 236 L176 236 Q208 236 206 204 L200 140 Q198 118 214 104 Q228 90 214 72 Q198 54 172 64 L104 92 Q84 100 78 80 Q72 58 50 62 Q30 66 32 92 L36 150 Q38 172 58 178 Q74 184 64 200 L44 224 Q38 236 50 236 Z';
+const sectorLabels = [{ label: 'S1', x: 128, y: 222 }, { label: 'S2', x: 162, y: 204 }, { label: 'S3', x: 140, y: 106 }, { label: 'S4', x: 56, y: 132 }];
+
+/** The hero artwork: a lap of a glass circuit, with a car running the racing line. Decorative. */
+function Circuit() {
+  return <div className={styles.circuitCard} aria-hidden="true">
+    <svg className={styles.circuitMap} viewBox="0 0 240 300">
+      <defs><pattern id="circuit-flag" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#14151b" /><rect x="2" y="2" width="2" height="2" fill="#14151b" /><rect x="2" width="2" height="2" fill="#fff" /><rect y="2" width="2" height="2" fill="#fff" /></pattern></defs>
+      <g transform="translate(14 22) scale(.88)">
+      <path d={circuit} className={styles.circuitKerb} />
+      <path d={circuit} className={styles.circuitTrack} />
+      <path d={circuit} pathLength={100} className={styles.circuitSectors} />
+      <rect x="84" y="228" width="8" height="16" rx="1" fill="url(#circuit-flag)" />
+      <path d={circuit} pathLength={100} className={styles.circuitTrail} />
+      <path d={circuit} pathLength={100} className={styles.circuitCar} />
+      {sectorLabels.map(({ label, x, y }) => <text key={label} x={x} y={y} className={styles.circuitLabel}>{label}</text>)}
+      </g>
+    </svg>
+    <div className={styles.circuitTop}><span>CD/ Circuit</span><span>Lap 01</span></div>
+    <div className={styles.circuitBottom}><span>Four sectors.<br />One story.</span></div>
+  </div>;
+}
+
 export default function Portfolio() {
   return <PortfolioMotion className={`${styles.page} ${displayFont.variable} ${labelFont.variable}`}>
     <a className={styles.skipLink} href="#main-content">Skip to content</a>
@@ -52,7 +76,7 @@ export default function Portfolio() {
               <div className={styles.portraitArtwork}>
                 <div className={styles.speedLines} aria-hidden="true"><i /><i /><i /></div>
                 <GlassRefract className={styles.portraitFrame} radius={30} bevel={26} shift={16} chroma={0.12}>
-                  <Image src="/images/chan-editorial.png" alt="Chan Dinh" width={1122} height={1402} sizes="(max-width: 950px) 240px, 300px" priority />
+                  <Circuit />
                 </GlassRefract>
               </div>
               <figcaption className={styles.portraitChips}><span>CS at UCF</span><span>Cybersecurity · Siemens Energy</span><span><Flag size={13} aria-hidden="true" /> F1, through and through</span></figcaption>
