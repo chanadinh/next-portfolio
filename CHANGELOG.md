@@ -1,3 +1,10 @@
+# [1.11.0](https://github.com/chanadinh/next-portfolio/compare/v1.10.0...v1.11.0) (2026-12-07)
+
+
+### Features
+
+* **portfolio:** the terminal is the about card, and commands light the 3D network ([13482bb](https://github.com/chanadinh/next-portfolio/commit/13482bb89097989f6b683ce3d3860f4ba1dbe293))
+
 # [1.10.0](https://github.com/chanadinh/next-portfolio/compare/v1.9.0...v1.10.0) (2026-12-07)
 
 
