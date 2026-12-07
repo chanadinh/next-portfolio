@@ -61,7 +61,7 @@
 .muted { color: var(--muted); }
 
 .label, .overline, .chapter, .heroTop, .heroBottom, .projectMeta, .projectCaption, .tags, .footer,
-.datePill, .portraitChips, .pitBoard small, .racingPoster small, .foundationDates span {
+.datePill, .portraitChips, .highlights small, .foundationDates span {
   font-family: var(--font-label), monospace;
   font-size: 11px;
   font-weight: 400;
@@ -74,7 +74,7 @@
 .overline { color: var(--green-text); margin-bottom: 18px !important; text-transform: none; letter-spacing: .02em; font-size: 13px; }
 
 /* Highlighted words: phosphor green with a soft glow. */
-.heroHeading em, .sectionHeading em, .racingCopy em, .bridge strong {
+.heroHeading em, .sectionHeading em, .nowCard em, .bridge strong {
   font-style: normal;
   color: var(--green);
   text-shadow: var(--glow);
@@ -255,12 +255,12 @@
     #060908;
 }
 .circuitMap { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linejoin: round; stroke-linecap: round; }
-.circuitKerb { stroke: #1f7a48; stroke-width: 1.6; }
+.circuitLink { stroke: #1f7a48; stroke-width: 1.6; }
 .circuitTrack { stroke: #2fd673; stroke-width: 2.6; filter: drop-shadow(0 0 4px #39ff8866); }
 .circuitNode { fill: #0f1d17; stroke: #2c4637; stroke-width: 1; }
 .circuitLed { fill: var(--green); }
 .circuitTrail { stroke: var(--green); stroke-width: 4; stroke-dasharray: 14 86; stroke-dashoffset: -26; opacity: .6; }
-.circuitCar { stroke: #b8ffd4; stroke-width: 7; stroke-linecap: square; stroke-dasharray: .01 99.99; stroke-dashoffset: -40; filter: drop-shadow(0 0 4px var(--green)) drop-shadow(0 0 1px #fff); }
+.circuitPacket { stroke: #b8ffd4; stroke-width: 7; stroke-linecap: square; stroke-dasharray: .01 99.99; stroke-dashoffset: -40; filter: drop-shadow(0 0 4px var(--green)) drop-shadow(0 0 1px #fff); }
 .circuitLabel { fill: #9dffc2; stroke: none; font-family: var(--font-label), monospace; font-size: 10px; letter-spacing: .06em; }
 .circuitTop, .circuitBottom { position: absolute; left: 16px; right: 16px; display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-label), monospace; font-size: 10px; letter-spacing: .06em; line-height: 1.5; text-transform: uppercase; }
 .circuitTop { top: 14px; }
@@ -279,10 +279,6 @@
 .portraitStage[data-circuit='3d'] .circuitMap { visibility: hidden; }
 
 /* Signal columns behind the card. */
-.speedLines { position: absolute; inset: 0 -14% 0 auto; width: 60%; pointer-events: none; }
-.speedLines i { position: absolute; top: 6%; bottom: 6%; width: 2px; right: 0; background: linear-gradient(180deg, #39ff8800, #39ff8899 40%, #39ff8800); }
-.speedLines i:nth-child(2) { right: 26px; opacity: .55; }
-.speedLines i:nth-child(3) { right: 52px; opacity: .3; }
 
 .portraitChips { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .portraitChips span {
@@ -305,11 +301,11 @@
 .portraitChips span:nth-child(3)::before { display: none; }
 .portraitChips svg { color: var(--amber); }
 
-.pitBoard { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 60px 0 0; padding: 0; }
-.pitBoard li { display: flex; flex-direction: column; gap: 4px; padding: 22px 24px; }
-.pitBoard strong { font-family: var(--font-display), monospace; font-size: clamp(28px, 3vw, 38px); font-weight: 800; letter-spacing: -.04em; line-height: 1.2; color: var(--green); text-shadow: var(--glow); }
-.pitBoard span { font-size: 14px; color: var(--body); }
-.pitBoard small { color: var(--muted); font-size: 10px; margin-top: 6px; }
+.highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 60px 0 0; padding: 0; }
+.highlights li { display: flex; flex-direction: column; gap: 4px; padding: 22px 24px; }
+.highlights strong { font-family: var(--font-display), monospace; font-size: clamp(28px, 3vw, 38px); font-weight: 800; letter-spacing: -.04em; line-height: 1.2; color: var(--green); text-shadow: var(--glow); }
+.highlights span { font-size: 14px; color: var(--body); }
+.highlights small { color: var(--muted); font-size: 10px; margin-top: 6px; }
 
 .heroBottom { display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 54px; color: var(--muted); }
 .heroBottom > a { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 4px; color: var(--green); box-shadow: inset 0 0 0 1px var(--line-strong); }
@@ -414,21 +410,10 @@
 
 /* ---------- Now: a status pane ---------- */
 
-.racingLayout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; }
-.racingPoster { padding: 34px; overflow: hidden; background: linear-gradient(#39ff880a 1px, transparent 1px) 0 0 / 100% 24px, var(--surface); }
-.startLights { display: flex; gap: 8px; margin-bottom: 24px; }
-.startLights i { width: 12px; height: 12px; border-radius: 2px; background: #16271e; box-shadow: inset 0 0 0 1px var(--line-strong); }
-.posterTitle { display: block; position: relative; font-family: var(--font-display), monospace; font-weight: 800; font-size: clamp(54px, 7.4vw, 104px); line-height: .95; letter-spacing: -.05em; color: var(--text); text-shadow: 0 0 30px #39ff8833; }
-.racingSlash { display: inline-block; margin-left: .06em; color: var(--green); text-shadow: var(--glow); }
-.speedTrace { display: block; width: 100%; height: 80px; margin: 26px 0 20px; overflow: visible; fill: none; }
-.traceBase { stroke: #39ff881f; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-.traceLive { stroke: var(--green); stroke-width: 2.2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; filter: drop-shadow(0 0 5px #39ff88b3); }
-/* A progress bar of blocks, like a console's. */
-.checkered { height: 12px; border-radius: 2px; background: repeating-linear-gradient(90deg, var(--green) 0 10px, #00000000 10px 14px) 0 0 / 56px 100%; opacity: .8; -webkit-mask: linear-gradient(90deg, #000 45%, #0000); mask: linear-gradient(90deg, #000 45%, #0000); }
-.racingPoster small { display: block; margin-top: 16px; color: var(--muted); font-size: 10px; }
-.racingCopy > svg { color: var(--green); filter: drop-shadow(0 0 8px #39ff8866); }
-.racingCopy h2 { font-family: var(--font-display), monospace; font-size: clamp(32px, 4.2vw, 56px); font-weight: 700; line-height: 1.15; letter-spacing: -.045em; margin-top: 18px !important; }
-.racingCopy p { color: var(--body); font-size: 16px; line-height: 1.8; margin: 20px 0 30px !important; }
+.nowCard { max-width: 860px; padding: 48px; }
+.nowCard > svg { color: var(--green); filter: drop-shadow(0 0 8px #39ff8866); }
+.nowCard h2 { font-family: var(--font-display), monospace; font-size: clamp(32px, 4.2vw, 56px); font-weight: 700; line-height: 1.15; letter-spacing: -.045em; margin-top: 18px !important; }
+.nowCard p { color: var(--body); font-size: 16px; line-height: 1.8; margin: 20px 0 30px !important; max-width: 640px; }
 
 /* ---------- Contact ---------- */
 
@@ -504,7 +489,7 @@
   .experience { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 28px; }
   .experienceMeta { flex-direction: row; flex-wrap: wrap; align-items: center; }
   .itemNumber { display: none; }
-  .projectStory, .racingLayout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .projectStory { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .projectStory:nth-child(even) .projectVisual { order: 0; }
   .sectionIntro { flex-direction: column; align-items: flex-start; gap: 20px; }
 }
@@ -529,12 +514,12 @@
   .portraitStage { max-width: 250px; }
   .portraitChips { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 4px; }
   .portraitChips span { position: static; }
-  .pitBoard { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 44px; }
+  .highlights { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 44px; }
   .heroBottom { margin-top: 40px; }
   .foundation, .contactGrid { padding: 24px 20px; }
   .foundationDates { grid-template-columns: minmax(0, 1fr); }
   .prose { font-size: 15px; }
-  .experience, .projectStoryCopy, .racingPoster, .library { padding: 24px 20px; }
+  .experience, .projectStoryCopy, .nowCard, .library { padding: 24px 20px; }
   .formRow { grid-template-columns: minmax(0, 1fr); }
   .footer { flex-wrap: wrap; padding: 12px 14px; }
   .footer > span { order: 3; width: 100%; }
@@ -543,7 +528,7 @@
 @media (min-width: 681px) and (max-width: 950px) {
   .foundationDates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .experience { padding: 26px 22px; }
-  .projectStoryCopy, .racingPoster, .library { padding: 26px 22px; }
+  .projectStoryCopy, .nowCard, .library { padding: 26px 22px; }
   .formRow { grid-template-columns: minmax(0, 1fr); }
   .footer { flex-wrap: wrap; padding: 14px 16px; }
   .footer > span { order: 3; width: 100%; }
@@ -553,7 +538,8 @@
    Motion. A progressive enhancement: nothing starts hidden in server HTML.
    ========================================================================== */
 
-.scrollProgress { position: fixed; left: 0; right: 0; top: 0; height: 3px; display: flex; gap: 3px; z-index: 90; pointer-events: none; }
+.scrollProgress { position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 90; pointer-events: none; }
+.scrollProgress i { display: block; height: 100%; background: var(--green); box-shadow: 0 0 8px #39ff8899; transform: scaleX(var(--scroll-progress, 0)); transform-origin: left; }
 
 .page .solidButton:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--green), 0 0 34px -4px #39ff88b3; }
 
@@ -566,8 +552,8 @@
 .page[data-motion=running] [data-reveal=left][data-reveal-state=seen] { animation-name: enterLeft; }
 .page[data-motion=running] [data-reveal=right][data-reveal-state=seen] { animation-name: enterRight; }
 .page[data-motion=running] [data-reveal=image][data-reveal-state=seen] { animation: imageEnter 1s cubic-bezier(.16, 1, .3, 1) backwards; }
-.page[data-motion=running] .pitBoard li:nth-child(2)[data-reveal-state=seen] { animation-delay: .08s; }
-.page[data-motion=running] .pitBoard li:nth-child(3)[data-reveal-state=seen] { animation-delay: .16s; }
+.page[data-motion=running] .highlights li:nth-child(2)[data-reveal-state=seen] { animation-delay: .08s; }
+.page[data-motion=running] .highlights li:nth-child(3)[data-reveal-state=seen] { animation-delay: .16s; }
 
 .page[data-motion=running] .heroTop { animation: chapterEnter .7s calc(var(--intro, 0s) + .05s) both; }
 /* The name types in, a few letters at a time, behind the blinking cursor. */
@@ -581,24 +567,13 @@
 .page[data-motion=running] .heroNarrative > :nth-child(3) { animation-delay: calc(var(--intro, 0s) + .4s); }
 .page[data-motion=running] .heroNarrative > :nth-child(4) { animation-delay: calc(var(--intro, 0s) + .5s); }
 
-.page[data-motion=running] .speedLines i { animation: signalRise 4s ease-in-out infinite; }
-.page[data-motion=running] .speedLines i:nth-child(2) { animation-delay: -1.3s; }
-.page[data-motion=running] .speedLines i:nth-child(3) { animation-delay: -2.6s; }
-.page[data-motion=running] .portraitChips span { animation: chipFloat 7s ease-in-out infinite; }
+.page[data-motion=running] .page[data-motion=running] .page[data-motion=running] .page[data-motion=running] .portraitChips span { animation: chipFloat 7s ease-in-out infinite; }
 .page[data-motion=running] .portraitChips span:nth-child(2) { animation-delay: -2.4s; }
 .page[data-motion=running] .portraitChips span:nth-child(3) { animation-delay: -4.6s; }
 .page[data-motion=running] .heroBottom > a svg { animation: scrollNudge 2.8s ease-in-out infinite; }
-.page[data-motion=running] .circuitCar { animation: circuitLap 7s linear infinite; }
+.page[data-motion=running] .circuitPacket { animation: packetLoop 7s linear infinite; }
 .page[data-motion=running] .circuitTrail { animation: circuitTrail 7s linear infinite; }
 
-.page[data-motion=running] .startLights i { animation: statusLed 6s ease-in-out infinite; }
-.page[data-motion=running] .startLights i:nth-child(2) { animation-delay: .3s; }
-.page[data-motion=running] .startLights i:nth-child(3) { animation-delay: .6s; }
-.page[data-motion=running] .startLights i:nth-child(4) { animation-delay: .9s; }
-.page[data-motion=running] .startLights i:nth-child(5) { animation-delay: 1.2s; }
-.page[data-motion=running] .traceLive { animation: traceDraw 6s cubic-bezier(.45, 0, .2, 1) infinite; }
-.page[data-motion=running] .checkered { animation: checkeredRun 2.5s linear infinite; }
-.page[data-motion=running] .racingSlash { animation: cursorBlink 1.1s steps(1, end) infinite; }
 .page[data-motion=running] .projectStoryCopy details[open] > :not(summary) { animation: chapterEnter .45s ease-out backwards; }
 .page[data-motion=running] .libraryList > li { animation: chapterEnter .65s ease-out backwards; }
 
@@ -607,7 +582,7 @@
 .page[data-motion-visible=false] *, .page[data-motion-visible=false] *::before, .page[data-motion-visible=false] *::after { animation-play-state: paused !important; }
 
 .page[data-motion=paused] *, .page[data-motion=paused] *::before, .page[data-motion=paused] *::after { animation: none !important; transition: none !important; }
-.page[data-motion=paused] .scrollProgress, .page[data-motion=paused] .lapChip { display: none; }
+.page[data-motion=paused] .scrollProgress { display: none; }
 
 @keyframes chapterEnter { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes enterLeft { from { opacity: 0; transform: translate(-30px, 16px); } to { opacity: 1; transform: translate(0); } }
@@ -621,23 +596,21 @@
 @keyframes scrollNudge { 0%, 70%, 100% { transform: translateY(0); } 40% { transform: translateY(5px); } }
 @keyframes equalizer { from { transform: scaleY(.5); } to { transform: scaleY(1); } }
 @keyframes statusLed { 0%, 15%, 80%, 100% { background: #16271e; box-shadow: inset 0 0 0 1px var(--line-strong); } 35%, 60% { background: var(--green); box-shadow: 0 0 10px #39ff88b3, 0 0 0 1px var(--green); } }
-@keyframes traceDraw { 0% { stroke-dashoffset: 1; } 55%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
-@keyframes checkeredRun { to { background-position: 56px 0; } }
-@keyframes circuitLap { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+@keyframes packetLoop { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
 @keyframes circuitTrail { from { stroke-dashoffset: 14; } to { stroke-dashoffset: -86; } }
 
 /* Boot log. On the first visit of a session five service lines report in, one
    by one, and clear; then the name types in and the rest of the hero follows. */
-.startGantry { display: none; }
-.page[data-motion=running][data-intro=lights] { --intro: 1.9s; }
-.page[data-motion=running][data-intro=lights] .startGantry { position: absolute; inset: 0 auto 0 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: 2px; pointer-events: none; font-family: var(--font-label), monospace; font-size: clamp(10px, 1.2vw, 14px); line-height: 1.6; color: var(--body); animation: gantryIn .2s ease-out backwards, gantryOut .3s 1.85s steps(2, end) forwards; }
-.gantryPod { --on: calc(.1s + var(--light, 0) * .3s); display: block; white-space: nowrap; }
-.gantryPod i { font-style: normal; color: var(--green); }
-.page[data-motion=running][data-intro=lights] .gantryPod { animation: bootLine .01s var(--on) backwards; }
-.page[data-motion=running][data-intro=lights] .portraitStage[data-reveal][data-reveal-state=seen] { animation-delay: var(--intro); }
+.bootLog { display: none; }
+.page[data-motion=running][data-intro=boot] { --intro: 1.9s; }
+.page[data-motion=running][data-intro=boot] .bootLog { position: absolute; inset: 0 auto 0 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: 2px; pointer-events: none; font-family: var(--font-label), monospace; font-size: clamp(10px, 1.2vw, 14px); line-height: 1.6; color: var(--body); animation: bootIn .2s ease-out backwards, bootOut .3s 1.85s steps(2, end) forwards; }
+.bootLine { --on: calc(.1s + var(--step, 0) * .3s); display: block; white-space: nowrap; }
+.bootLine i { font-style: normal; color: var(--green); }
+.page[data-motion=running][data-intro=boot] .bootLine { animation: bootLine .01s var(--on) backwards; }
+.page[data-motion=running][data-intro=boot] .portraitStage[data-reveal][data-reveal-state=seen] { animation-delay: var(--intro); }
 @keyframes bootLine { from { visibility: hidden; } }
-@keyframes gantryIn { from { opacity: 0; } }
-@keyframes gantryOut { to { opacity: 0; visibility: hidden; } }
+@keyframes bootIn { from { opacity: 0; } }
+@keyframes bootOut { to { opacity: 0; visibility: hidden; } }
 
 @media (prefers-reduced-motion: reduce) {
   .navLens { transition: opacity .2s; }
@@ -653,33 +626,10 @@
   .circuitCard { background: Canvas; }
   .navLens { border: 2px solid Highlight; background: Canvas; }
   .circuit3d, .circuit3dLabels { display: none; }
-  .circuitTrack, .circuitKerb { stroke: CanvasText; }
+  .circuitTrack, .circuitLink { stroke: CanvasText; }
   .circuitNode { stroke: CanvasText; }
   .heroName > .nameDot { background: CanvasText; }
 }
-
-/* Scan readout. The progress bar is split into one sector per chapter: amber
-   while you are reading it, green once it is cleared, cyan when the scan is done. */
-.sector{position:relative;flex:1;overflow:hidden;background:#39ff8814}
-.sector i{position:absolute;inset:0;background:var(--amber);transform:scaleX(var(--sector-progress,0));transform-origin:left;transition:background-color .4s}
-.sector i[data-state=done]{background:var(--green)}
-.page[data-lap=finished] .sector i{background:var(--cyan)}
-.lapChip{position:fixed;right:20px;bottom:20px;z-index:85;display:none;align-items:center;gap:12px;padding:7px 12px;border-radius:4px;font-family:var(--font-label),monospace;font-size:10px;letter-spacing:.06em;line-height:1.4;text-transform:uppercase;color:var(--text);background:#0b110ef2;box-shadow:0 0 0 1px var(--line-strong),0 12px 30px -10px #000;pointer-events:none;transform:translateY(calc(var(--lap-lift,0px) * -1))}
-.page[data-motion=running][data-lap] .lapChip{display:flex;animation:lapChipIn .5s cubic-bezier(.16,1,.3,1) backwards}
-.page[data-motion=running][data-lap=finished] .lapChip{animation:lapFinish 1.1s ease-out}
-.lapLabel{color:var(--muted)}
-.lapLabel::before{content:'$ ';color:var(--green)}
-.lapSectors{display:flex;gap:4px}
-.lapSectors i{font-style:normal;padding:1px 5px;border-radius:2px;background:#39ff880f;color:var(--muted);transition:background-color .4s,color .4s}
-.lapSectors i[data-state=done]{background:var(--green);color:#04140a;box-shadow:0 0 10px #39ff884d}
-.page[data-lap=finished] .lapSectors i{background:var(--cyan);color:#03141a;box-shadow:0 0 12px #5ad7ff66}
-.page[data-lap=finished] .lapLabel{color:var(--cyan)}
-.lapTime{min-width:6ch;text-align:right;font-weight:400;font-variant-numeric:tabular-nums;color:var(--green-text)}
-@keyframes lapChipIn{from{opacity:0;transform:translateY(16px)}}
-@keyframes lapFinish{from{box-shadow:0 0 0 0 #5ad7ff99,0 0 0 1px var(--line-strong)}to{box-shadow:0 0 0 16px #5ad7ff00,0 0 0 1px var(--line-strong)}}
-@media(max-width:680px){.lapChip{display:none!important}}
-@media(prefers-reduced-motion:reduce){.lapChip{display:none!important}}
-@media(forced-colors:active){.sector i,.lapSectors i[data-state=done]{background:Highlight}}
 
 /* Motion switch. The thumb is a small lens; inside it a brighter copy of the
    track is counter-shifted so it lines up with the real one, then bent. */
@@ -713,7 +663,7 @@
    firmer edges, and secondary text gets brighter. Nothing changes place. */
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .page { --muted: #a9c4b2; --body: #d0e8d8; --line: #3a5a48; --line-strong: #4f7a62; }
-  .header, .portraitChips span, .imageExpand, .lapChip, .footer { background: var(--surface); }
+  .header, .portraitChips span, .imageExpand, .footer { background: var(--surface); }
   .card, .library { box-shadow: 0 0 0 1px var(--line-strong); }
 }
 

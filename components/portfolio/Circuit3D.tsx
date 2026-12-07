@@ -30,8 +30,6 @@ export default function Circuit3D({ network, labels }: { network: Network; label
     if (!node || !stage) return;
     let scene: CircuitScene | null = null;
     let cancelled = false;
-    const lapCount = stage.querySelector<HTMLElement>('[data-lap-count]');
-    const original = lapCount?.textContent ?? '';
     const timers = new Set<number>();
 
     function later(run: () => void, ms: number) {
@@ -71,7 +69,6 @@ export default function Circuit3D({ network, labels }: { network: Network; label
           motionRoot: stage.closest<HTMLElement>('[data-portfolio-motion]'),
           stage,
           onReady: () => { stage.dataset.circuit = '3d'; },
-          onLap: lap => { if (lapCount) lapCount.textContent = `Trace ${String(lap).padStart(2, '0')}`; },
           onLost: () => { delete stage.dataset.circuit; scene = null; },
         });
       }).catch(() => { /* The flat card stays. */ });
@@ -90,7 +87,6 @@ export default function Circuit3D({ network, labels }: { network: Network; label
       }
       scene?.dispose();
       delete stage.dataset.circuit;
-      if (lapCount) lapCount.textContent = original;
     };
   }, [network, labels]);
 

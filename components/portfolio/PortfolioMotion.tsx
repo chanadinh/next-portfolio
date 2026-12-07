@@ -7,7 +7,6 @@ import GlassFilter, { useGlassMap } from './GlassFilter';
 import Aurora from './Aurora';
 import styles from './portfolio.module.css';
 
-const SECTORS = [1, 2, 3, 4];
 // The switch thumb is a small lens: 22 x 16 inside a 38 x 20 track.
 const THUMB_LENS = { width: 22, height: 16, radius: 8, bevel: 6 };
 
@@ -21,14 +20,7 @@ export default function PortfolioMotion({ children, className }: { children: Rea
   }, []);
   return <div ref={root} className={className} data-portfolio-motion data-motion="paused">
     <Aurora />
-    <div className={styles.scrollProgress} data-scroll-progress aria-hidden="true">
-      {SECTORS.map(sector => <span className={styles.sector} key={sector}><i data-sector-fill /></span>)}
-    </div>
-    <div className={styles.lapChip} aria-hidden="true">
-      <span className={styles.lapLabel} data-lap-label>Scan</span>
-      <span className={styles.lapSectors}>{SECTORS.map(sector => <i key={sector} data-sector-mark>0{sector}</i>)}</span>
-      <strong className={styles.lapTime} data-lap-time>0:00.0</strong>
-    </div>
+    <div className={styles.scrollProgress} data-scroll-progress aria-hidden="true"><i /></div>
     {children}
   </div>;
 }

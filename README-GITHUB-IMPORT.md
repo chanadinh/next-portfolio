@@ -92,7 +92,7 @@ The integration tests use a disposable MongoDB instance and mocked GitHub respon
 
 Login's failed-attempt limit is an in-process backstop. Configure an infrastructure-level shared limiter for a multi-instance deployment. This local implementation does not change DNS, provision hosting, or deploy to chandinh.dev.
 
-The July 2026 résumé is served from `/resume.pdf`. Profile and experience copy lives in `content/portfolio.ts`. The primary public contact address is the email from that résumé. The new public presentation uses Unbounded and Space Mono, a motorsport-inspired palette, and four narrative chapters. The earlier design concepts are superseded; final employer case-study assets still need curation. Story copy lives in `content/story.ts`, and the presentation lives in `components/portfolio/`.
+The July 2026 résumé is served from `/resume.pdf`. Profile and experience copy lives in `content/portfolio.ts`. The primary public contact address is the email from that résumé. The public presentation is a dark terminal theme set in JetBrains Mono and Space Mono, with an interactive shell in the hero and four chapters. The earlier design concepts are superseded; final employer case-study assets still need curation. Story copy lives in `content/story.ts`, and the presentation lives in `components/portfolio/`.
 
 On the reviewed Windows machine, port 3000 is reserved by the OS. Use `npm run dev -- --port 4000` and `APP_ORIGIN=http://localhost:4000` locally. The production origin remains `https://chandinh.dev`.
 

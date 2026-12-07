@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
-import { formatLap, mountPortfolioMotion } from '../lib/portfolio-motion';
+import { mountPortfolioMotion } from '../lib/portfolio-motion';
 
 // Small event/observer harness for lifecycle and accessibility behavior, not layout.
 class ElementStub extends EventTarget {
@@ -145,14 +145,10 @@ test('browsers without IntersectionObserver keep every section readable', () => 
   assert.equal(zone.dataset.inView, 'true');
 });
 
-function runFrames(frames: Map<number, () => void>) {
-  const callbacks = [...frames.values()]; frames.clear(); callbacks.forEach(callback => callback());
-}
-
-test('lights out plays once per session, skips on input, and never plays without motion or storage', () => {
+test('the boot log plays once per session, skips on input, and never plays without motion or storage', () => {
   const session = new Map<string, string>();
   const first = setup({ session });
-  assert.equal(first.root.dataset.intro, 'lights');
+  assert.equal(first.root.dataset.intro, 'boot');
   assert.equal(session.get('portfolio-intro-seen'), 'true');
   first.win.dispatchEvent(new Event('keydown'));
   assert.equal(first.root.dataset.intro, 'done');
@@ -167,47 +163,7 @@ test('lights out plays once per session, skips on input, and never plays without
 
 test('pausing motion during the intro ends it at once', () => {
   const { root, button } = setup({ session: new Map() });
-  assert.equal(root.dataset.intro, 'lights');
+  assert.equal(root.dataset.intro, 'boot');
   button.dispatchEvent(new Event('click'));
   assert.equal(root.dataset.intro, 'done');
-});
-
-test('chapters fill lap sectors, clear them in order, and finish the lap', () => {
-  const sections = [0, 1, 2, 3].map(() => new ElementStub());
-  const fills = [0, 1, 2, 3].map(() => new ElementStub());
-  const marks = [0, 1, 2, 3].map(() => new ElementStub());
-  const time = new ElementStub(), label = new ElementStub();
-  sections.forEach((section, index) => { section.top = 500 + index * 1000; section.height = 1000; });
-  const { root, win, frames } = setup({ extra: { '[data-sector]': sections, '[data-sector-fill]': fills, '[data-sector-mark]': marks, '[data-lap-time]': [time], '[data-lap-label]': [label] } });
-
-  win.dispatchEvent(new Event('scroll')); runFrames(frames);
-  assert.equal(root.dataset.lap, undefined);
-  assert.equal(fills[0].dataset.state, 'idle');
-
-  sections.forEach(section => { section.top -= 600; });
-  win.dispatchEvent(new Event('scroll')); runFrames(frames);
-  assert.equal(root.dataset.lap, 'running');
-  assert.equal(fills[0].dataset.state, 'active');
-  assert.equal(fills[0].styles.get('--sector-progress'), '0.500');
-  assert.equal(time.textContent, '0:00.0');
-
-  sections.forEach(section => { section.top -= 1000; });
-  win.dispatchEvent(new Event('scroll')); runFrames(frames);
-  assert.equal(fills[0].dataset.state, 'done');
-  assert.equal(marks[0].dataset.state, 'done');
-  assert.equal(marks[1].dataset.state, undefined);
-
-  sections.forEach(section => { section.top -= 4000; });
-  win.dispatchEvent(new Event('scroll')); runFrames(frames);
-  assert.equal(root.dataset.lap, 'finished');
-  assert.equal(label.textContent, 'Scan complete');
-  assert.ok(marks.every(mark => mark.dataset.state === 'done'));
-  cleanup!(); cleanup = undefined;
-  assert.equal(root.dataset.lap, undefined);
-});
-
-test('lap times read like a timing screen', () => {
-  assert.equal(formatLap(0), '0:00.0');
-  assert.equal(formatLap(9_949), '0:09.9');
-  assert.equal(formatLap(83_456), '1:23.4');
 });

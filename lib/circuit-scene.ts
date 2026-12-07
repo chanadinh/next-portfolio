@@ -5,7 +5,7 @@
 
 import { LINK_HEIGHT, buildBeam, buildGlow, buildNetwork, buildPacket, buildTrail, frameAt, networkCentre, routePath, sampleTrack, type MeshData, type Network } from './circuit-geometry';
 
-const LAP_SECONDS = 7;
+const LOOP_SECONDS = 7;
 const TRAIL = 0.14;
 const ELEVATION = (52 * Math.PI) / 180;
 const FOV = (28 * Math.PI) / 180;
@@ -96,7 +96,6 @@ export type CircuitSceneOptions = {
   /** Where pointer movement tilts the model. */
   stage?: HTMLElement | null;
   onReady?: () => void;
-  onLap?: (lap: number) => void;
   onLost?: () => void;
 };
 
@@ -191,7 +190,6 @@ export function mountCircuitScene(options: CircuitSceneOptions): CircuitScene | 
   }
 
   let progress = 0.4; // where the flat card parks the packet
-  let lap = 1;
   let sway = 0;
   let spin = 0, velocity = 0;
   const tilt = { x: 0, y: 0 }, target = { x: 0, y: 0 };
@@ -295,10 +293,9 @@ export function mountCircuitScene(options: CircuitSceneOptions): CircuitScene | 
     clock += dt;
     pings = pings.filter(p => clock - p.start < p.flight + (p.still ? STILL_SECONDS : FLASH_SECONDS));
     if (moving) {
-      progress += dt / LAP_SECONDS;
+      progress += dt / LOOP_SECONDS;
       sway += dt;
-      // A new trace each time the packet gets back to the gateway.
-      if (progress >= 1) { progress -= 1; lap += 1; options.onLap?.(lap); }
+      if (progress >= 1) progress -= 1;
     }
     const ease = Math.min(1, dt * 6);
     tilt.x += (target.x - tilt.x) * ease;

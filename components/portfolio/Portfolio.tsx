@@ -20,14 +20,11 @@ function Chapter({ number, children }: { number: string; children: React.ReactNo
 }
 
 // Three numbers from further down the page, pulled up front as a readout.
-const pitBoard = [
+const highlights = [
   { value: '80%+', label: 'less manual analysis time', source: 'RAG platform · Siemens Energy' },
   { value: '4,600', label: 'requests during a six-hour live event', source: 'Escape Room Game' },
-  { value: 'P1', label: 'Best Personal Project award', source: 'Nosu AI Hackathon · Paemon' },
+  { value: '1st', label: 'Best Personal Project award', source: 'Nosu AI Hackathon · Paemon' },
 ];
-
-// A stylised signal trace for the chapter 04 pane, drawn like a scope reading.
-const speedTrace = 'M0 64 L34 62 L52 24 L118 20 L132 58 L150 66 L176 60 L196 30 L250 26 L264 52 L288 56 L304 34 L332 18 L376 16 L392 44 L420 50';
 
 // An invented network: a packet loops through four labelled nodes, one for each
 // chapter of the page, past a hub in the middle. The flat card and the 3D model
@@ -55,15 +52,15 @@ function Circuit() {
   return <div className={styles.circuitCard} aria-hidden="true">
     <svg className={styles.circuitMap} viewBox="0 0 240 300">
       <g transform="translate(14 18) scale(.88)">
-      {network.links.map(([a, b]) => <line key={a + b} x1={at.get(a)!.x} y1={at.get(a)!.y} x2={at.get(b)!.x} y2={at.get(b)!.y} className={styles.circuitKerb} />)}
+      {network.links.map(([a, b]) => <line key={a + b} x1={at.get(a)!.x} y1={at.get(a)!.y} x2={at.get(b)!.x} y2={at.get(b)!.y} className={styles.circuitLink} />)}
       <path d={route} className={styles.circuitTrack} />
       <path d={route} pathLength={100} className={styles.circuitTrail} />
       {network.nodes.map(node => { const size = node.size ?? 14; return <g key={node.id} data-node={node.id}><rect x={node.x - size / 2} y={node.y - size / 2} width={size} height={size} rx="2" className={styles.circuitNode} /><rect x={node.x - size / 4} y={node.y - size / 4} width={size / 2} height={size / 2} className={styles.circuitLed} /></g>; })}
-      <path d={route} pathLength={100} className={styles.circuitCar} />
+      <path d={route} pathLength={100} className={styles.circuitPacket} />
       {nodeLabels.map(({ label, x, y }) => <text key={label} x={x} y={y} className={styles.circuitLabel}>{label}</text>)}
       </g>
     </svg>
-    <div className={styles.circuitTop}><span>CD/ network</span><span data-lap-count>Trace 01</span></div>
+    <div className={styles.circuitTop}><span>CD/ network</span></div>
   </div>;
 }
 
@@ -79,7 +76,7 @@ export default function Portfolio() {
         <div className={styles.container}>
           <div className={styles.heroTop}><span>AI / Software / Cybersecurity</span></div>
           <div className={styles.nameStage}>
-            <div className={styles.startGantry} aria-hidden="true">{bootLog.map((line, index) => <span className={styles.gantryPod} key={line} style={{ '--light': index } as CSSProperties}><i>[ OK ]</i> {line}</span>)}</div>
+            <div className={styles.bootLog} aria-hidden="true">{bootLog.map((line, index) => <span className={styles.bootLine} key={line} style={{ '--step': index } as CSSProperties}><i>[ OK ]</i> {line}</span>)}</div>
             <h1 id="portfolio-name" className={styles.heroName} aria-label="Chan Dinh"><span className={styles.nameWord} aria-hidden="true">CHAN</span>{' '}<span className={styles.nameWord} aria-hidden="true">DINH</span><span className={styles.nameDot} aria-hidden="true">.</span></h1>
           </div>
           <div className={styles.heroMain}>
@@ -92,8 +89,7 @@ export default function Portfolio() {
             </div>
             <figure className={styles.portraitStage} data-reveal="right" data-circuit-stage>
               <div className={styles.portraitArtwork}>
-                <div className={styles.speedLines} aria-hidden="true"><i /><i /><i /></div>
-                <div className={styles.portraitFrame}>
+                                <div className={styles.portraitFrame}>
                   <Circuit />
                 </div>
                 <Circuit3D network={network} labels={nodeLabels} />
@@ -101,12 +97,12 @@ export default function Portfolio() {
               <figcaption className={styles.portraitChips}><span>CS at UCF</span><span>Cybersecurity · Siemens Energy</span><span><Trophy size={13} aria-hidden="true" /> Hackathon award, 2025</span></figcaption>
             </figure>
           </div>
-          <ul className={styles.pitBoard} aria-label="Highlights">{pitBoard.map(item => <li className={styles.card} key={item.value} data-reveal><strong>{item.value}</strong><span>{item.label}</span><small>{item.source}</small></li>)}</ul>
+          <ul className={styles.highlights} aria-label="Highlights">{highlights.map(item => <li className={styles.card} key={item.value} data-reveal><strong>{item.value}</strong><span>{item.label}</span><small>{item.source}</small></li>)}</ul>
           <div className={styles.heroBottom}><a href="#story" aria-label="Continue to my background"><ArrowDown size={20} aria-hidden="true" /></a></div>
         </div>
       </section>
 
-      <section id="story" className={styles.section} aria-labelledby="foundation-title" data-sector="1">
+      <section id="story" className={styles.section} aria-labelledby="foundation-title">
         <div className={styles.container}><Chapter number="01">Background</Chapter>
           <div className={`${styles.card} ${styles.foundation}`} data-title="~/background.log">
             <h2 id="foundation-title" className={styles.sectionHeading} data-reveal="left">It started with<br /><em>competitive coding.</em></h2>
@@ -116,7 +112,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="experience" className={styles.section} aria-labelledby="experience-title" data-sector="2">
+      <section id="experience" className={styles.section} aria-labelledby="experience-title">
         <div className={styles.container}><Chapter number="02">Experience</Chapter>
           <div className={styles.sectionIntro} data-reveal><h2 id="experience-title" className={styles.sectionHeading}>Two internships at<br /><em>Siemens Energy.</em></h2><p>The first was an AI search tool. In the one I’m in now, I build tools for the cybersecurity team.</p></div>
           <div className={styles.experienceList}>{story.experience.map((item, index) => <article className={`${styles.card} ${styles.experience}`} key={item.role} data-title={`~/experience/0${index + 1}`} data-reveal data-tilt>
@@ -126,7 +122,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="work" className={styles.section} aria-labelledby="work-title" data-sector="3">
+      <section id="work" className={styles.section} aria-labelledby="work-title">
         <div className={styles.container}><Chapter number="03">Projects</Chapter><div className={styles.sectionIntro} data-reveal><h2 id="work-title" className={styles.sectionHeading}>Things I’ve<br /><em>built.</em></h2><p>Projects outside my internship. These two were made for a live event and a hackathon.</p></div>
           <div className={styles.projectStories}>{story.projects.map(project => <article id={project.id} className={styles.projectStory} key={project.id}>
             <figure className={styles.projectVisual} data-reveal="image">
@@ -146,16 +142,10 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="now" className={styles.section} aria-labelledby="now-title" data-motion-zone data-sector="4">
-        <div className={styles.container}><Chapter number="04">Now</Chapter><div className={styles.racingLayout}>
-          <div className={`${styles.card} ${styles.racingPoster}`} aria-hidden="true" data-reveal="left">
-            <div className={styles.startLights}><i /><i /><i /><i /><i /></div>
-            <span className={styles.posterTitle}>RIGHT<br />NOW<span className={styles.racingSlash}>_</span></span>
-            <svg className={styles.speedTrace} viewBox="0 0 420 80" preserveAspectRatio="none"><path d={speedTrace} className={styles.traceBase} /><path d={speedTrace} pathLength={1} className={styles.traceLive} /></svg>
-            <div className={styles.checkered} />
-          </div>
-          <div className={styles.racingCopy} data-reveal="right"><ShieldCheck size={28} aria-hidden="true" /><h2 id="now-title">What I’m doing<br /><em>right now.</em></h2><p>{portfolio.now.description}</p><a className={styles.plainLink} href={`mailto:${portfolio.email}`}>{portfolio.now.invitation} <ArrowUpRight size={17} aria-hidden="true" /></a></div>
-        </div></div>
+      <section id="now" className={styles.section} aria-labelledby="now-title" data-motion-zone>
+        <div className={styles.container}><Chapter number="04">Now</Chapter>
+          <div className={`${styles.card} ${styles.nowCard}`} data-title="~/now.txt" data-reveal><ShieldCheck size={28} aria-hidden="true" /><h2 id="now-title">What I’m doing<br /><em>right now.</em></h2><p>{portfolio.now.description}</p><a className={styles.plainLink} href={`mailto:${portfolio.email}`}>{portfolio.now.invitation} <ArrowUpRight size={17} aria-hidden="true" /></a></div>
+        </div>
       </section>
 
       <section id="contact" className={`${styles.section} ${styles.contactSection}`} aria-labelledby="contact-title">
