@@ -1,3 +1,15 @@
+# [1.10.0](https://github.com/chanadinh/next-portfolio/compare/v1.9.0...v1.10.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* **skills:** keep the selection lens inside the column on phones ([37254c8](https://github.com/chanadinh/next-portfolio/commit/37254c87e33bfd7eb221b327685036a8af957e9c))
+
+
+### Features
+
+* **portfolio:** terminal and cybersecurity theme with an interactive shell ([cba5d25](https://github.com/chanadinh/next-portfolio/commit/cba5d25572f8d5d0a231844252240f4a68ae6c4c))
+
 # [1.9.0](https://github.com/chanadinh/next-portfolio/compare/v1.8.0...v1.9.0) (2026-12-06)
 
 
