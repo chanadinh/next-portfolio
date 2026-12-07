@@ -58,7 +58,7 @@ function Circuit() {
       {network.links.map(([a, b]) => <line key={a + b} x1={at.get(a)!.x} y1={at.get(a)!.y} x2={at.get(b)!.x} y2={at.get(b)!.y} className={styles.circuitKerb} />)}
       <path d={route} className={styles.circuitTrack} />
       <path d={route} pathLength={100} className={styles.circuitTrail} />
-      {network.nodes.map(node => { const size = node.size ?? 14; return <g key={node.id}><rect x={node.x - size / 2} y={node.y - size / 2} width={size} height={size} rx="2" className={styles.circuitNode} /><rect x={node.x - size / 4} y={node.y - size / 4} width={size / 2} height={size / 2} className={styles.circuitLed} /></g>; })}
+      {network.nodes.map(node => { const size = node.size ?? 14; return <g key={node.id} data-node={node.id}><rect x={node.x - size / 2} y={node.y - size / 2} width={size} height={size} rx="2" className={styles.circuitNode} /><rect x={node.x - size / 4} y={node.y - size / 4} width={size / 2} height={size / 2} className={styles.circuitLed} /></g>; })}
       <path d={route} pathLength={100} className={styles.circuitCar} />
       {nodeLabels.map(({ label, x, y }) => <text key={label} x={x} y={y} className={styles.circuitLabel}>{label}</text>)}
       </g>
@@ -77,19 +77,18 @@ export default function Portfolio() {
     <main id="main-content">
       <section className={styles.hero} aria-labelledby="portfolio-name" data-motion-zone>
         <div className={styles.container}>
-          <div className={styles.heroTop}><span>AI / Software / Cybersecurity</span><span>Computer Science at UCF</span></div>
+          <div className={styles.heroTop}><span>AI / Software / Cybersecurity</span></div>
           <div className={styles.nameStage}>
             <div className={styles.startGantry} aria-hidden="true">{bootLog.map((line, index) => <span className={styles.gantryPod} key={line} style={{ '--light': index } as CSSProperties}><i>[ OK ]</i> {line}</span>)}</div>
             <h1 id="portfolio-name" className={styles.heroName} aria-label="Chan Dinh"><span className={styles.nameWord} aria-hidden="true">CHAN</span>{' '}<span className={styles.nameWord} aria-hidden="true">DINH</span><span className={styles.nameDot} aria-hidden="true">.</span></h1>
           </div>
           <div className={styles.heroMain}>
-            <div className={`${styles.card} ${styles.heroCard}`} data-title="~/about.md">
-              <div className={styles.heroNarrative}>
-                <p className={styles.overline}>$ whoami</p>
+            <div className={`${styles.card} ${styles.heroCard}`} data-title="chan@ucf: ~">
+              <Shell intro={<div className={styles.heroNarrative}>
                 <h2 className={styles.heroHeading}>Hi, I’m <em>Chan.</em></h2>
                 <p className={styles.heroCopy}>{story.introduction}</p>
                 <div className={styles.actions}><a href="#work" className={styles.solidButton}>See my projects <ArrowUpRight size={18} aria-hidden="true" /></a><a href="#story" className={styles.plainLink}>My background <ArrowDown size={17} aria-hidden="true" /></a></div>
-              </div>
+              </div>} />
             </div>
             <figure className={styles.portraitStage} data-reveal="right" data-circuit-stage>
               <div className={styles.portraitArtwork}>
@@ -103,7 +102,7 @@ export default function Portfolio() {
             </figure>
           </div>
           <ul className={styles.pitBoard} aria-label="Highlights">{pitBoard.map(item => <li className={styles.card} key={item.value} data-reveal><strong>{item.value}</strong><span>{item.label}</span><small>{item.source}</small></li>)}</ul>
-          <div className={styles.heroBottom}><span>Currently interning at<br />Siemens Energy</span><a href="#story" aria-label="Continue to my background"><ArrowDown size={20} aria-hidden="true" /></a><span>Four sections below<br /><span className={styles.accent}>01 – 04</span></span></div>
+          <div className={styles.heroBottom}><a href="#story" aria-label="Continue to my background"><ArrowDown size={20} aria-hidden="true" /></a></div>
         </div>
       </section>
 
@@ -157,13 +156,6 @@ export default function Portfolio() {
           </div>
           <div className={styles.racingCopy} data-reveal="right"><ShieldCheck size={28} aria-hidden="true" /><h2 id="now-title">What I’m doing<br /><em>right now.</em></h2><p>{portfolio.now.description}</p><a className={styles.plainLink} href={`mailto:${portfolio.email}`}>{portfolio.now.invitation} <ArrowUpRight size={17} aria-hidden="true" /></a></div>
         </div></div>
-      </section>
-
-      <section id="shell" className={styles.section} aria-labelledby="shell-title">
-        <div className={styles.container}>
-          <div className={styles.sectionIntro} data-reveal><h2 id="shell-title" className={styles.sectionHeading}>Or look around<br /><em>from the keyboard.</em></h2><p>A small shell over this page. Type help to start. cd also scrolls the page to that part.</p></div>
-          <div className={`${styles.card} ${styles.shellCard}`} data-title="~/shell" data-reveal><Shell /></div>
-        </div>
       </section>
 
       <section id="contact" className={`${styles.section} ${styles.contactSection}`} aria-labelledby="contact-title">

@@ -1,15 +1,18 @@
-/* The homepage shell: a scrolling log, a prompt and a row of commands to try. */
+/* The hero terminal: the introduction as the first output, a scrolling log,
+   a prompt and a row of example commands. It sits inside the hero card. */
 .shell { display: flex; flex-direction: column; min-width: 0; font-family: var(--font-display), ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: 1.7; }
 
-.screen { position: relative; display: flex; flex-direction: column; padding: 18px 22px 16px; cursor: text; background: repeating-linear-gradient(180deg, #ffffff04 0 1px, #00000000 1px 3px), #070a09; border-radius: 0 0 7px 7px; }
+.screen { position: relative; display: flex; flex-direction: column; padding: 30px 40px 18px; cursor: text; }
 
-.log { height: clamp(240px, 38vh, 360px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #2c4637 transparent; padding-right: 6px; }
+.log { height: clamp(330px, 40vh, 380px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #2c4637 transparent; padding-right: 6px; }
 .log p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .log a { color: #5ad7ff; text-decoration: underline; text-underline-offset: 3px; }
 .log a:hover { color: #9be8ff; }
 .log a:focus-visible { outline: 2px solid #39ff88; outline-offset: 2px; }
 
 .command { color: #e2fbe9; margin-top: 10px !important; }
+.intro { margin: 14px 0 6px; cursor: auto; }
+.input::placeholder { color: #4f7a60; opacity: 1; }
 .command:first-child { margin-top: 0 !important; }
 .out { color: #b0cdb9; }
 .ok { color: #5cff9d; }
@@ -26,10 +29,9 @@
 .input { flex: 1; min-width: 0; padding: 4px 0; border: 0; outline: 0; font: inherit; font-size: 16px; color: #e2fbe9; caret-color: #39ff88; background: transparent; }
 .inputRow:focus-within { border-top-color: #2c4637; }
 .inputRow:focus-within .prompt b { text-shadow: 0 0 10px #39ff8899; }
-.screen:has(.input:focus-visible) { box-shadow: inset 0 0 0 1px #39ff8866; }
+.inputRow:has(.input:focus-visible) { border-top-color: #39ff88; }
 
-.suggestions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 22px 18px; border-top: 1px solid #1d2c24; font-family: var(--font-label), monospace; font-size: 11px; color: #809e8a; }
-.suggestions > span { margin-right: 4px; }
+.suggestions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 40px 20px; border-top: 1px solid #1d2c24; font-family: var(--font-label), monospace; font-size: 11px; color: #809e8a; }
 .suggestions button { min-height: 32px; padding: 0 10px; border: 0; border-radius: 3px; font: inherit; color: #b0cdb9; background: #101914; box-shadow: inset 0 0 0 1px #2c4637; cursor: pointer; transition: color .2s, box-shadow .2s, background .2s; }
 .suggestions button:hover { color: #5cff9d; background: #0f2418; box-shadow: inset 0 0 0 1px #39ff88; }
 .suggestions button:focus-visible { outline: 2px solid #39ff88; outline-offset: 2px; }
@@ -38,14 +40,13 @@
 
 @media (max-width: 680px) {
   .shell { font-size: 13px; }
-  .screen { padding: 14px 14px 12px; }
-  .log { height: 300px; }
-  .suggestions { padding: 12px 14px 14px; }
+  .screen { padding: 20px 20px 12px; }
+  .log { height: 380px; }
+  .suggestions { padding: 12px 20px 16px; }
   .suggestions button { min-height: 36px; }
 }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .screen { background: #070a09; }
   .out, .dim, .prompt { color: #d2ecd9; }
   .suggestions button { background: #070a09; box-shadow: inset 0 0 0 1px #4f7a60; }
 }

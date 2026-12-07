@@ -3,7 +3,7 @@
 // while on screen, and hands back to the flat SVG card if WebGL is missing or
 // the context is lost.
 
-import { LINK_HEIGHT, buildGlow, buildNetwork, buildPacket, buildTrail, frameAt, networkCentre, routePath, sampleTrack, type MeshData, type Network } from './circuit-geometry';
+import { LINK_HEIGHT, buildBeam, buildGlow, buildNetwork, buildPacket, buildTrail, frameAt, networkCentre, routePath, sampleTrack, type MeshData, type Network } from './circuit-geometry';
 
 const LAP_SECONDS = 7;
 const TRAIL = 0.14;
@@ -27,7 +27,7 @@ void main() {
 // the glass slab glow at grazing angles. Output is premultiplied.
 const FRAGMENT = `
 precision mediump float;
-uniform vec3 uLight; uniform vec3 uEye; uniform float uFresnel; uniform float uGlow; uniform vec3 uRim;
+uniform vec3 uLight; uniform vec3 uEye; uniform float uFresnel; uniform float uGlow; uniform vec3 uRim; uniform float uAlpha;
 varying vec3 vNormal; varying vec3 vWorld; varying vec4 vColor;
 void main() {
   vec3 n = normalize(vNormal);
@@ -38,7 +38,7 @@ void main() {
   vec3 lit = vColor.rgb * (0.58 + 0.48 * diffuse) + spec;
   vec3 color = mix(lit, vColor.rgb * 1.08, uGlow) + rim * uFresnel * 0.6 * uRim;
   float alpha = vColor.a + (1.0 - vColor.a) * rim * uFresnel * 0.5;
-  gl_FragColor = vec4(min(color, 1.0) * alpha, alpha);
+  gl_FragColor = vec4(min(color, 1.0) * alpha, alpha) * uAlpha;
 }`;
 
 type Mat4 = Float32Array;
@@ -74,6 +74,16 @@ function lookAt(eye: [number, number, number], target: [number, number, number])
 const rotateY = (a: number): Mat4 => new Float32Array([Math.cos(a), 0, -Math.sin(a), 0, 0, 1, 0, 0, Math.sin(a), 0, Math.cos(a), 0, 0, 0, 0, 1]);
 const rotateX = (a: number): Mat4 => new Float32Array([1, 0, 0, 0, 0, Math.cos(a), Math.sin(a), 0, 0, -Math.sin(a), Math.cos(a), 0, 0, 0, 0, 1]);
 const translate = (x: number, y: number, z: number): Mat4 => new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1]);
+const scale = (k: number): Mat4 => new Float32Array([k, 0, 0, 0, 0, k, 0, 0, 0, 0, k, 0, 0, 0, 0, 1]);
+
+export type PingTone = 'ok' | 'err';
+export type CircuitScene = { dispose: () => void; ping: (targets: string[], tone?: PingTone) => void };
+
+// A command in the shell sends a probe from the hub to the nodes it touches.
+const PING_FROM = 'hub';
+const FLASH_SECONDS = 1.1;
+const STILL_SECONDS = 1.1;
+const GHOSTS = 7;
 
 export type CircuitSceneOptions = {
   canvas: HTMLCanvasElement;
@@ -90,8 +100,8 @@ export type CircuitSceneOptions = {
   onLost?: () => void;
 };
 
-/** Starts the scene, or returns null when WebGL is unavailable. The result stops and frees it. */
-export function mountCircuitScene(options: CircuitSceneOptions): (() => void) | null {
+/** Starts the scene, or returns null when WebGL is unavailable. */
+export function mountCircuitScene(options: CircuitSceneOptions): CircuitScene | null {
   const { canvas, motionRoot, stage } = options;
   const context = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
   if (!context) return null;
@@ -109,7 +119,7 @@ export function mountCircuitScene(options: CircuitSceneOptions): (() => void) | 
   gl.useProgram(program);
   const attribute = { position: gl.getAttribLocation(program, 'aPosition'), normal: gl.getAttribLocation(program, 'aNormal'), color: gl.getAttribLocation(program, 'aColor') };
   const uniform = (name: string) => gl.getUniformLocation(program, name);
-  const u = { viewProjection: uniform('uViewProjection'), model: uniform('uModel'), light: uniform('uLight'), eye: uniform('uEye'), fresnel: uniform('uFresnel'), glow: uniform('uGlow'), rim: uniform('uRim') };
+  const u = { viewProjection: uniform('uViewProjection'), model: uniform('uModel'), light: uniform('uLight'), eye: uniform('uEye'), fresnel: uniform('uFresnel'), glow: uniform('uGlow'), rim: uniform('uRim'), alpha: uniform('uAlpha') };
 
   type Gpu = { position: WebGLBuffer; normal: WebGLBuffer; color: WebGLBuffer; index: WebGLBuffer | null; count: number };
   const buffers: WebGLBuffer[] = [];
@@ -142,6 +152,14 @@ export function mountCircuitScene(options: CircuitSceneOptions): (() => void) | 
 
   // The flat card's labels are in network coordinates; the model is centred.
   const [offsetX, offsetY] = scene.centre;
+  const nodeAt = new Map(options.network.nodes.map(node => [node.id, { x: node.x - offsetX, z: node.y - offsetY, top: node.height ?? 12 }]));
+  const probe = { ok: upload(buildPacket(5, '#39ff88', '#e6fff0')), err: upload(buildPacket(5, '#ff5f56', '#ffd6d2')) };
+  const flash = { ok: upload(buildGlow(16, '#39ff88', 0.95)), err: upload(buildGlow(16, '#ff5f56', 1)) };
+  const beam = { ok: upload(buildBeam(2.6, 36, '#5cff9d', 0.75)), err: upload(buildBeam(2.6, 36, '#ff5f56', 0.8)) };
+  const halo = { ok: upload(buildGlow(7, '#b8ffd4', 0.9)), err: upload(buildGlow(7, '#ffc9c4', 0.9)) };
+  type Ping = { from: { x: number; z: number; top: number }; to: { x: number; z: number; top: number }; tone: PingTone; start: number; flight: number; arc: number; still: boolean };
+  let pings: Ping[] = [];
+  let clock = 0;
 
   gl.enable(gl.DEPTH_TEST);
   gl.depthFunc(gl.LEQUAL);
@@ -181,11 +199,12 @@ export function mountCircuitScene(options: CircuitSceneOptions): (() => void) | 
   let visible = true, frame = 0, last = 0, ready = false;
   const running = () => motionRoot?.dataset.motion === 'running';
 
-  function drawMesh(mesh: Gpu, model: Mat4, fresnel: number, glowAmount = 0) {
+  function drawMesh(mesh: Gpu, model: Mat4, fresnel: number, glowAmount = 0, alpha = 1) {
     bind(mesh);
     gl.uniformMatrix4fv(u.model, false, model);
     gl.uniform1f(u.fresnel, fresnel);
     gl.uniform1f(u.glow, glowAmount);
+    gl.uniform1f(u.alpha, alpha);
     if (mesh.index) { gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.index); gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0); }
     else gl.drawArrays(gl.TRIANGLE_STRIP, 0, mesh.count);
   }
@@ -210,6 +229,7 @@ export function mountCircuitScene(options: CircuitSceneOptions): (() => void) | 
     gl.bindBuffer(gl.ARRAY_BUFFER, trail.color); gl.bufferSubData(gl.ARRAY_BUFFER, 0, next.colors);
     drawMesh(trail, model, 0, 1);
     drawMesh(glow, multiply(model, translate(at.point[0], lift + 0.02, at.point[1])), 0, 1);
+    drawPings(model);
 
     const projection = multiply(viewProjection, model);
     for (const label of options.labels ?? []) {
@@ -222,11 +242,58 @@ export function mountCircuitScene(options: CircuitSceneOptions): (() => void) | 
     if (!ready) { ready = true; options.onReady?.(); }
   }
 
+  // Where a probe is at a point of its flight: a straight line on the slab, lifted into an arc.
+  function along(p: Ping, t: number): [number, number, number] {
+    const k = Math.max(0, Math.min(1, t));
+    return [p.from.x + (p.to.x - p.from.x) * k, p.from.top + (p.to.top - p.from.top) * k + 3 + Math.sin(Math.PI * k) * p.arc, p.from.z + (p.to.z - p.from.z) * k];
+  }
+  function drawPings(model: Mat4) {
+    for (const p of pings) {
+      const t = clock - p.start;
+      if (t < 0) continue;
+      if (t < p.flight) {
+        const k = t / p.flight;
+        for (let g = GHOSTS - 1; g >= 0; g--) {
+          const at = k - g * 0.045;
+          if (at < 0) continue;
+          const [x, y, z] = along(p, at);
+          drawMesh(probe[p.tone], multiply(model, multiply(translate(x, y, z), scale(1 - g * 0.1))), 0.2, 0.8, g === 0 ? 1 : (1 - g / GHOSTS) * 0.6);
+        }
+        const [hx, hy, hz] = along(p, k);
+        drawMesh(halo[p.tone], multiply(model, translate(hx, hy + 2.5, hz)), 0, 1, 0.9);
+        continue;
+      }
+      const f = (t - p.flight) / (p.still ? STILL_SECONDS : FLASH_SECONDS);
+      if (f > 1) continue;
+      const fade = p.still ? 1 : 1 - f;
+      const grow = p.still ? 0.9 : 0.4 + 1.3 * f;
+      drawMesh(beam[p.tone], multiply(model, translate(p.to.x, p.to.top + 0.1, p.to.z)), 0, 1, p.still ? 0.8 : Math.min(1, (1 - f) * 1.6));
+      drawMesh(flash[p.tone], multiply(model, multiply(translate(p.to.x, p.to.top + 0.15, p.to.z), scale(grow))), 0, 1, fade);
+      drawMesh(flash[p.tone], multiply(model, multiply(translate(p.to.x, 0.06, p.to.z), scale(grow * 1.4))), 0, 1, fade * 0.6);
+    }
+  }
+  function ping(targets: string[], tone: PingTone = 'ok') {
+    if (disposed || !visible) return;
+    const from = nodeAt.get(PING_FROM);
+    if (!from) return;
+    const still = !running();
+    targets.forEach((id, index) => {
+      const to = nodeAt.get(id);
+      if (!to) return;
+      const distance = Math.hypot(to.x - from.x, to.z - from.z);
+      const flight = still || id === PING_FROM ? 0 : 0.45 + distance / 260;
+      pings.push({ from, to, tone, start: clock + (still ? 0 : index * 0.12), flight, arc: 10 + distance * 0.18, still });
+    });
+    kick();
+  }
+
   function tick(now: number) {
     frame = 0;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     const moving = running();
+    clock += dt;
+    pings = pings.filter(p => clock - p.start < p.flight + (p.still ? STILL_SECONDS : FLASH_SECONDS));
     if (moving) {
       progress += dt / LAP_SECONDS;
       sway += dt;
@@ -239,7 +306,7 @@ export function mountCircuitScene(options: CircuitSceneOptions): (() => void) | 
     if (!dragging) { spin += velocity; velocity *= Math.pow(0.92, dt * 60); }
     draw();
     const settling = dragging || Math.abs(velocity) > 1e-4 || Math.abs(target.x - tilt.x) > 1e-3 || Math.abs(target.y - tilt.y) > 1e-3;
-    if (visible && (moving || settling)) frame = requestAnimationFrame(tick);
+    if (visible && (moving || settling || pings.length)) frame = requestAnimationFrame(tick);
   }
   function kick() {
     if (frame || !visible) return;
@@ -320,5 +387,5 @@ export function mountCircuitScene(options: CircuitSceneOptions): (() => void) | 
     canvas.removeEventListener('webglcontextlost', onLost);
     if (!gl.isContextLost()) for (const b of buffers) gl.deleteBuffer(b);
   }
-  return dispose;
+  return { dispose, ping };
 }

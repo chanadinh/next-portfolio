@@ -11,7 +11,20 @@ export type Action =
   | { type: 'open'; href: string }
   | { type: 'clear' }
   | { type: 'motion'; on: boolean };
-export type Result = { lines: Line[]; cwd?: string; action?: Action };
+/** Which network nodes a command touches, for the hero's 3D map. */
+export type Signal = { nodes: string[]; tone: 'ok' | 'err' };
+export type Result = { lines: Line[]; cwd?: string; action?: Action; signal?: Signal };
+
+// Each top-level file or folder lives on one node of the hero network.
+const NODE_FOR: Record<string, string> = {
+  'about.md': 'hub', 'background.log': 'log', experience: 'soc', projects: 'app',
+  skills: 'db', 'now.txt': 'edge', 'contact.sh': 'gw', 'resume.pdf': 'gw',
+};
+/** The window event the hero network listens for: which nodes a command touched. */
+export const SIGNAL_EVENT = 'portfolio:signal';
+export const SCAN_ORDER = ['gw', 'edge', 'fw', 'app', 'db', 'log', 'soc'];
+const nodeFor = (path: string) => NODE_FOR[path.replace(/^~\/?/, '').split('/')[0]] ?? 'hub';
+const blocked: Signal = { nodes: ['fw'], tone: 'err' };
 
 type File = { kind: 'file'; read: () => Line[]; section?: string; href?: string };
 type Dir = { kind: 'dir'; children: Record<string, Node>; section?: string };
@@ -117,6 +130,13 @@ export const COMMANDS: Record<string, string> = {
 };
 
 export function run(input: string, cwd: string, history: string[] = []): Result {
+  const result = execute(input, cwd, history);
+  if (result.signal || !input.trim() || result.action?.type === 'clear') return result;
+  if (result.lines.some(line => line.tone === 'err')) return { ...result, signal: blocked };
+  return { ...result, signal: { nodes: ['hub'], tone: 'ok' } };
+}
+
+function execute(input: string, cwd: string, history: string[]): Result {
   const [command = '', ...args] = input.trim().split(/\s+/);
   const arg = args.join(' ');
   switch (command.toLowerCase()) {
@@ -131,26 +151,27 @@ export function run(input: string, cwd: string, history: string[] = []): Result 
     case 'ls': {
       const found = resolve(cwd, arg);
       if (!found) return { lines: [{ text: `ls: ${arg}: No such file or directory`, tone: 'err' }] };
-      return { lines: found.node.kind === 'dir' ? list(found.node) : [{ text: arg }] };
+      const nodes = found.path === HOME ? SCAN_ORDER : [nodeFor(found.path)];
+      return { lines: found.node.kind === 'dir' ? list(found.node) : [{ text: arg }], signal: { nodes, tone: 'ok' } };
     }
     case 'cd': {
       const found = resolve(cwd, arg || HOME);
       if (!found) return { lines: [{ text: `cd: ${arg}: No such file or directory`, tone: 'err' }] };
       if (found.node.kind !== 'dir') return { lines: [{ text: `cd: ${arg}: Not a directory`, tone: 'err' }] };
-      return { lines: [], cwd: found.path, action: found.node.section ? { type: 'scroll', id: found.node.section } : undefined };
+      return { lines: [], cwd: found.path, action: found.node.section ? { type: 'scroll', id: found.node.section } : undefined, signal: { nodes: [nodeFor(found.path)], tone: 'ok' } };
     }
     case 'cat': {
       if (!arg) return { lines: [{ text: 'cat: which file? Try: ls', tone: 'err' }] };
       const found = resolve(cwd, arg);
       if (!found) return { lines: [{ text: `cat: ${arg}: No such file or directory`, tone: 'err' }] };
       if (found.node.kind === 'dir') return { lines: [{ text: `cat: ${arg}: Is a directory`, tone: 'err' }] };
-      return { lines: found.node.read() };
+      return { lines: found.node.read(), signal: { nodes: [nodeFor(found.path)], tone: 'ok' } };
     }
     case 'open': {
       const key = arg.toLowerCase();
-      if (openable[key]) return { lines: [{ text: `Opening ${key}…`, tone: 'dim' }], action: { type: 'open', href: openable[key] } };
+      if (openable[key]) return { lines: [{ text: `Opening ${key}…`, tone: 'dim' }], action: { type: 'open', href: openable[key] }, signal: { nodes: ['fw', 'edge', 'gw'], tone: 'ok' } };
       const found = arg ? resolve(cwd, arg) : null;
-      if (found?.node.kind === 'file' && found.node.href) return { lines: [{ text: `Opening ${arg}…`, tone: 'dim' }], action: { type: 'open', href: found.node.href } };
+      if (found?.node.kind === 'file' && found.node.href) return { lines: [{ text: `Opening ${arg}…`, tone: 'dim' }], action: { type: 'open', href: found.node.href }, signal: { nodes: ['fw', 'edge', 'gw'], tone: 'ok' } };
       return { lines: [{ text: `open: try one of: ${['github', 'linkedin', 'resume', 'play', 'email'].join(', ')}`, tone: 'err' }] };
     }
     case 'nmap':
@@ -161,7 +182,7 @@ export function run(input: string, cwd: string, history: string[] = []): Result 
         { text: '80/tcp    open   http → redirects to 443', tone: 'ok' },
         { text: '443/tcp   open   https  portfolio, playground, résumé', tone: 'ok' },
         { text: 'Nothing else is listening. Try: ls', tone: 'dim' },
-      ] };
+      ], signal: { nodes: SCAN_ORDER, tone: 'ok' } };
     case 'motion': {
       const value = arg.toLowerCase();
       if (value !== 'on' && value !== 'off') return { lines: [{ text: 'motion: say on or off', tone: 'err' }] };

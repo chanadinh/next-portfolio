@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { complete, HOME, resolve, run } from '../lib/portfolio-shell';
+import { complete, HOME, resolve, run, SCAN_ORDER } from '../lib/portfolio-shell';
 
 const texts = (input: string, cwd = HOME) => run(input, cwd).lines.map(line => line.text);
 
@@ -23,7 +23,7 @@ test('paths resolve relative, absolute and with ..', () => {
 });
 
 test('cd changes directory and scrolls to its section', () => {
-  assert.deepEqual(run('cd projects', HOME), { lines: [], cwd: '~/projects', action: { type: 'scroll', id: 'work' } });
+  assert.deepEqual(run('cd projects', HOME), { lines: [], cwd: '~/projects', action: { type: 'scroll', id: 'work' }, signal: { nodes: ['app'], tone: 'ok' } });
   assert.equal(run('cd', '~/projects').cwd, HOME);
   assert.match(texts('cd about.md')[0], /Not a directory/);
 });
@@ -61,4 +61,17 @@ test('tab completes commands, paths and open targets', () => {
   assert.equal(complete('cat ab', HOME), 'cat about.md');
   assert.equal(complete('open lin', HOME), 'open linkedin');
   assert.equal(complete('motion of', HOME), 'motion off');
+});
+
+test('every command lights the network: the node it touches, or the firewall on an error', () => {
+  assert.deepEqual(run('cat background.log', HOME).signal, { nodes: ['log'], tone: 'ok' });
+  assert.deepEqual(run('cat 01', '~/experience').signal, { nodes: ['soc'], tone: 'ok' });
+  assert.deepEqual(run('ls skills', HOME).signal, { nodes: ['db'], tone: 'ok' });
+  assert.deepEqual(run('ls', HOME).signal, { nodes: SCAN_ORDER, tone: 'ok' });
+  assert.deepEqual(run('nmap', HOME).signal, { nodes: SCAN_ORDER, tone: 'ok' });
+  assert.deepEqual(run('open github', HOME).signal, { nodes: ['fw', 'edge', 'gw'], tone: 'ok' });
+  assert.deepEqual(run('whoami', HOME).signal, { nodes: ['hub'], tone: 'ok' });
+  for (const command of ['sudo su', 'rm -rf /', 'cat nope', 'hack']) assert.deepEqual(run(command, HOME).signal, { nodes: ['fw'], tone: 'err' }, command);
+  assert.equal(run('clear', HOME).signal, undefined);
+  assert.equal(run('', HOME).signal, undefined);
 });

@@ -236,10 +236,10 @@ export function buildNetwork(network: Network) {
 }
 
 /** The packet: a small glowing cube, sitting on y = 0. */
-export function buildPacket(size = 4.2): MeshData {
+export function buildPacket(size = 4.2, color = '#39ff88', top = '#b8ffd4'): MeshData {
   const packet = new MeshBuilder();
   const h = size / 2;
-  box(packet, -h, h, 0, size, -h, h, hex('#39ff88'), hex('#b8ffd4'));
+  box(packet, -h, h, 0, size, -h, h, hex(color), hex(top));
   return packet.build();
 }
 
@@ -253,6 +253,20 @@ export function buildGlow(radius = 10, color = '#39ff88', strength = 0.5): MeshD
   });
   for (let k = 0; k < ring.length; k++) glow.tri(centre, ring[(k + 1) % ring.length], ring[k]);
   return glow.build();
+}
+
+/** A column of light standing on a node when a probe lands: bright at the foot, gone at the top. */
+export function buildBeam(radius = 2.4, height = 34, color = '#39ff88', strength = 0.7): MeshData {
+  const beam = new MeshBuilder();
+  const sides = 12;
+  for (let k = 0; k < sides; k++) {
+    const a0 = (k / sides) * Math.PI * 2, a1 = ((k + 1) / sides) * Math.PI * 2;
+    const n: [number, number, number] = [Math.cos((a0 + a1) / 2), 0, Math.sin((a0 + a1) / 2)];
+    const foot = (a: number) => beam.vertex(Math.cos(a) * radius, 0, Math.sin(a) * radius, n, hex(color, strength));
+    const tip = (a: number) => beam.vertex(Math.cos(a) * radius * 0.6, height, Math.sin(a) * radius * 0.6, n, hex(color, 0));
+    beam.quad(foot(a0), tip(a0), tip(a1), foot(a1));
+  }
+  return beam.build();
 }
 
 /** The trail behind the packet: a thin ribbon that fades in toward it. */
