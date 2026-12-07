@@ -1,8 +1,9 @@
+/* The loading screen: a small terminal pane in the middle of the dark screen,
+   running the page like a command while the real content loads. */
 .screen {
-  --ink: #101214;
-  --paper: #eeeae2;
-  --muted: #5a5f6d;
-  --red: #ff6248;
+  --ink: #e2fbe9;
+  --muted: #809e8a;
+  --red: #39ff88;
   display: grid;
   grid-template-rows: auto 1fr auto;
   min-height: 100vh;
@@ -10,9 +11,9 @@
   position: relative;
   isolation: isolate;
   padding: 28px clamp(22px, 4vw, 56px);
-  background: #f6f4f1;
-  color: #14151b;
-  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #070a09;
+  color: var(--ink);
+  font-family: var(--font-display), ui-monospace, SFMono-Regular, Menlo, monospace;
   overflow: hidden;
 }
 
@@ -32,85 +33,117 @@
   justify-content: space-between;
   align-items: center;
   gap: 20px;
+  padding: 10px 18px;
+  border-radius: 6px;
   color: var(--muted);
+  background: #0b110ee6;
+  box-shadow: 0 0 0 1px #1d2c24;
 }
 
-.topline, .bottomline { padding: 12px 22px; border-radius: 999px; background: #ffffff99; box-shadow: inset 0 1px 0 #fff, 0 0 0 1px #1a1d2a12; }
 .slash { margin-inline: 8px; color: var(--red); }
 
 .center {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   min-width: 0;
   padding: 64px 0;
-  text-align: center;
 }
 
-/* The loading card: one slab of glass in the middle of the lit room. */
-.center > .monogram {
+.pane {
+  width: min(460px, 100%);
+  border: 1px solid #1d2c24;
+  border-radius: 8px;
+  background: #0b110e;
+  box-shadow: 0 40px 70px -30px #000, 0 0 60px -30px #39ff8855;
+  overflow: hidden;
+}
+
+.bar {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: clamp(170px, 26vw, 230px);
-  aspect-ratio: 1;
-  border-radius: 40px;
-  background: linear-gradient(160deg, #ffffffe6, #ffffff99);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  backdrop-filter: blur(16px) saturate(180%);
-  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px #1a1d2a12, 0 40px 70px -30px #2b1f4a59;
+  gap: 7px;
+  height: 30px;
+  padding: 0 12px;
+  font-family: var(--font-label), monospace;
+  font-size: 11px;
+  color: var(--muted);
+  background: #101914;
+  border-bottom: 1px solid #1d2c24;
 }
+.bar > i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f56; }
+.bar > i:nth-child(2) { background: #ffb547; }
+.bar > i:nth-child(3) { background: #39ff88; margin-right: 8px; }
+
+.body { padding: 26px 26px 28px; }
 
 .monogram {
-  position: relative;
-  font-family: var(--font-display), sans-serif;
-  font-size: clamp(60px, 9vw, 96px);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -.09em;
+  font-family: var(--font-display), monospace;
+  font-size: 15px;
+  font-weight: 400;
+  color: #b0cdb9;
 }
+.monogram > span { color: var(--red); }
 
-.monogram > span { display: inline-block; margin-left: .1em; color: var(--red); }
-.eyebrow { margin-top: 26px !important; color: var(--muted); text-transform: uppercase; }
+.eyebrow { margin-top: 18px !important; color: var(--muted); text-transform: uppercase; }
 .title {
-  margin-top: 12px !important;
-  font-family: var(--font-display), sans-serif;
-  font-size: clamp(23px, 4vw, 38px);
-  font-weight: 500;
-  letter-spacing: -.045em;
+  margin-top: 6px !important;
+  font-family: var(--font-display), monospace;
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 700;
+  letter-spacing: -.03em;
   line-height: 1.4;
 }
 .title > span { color: var(--red); }
+.title::after { content: '_'; color: var(--red); margin-left: 4px; animation: blink 1s steps(1) infinite; }
 
-.track { width: min(220px, 70%); height: 4px; margin-top: 38px; overflow: hidden; border-radius: 999px; background: #1415201a; }
-.track > span { display: block; width: 40%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff8063, #f24a2f); box-shadow: 0 0 10px #ff624899; animation: pass 1.8s ease-in-out infinite; }
-.status { margin-top: 17px !important; color: var(--muted); letter-spacing: .015em; }
+/* A block progress bar that fills and starts again. */
+.track {
+  height: 12px;
+  margin-top: 26px;
+  border: 1px solid #2c4637;
+  border-radius: 2px;
+  padding: 2px;
+  overflow: hidden;
+}
+.track > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: repeating-linear-gradient(90deg, #39ff88 0 8px, transparent 8px 10px);
+  box-shadow: 0 0 10px #39ff8866;
+  animation: fill 2.2s steps(22) infinite;
+}
+.status { margin-top: 14px !important; color: var(--muted); letter-spacing: .015em; }
+.status::before { content: '[ .. ] '; color: #ffb547; }
+
 .gridMarks { display: flex; flex-shrink: 0; gap: 5px; }
-.gridMarks > i { width: 6px; height: 12px; border-radius: 2px; background: var(--red); transform: skew(-20deg); }
+.gridMarks > i { width: 7px; height: 12px; border-radius: 1px; background: var(--red); }
 .gridMarks > i:nth-child(-n+3) { opacity: .3; }
 
-@keyframes pass {
-  0% { transform: translateX(-105%); }
-  100% { transform: translateX(355%); }
-}
+@keyframes fill { to { width: 100%; } }
+@keyframes blink { 50% { opacity: 0; } }
 
 @media (max-width: 480px) {
   .screen { padding-block: 22px; }
   .topline > span:last-child { display: none; }
   .center { padding-block: 48px; }
-  .title { max-width: 280px; }
-  .topline, .bottomline { border-radius: 18px; }
   .bottomline { align-items: flex-start; gap: 16px; }
   .bottomline > span:first-child { max-width: 210px; font-size: 10px; }
   .gridMarks { margin-top: 4px; }
+  .body { padding: 22px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .track > span { animation: none; transform: translateX(75%); }
+  .track > span { animation: none; width: 60%; }
+  .title::after { animation: none; }
 }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .screen { --muted: #43475a; }
-  .topline, .bottomline, .center > .monogram { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 1px #14152059; }
+  .screen { --muted: #b0cdb9; }
+  .topline, .bottomline, .pane { background: #0b110e; box-shadow: 0 0 0 1px #4f7a60; }
+}
+
+@media (forced-colors: active) {
+  .pane, .topline, .bottomline { border: 1px solid CanvasText; }
 }

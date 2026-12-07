@@ -200,7 +200,7 @@ test('chapters fill lap sectors, clear them in order, and finish the lap', () =>
   sections.forEach(section => { section.top -= 4000; });
   win.dispatchEvent(new Event('scroll')); runFrames(frames);
   assert.equal(root.dataset.lap, 'finished');
-  assert.equal(label.textContent, 'Fastest lap');
+  assert.equal(label.textContent, 'Scan complete');
   assert.ok(marks.every(mark => mark.dataset.state === 'done'));
   cleanup!(); cleanup = undefined;
   assert.equal(root.dataset.lap, undefined);

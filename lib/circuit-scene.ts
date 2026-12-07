@@ -1,9 +1,9 @@
-// The hero circuit in 3D: plain WebGL, no library, loaded after the page is
+// The hero network in 3D: plain WebGL, no library, loaded after the page is
 // idle. It follows the page's motion switch (and so reduced motion), draws only
 // while on screen, and hands back to the flat SVG card if WebGL is missing or
 // the context is lost.
 
-import { buildCar, buildCircuit, buildGlow, buildTrail, frameAt, sampleTrack, type MeshData } from './circuit-geometry';
+import { LINK_HEIGHT, buildGlow, buildNetwork, buildPacket, buildTrail, frameAt, networkCentre, routePath, sampleTrack, type MeshData, type Network } from './circuit-geometry';
 
 const LAP_SECONDS = 7;
 const TRAIL = 0.14;
@@ -23,11 +23,11 @@ void main() {
   gl_Position = uViewProjection * world;
 }`;
 
-// Soft diffuse light, a little specular, and a fresnel rim that makes the
-// glass slab brighten at grazing angles. Output is premultiplied.
+// Soft diffuse light, a little specular, and a green fresnel rim that makes
+// the glass slab glow at grazing angles. Output is premultiplied.
 const FRAGMENT = `
 precision mediump float;
-uniform vec3 uLight; uniform vec3 uEye; uniform float uFresnel; uniform float uGlow;
+uniform vec3 uLight; uniform vec3 uEye; uniform float uFresnel; uniform float uGlow; uniform vec3 uRim;
 varying vec3 vNormal; varying vec3 vWorld; varying vec4 vColor;
 void main() {
   vec3 n = normalize(vNormal);
@@ -36,7 +36,7 @@ void main() {
   float spec = pow(max(dot(n, normalize(uLight + v)), 0.0), 40.0) * 0.25;
   float rim = pow(1.0 - max(dot(n, v), 0.0), 3.0);
   vec3 lit = vColor.rgb * (0.58 + 0.48 * diffuse) + spec;
-  vec3 color = mix(lit, vColor.rgb * 1.08, uGlow) + rim * uFresnel * 0.6;
+  vec3 color = mix(lit, vColor.rgb * 1.08, uGlow) + rim * uFresnel * 0.6 * uRim;
   float alpha = vColor.a + (1.0 - vColor.a) * rim * uFresnel * 0.5;
   gl_FragColor = vec4(min(color, 1.0) * alpha, alpha);
 }`;
@@ -77,9 +77,9 @@ const translate = (x: number, y: number, z: number): Mat4 => new Float32Array([1
 
 export type CircuitSceneOptions = {
   canvas: HTMLCanvasElement;
-  /** The path the flat card draws. */
-  path: string;
-  /** HTML labels kept upright over the model, at these circuit coordinates. */
+  /** The network the flat card draws. */
+  network: Network;
+  /** HTML labels kept upright over the model, at these network coordinates. */
   labels?: { element: HTMLElement; x: number; y: number }[];
   /** The element whose data-motion says whether animation may run. */
   motionRoot?: HTMLElement | null;
@@ -109,7 +109,7 @@ export function mountCircuitScene(options: CircuitSceneOptions): (() => void) | 
   gl.useProgram(program);
   const attribute = { position: gl.getAttribLocation(program, 'aPosition'), normal: gl.getAttribLocation(program, 'aNormal'), color: gl.getAttribLocation(program, 'aColor') };
   const uniform = (name: string) => gl.getUniformLocation(program, name);
-  const u = { viewProjection: uniform('uViewProjection'), model: uniform('uModel'), light: uniform('uLight'), eye: uniform('uEye'), fresnel: uniform('uFresnel'), glow: uniform('uGlow') };
+  const u = { viewProjection: uniform('uViewProjection'), model: uniform('uModel'), light: uniform('uLight'), eye: uniform('uEye'), fresnel: uniform('uFresnel'), glow: uniform('uGlow'), rim: uniform('uRim') };
 
   type Gpu = { position: WebGLBuffer; normal: WebGLBuffer; color: WebGLBuffer; index: WebGLBuffer | null; count: number };
   const buffers: WebGLBuffer[] = [];
@@ -131,15 +131,17 @@ export function mountCircuitScene(options: CircuitSceneOptions): (() => void) | 
     }
   }
 
-  const track = sampleTrack(options.path);
-  const circuit = buildCircuit(track);
-  const solid = upload(circuit.solid), slab = upload(circuit.slab), shadow = upload(circuit.shadow);
-  const car = upload(buildCar()), glow = upload(buildGlow());
-  const firstTrail = buildTrail(track, 0, TRAIL * track.length, circuit.height + 0.08);
+  // The packet's loop, in the same centred coordinates as the model.
+  const scene = buildNetwork(options.network);
+  const track = sampleTrack(routePath(options.network), 360, networkCentre(options.network));
+  const solid = upload(scene.solid), slab = upload(scene.slab), overlay = upload(scene.overlay);
+  const packet = upload(buildPacket()), glow = upload(buildGlow());
+  const lift = LINK_HEIGHT + 0.08;
+  const firstTrail = buildTrail(track, 0, TRAIL * track.length, lift);
   const trail: Gpu = { position: buffer(firstTrail.positions, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW), normal: buffer(firstTrail.normals), color: buffer(firstTrail.colors, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW), index: null, count: firstTrail.count };
 
-  // The flat card's labels are in path coordinates; the model is centred.
-  const [offsetX, offsetY] = track.centre;
+  // The flat card's labels are in network coordinates; the model is centred.
+  const [offsetX, offsetY] = scene.centre;
 
   gl.enable(gl.DEPTH_TEST);
   gl.depthFunc(gl.LEQUAL);
@@ -147,6 +149,7 @@ export function mountCircuitScene(options: CircuitSceneOptions): (() => void) | 
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   gl.clearColor(0, 0, 0, 0);
   gl.uniform3fv(u.light, LIGHT);
+  gl.uniform3fv(u.rim, [0.45, 1, 0.68]);
 
   let width = 0, height = 0;
   let viewProjection: Mat4 = new Float32Array(16);
@@ -162,14 +165,14 @@ export function mountCircuitScene(options: CircuitSceneOptions): (() => void) | 
     const aspect = width / height;
     // Far enough back that the slab's corners stay inside the card at any turn.
     const half = Math.atan(Math.tan(FOV / 2) * Math.min(aspect, 1));
-    const distance = (circuit.extent * 0.94) / Math.sin(half);
+    const distance = (scene.extent * 0.94) / Math.sin(half);
     eye = [0, Math.sin(ELEVATION) * distance, Math.cos(ELEVATION) * distance];
     viewProjection = multiply(perspective(FOV, aspect, distance * 0.5, distance * 1.6), lookAt(eye, [0, -4, 0]));
     gl.uniformMatrix4fv(u.viewProjection, false, viewProjection);
     gl.uniform3fv(u.eye, eye);
   }
 
-  let progress = 0.4; // where the flat card parks the car
+  let progress = 0.4; // where the flat card parks the packet
   let lap = 1;
   let sway = 0;
   let spin = 0, velocity = 0;
@@ -193,20 +196,20 @@ export function mountCircuitScene(options: CircuitSceneOptions): (() => void) | 
     const s = progress * track.length;
     const at = frameAt(track, s);
     const heading = Math.atan2(-at.tangent[1], at.tangent[0]);
-    const place = multiply(model, translate(at.point[0], circuit.height, at.point[1]));
+    const place = multiply(model, translate(at.point[0], LINK_HEIGHT + 0.6, at.point[1]));
 
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.depthMask(true);
-    drawMesh(solid, model, 0.15);
-    drawMesh(car, multiply(place, rotateY(heading)), 0.2, 0.35);
+    drawMesh(solid, model, 0.12);
+    drawMesh(packet, multiply(place, rotateY(heading)), 0.2, 0.7);
     gl.depthMask(false);
-    drawMesh(slab, model, 0.7);
-    drawMesh(shadow, model, 0);
-    const next = buildTrail(track, s, TRAIL * track.length, circuit.height + 0.08);
+    drawMesh(slab, model, 0.9);
+    drawMesh(overlay, model, 0);
+    const next = buildTrail(track, s, TRAIL * track.length, lift);
     gl.bindBuffer(gl.ARRAY_BUFFER, trail.position); gl.bufferSubData(gl.ARRAY_BUFFER, 0, next.positions);
     gl.bindBuffer(gl.ARRAY_BUFFER, trail.color); gl.bufferSubData(gl.ARRAY_BUFFER, 0, next.colors);
     drawMesh(trail, model, 0, 1);
-    drawMesh(glow, multiply(place, translate(0, 0.06, 0)), 0, 1);
+    drawMesh(glow, multiply(model, translate(at.point[0], lift + 0.02, at.point[1])), 0, 1);
 
     const projection = multiply(viewProjection, model);
     for (const label of options.labels ?? []) {
@@ -227,7 +230,7 @@ export function mountCircuitScene(options: CircuitSceneOptions): (() => void) | 
     if (moving) {
       progress += dt / LAP_SECONDS;
       sway += dt;
-      // A new lap each time the car crosses the start line.
+      // A new trace each time the packet gets back to the gateway.
       if (progress >= 1) { progress -= 1; lap += 1; options.onLap?.(lap); }
     }
     const ease = Math.min(1, dt * 6);

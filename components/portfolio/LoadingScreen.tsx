@@ -19,11 +19,16 @@ export default function LoadingScreen({ context = 'portfolio' }: { context?: Loa
         <span>chandinh.dev</span>
       </div>
       <div className={styles.center}>
-        <div className={styles.monogram} aria-hidden="true">CD<span>/</span></div>
-        <p className={styles.eyebrow}>Chan Dinh</p>
-        <h1 className={styles.title}>One <span>moment.</span></h1>
-        <div className={styles.track} aria-hidden="true"><span /></div>
-        <p className={styles.status} role="status" aria-live="polite" aria-atomic="true">{status[context]}</p>
+        <div className={styles.pane}>
+          <div className={styles.bar} aria-hidden="true"><i /><i /><i />~/{context === 'portfolio' ? 'portfolio' : 'dashboard'}</div>
+          <div className={styles.body}>
+            <div className={styles.monogram} aria-hidden="true"><span>$</span> ./{context === 'portfolio' ? 'portfolio' : 'dashboard'}</div>
+            <p className={styles.eyebrow}>Chan Dinh</p>
+            <h1 className={styles.title}>One <span>moment.</span></h1>
+            <div className={styles.track} aria-hidden="true"><span /></div>
+            <p className={styles.status} role="status" aria-live="polite" aria-atomic="true">{status[context]}</p>
+          </div>
+        </div>
       </div>
       <div className={styles.bottomline} aria-hidden="true">
         <span>AI / Software / Cybersecurity</span>

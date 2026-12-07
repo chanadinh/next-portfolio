@@ -159,63 +159,79 @@
 .choice:focus-visible~.choices .glassLens{outline:2px solid #a12e20;outline-offset:3px}
 @media(forced-colors:active){.glassLens{display:none}}
 
-/* Liquid glass, in daylight. The workbench sits on the white room with the
-   rest of the page: the selector reads dark-on-light, the panels become a
-   frosted slab, and the diagram's nodes are small panes of milky glass. */
-.workbench{color:#14151b}
-.heading .eyebrow,.heading h3 em{color:#c4381f}
-.heading .intro,.discipline,.explorerTop>span{color:#5a5f6d}
-.explorerTop>span>i{background:#ff6248}
-.number{border-color:#1415202e;color:#5a5f6d;background:#fff;border-radius:10px}
-.connector{background:#14152024}.connector::after{border-color:#14152040}
-.selector:hover .number{border-color:#c4381f;color:#c4381f}.selector:hover .connector{background:#c4381f80}
+/* Terminal. The workbench sits on the same dark screen as the rest of the page:
+   the selector reads like a tab bar, the panels are a solid dark pane with a
+   green rule, and the diagram's nodes are small boxes on a dotted grid. */
+.workbench{color:#e2fbe9}
+.workbench .eyebrow{font-family:var(--font-label),monospace}
+.heading .eyebrow,.heading h3 em{color:#5cff9d}
+.heading .eyebrow::before{content:'$ '}
+.heading h3{font-weight:700;letter-spacing:-.03em}
+.heading .intro,.discipline,.explorerTop>span{color:#809e8a}
+.explorerTop>span>i{background:#39ff88;border-radius:1px;box-shadow:0 0 8px #39ff88}
+.number{border-color:#2c4637;color:#809e8a;background:#0b110e;border-radius:4px}
+.connector{background:#1d2c24}.connector::after{border-color:#2c4637}
+.selector:hover .number{border-color:#39ff88;color:#5cff9d}.selector:hover .connector{background:#1f8f50}
 .choice[value=ai]:checked~.choices [for=skill-ai] .number,
 .choice[value=software]:checked~.choices [for=skill-software] .number,
 .choice[value=security]:checked~.choices [for=skill-security] .number,
-.choice[value=delivery]:checked~.choices [for=skill-delivery] .number{background:linear-gradient(180deg,#ff8063,#f24a2f);border-color:transparent;color:#1d0804}
+.choice[value=delivery]:checked~.choices [for=skill-delivery] .number{background:#39ff88;border-color:#39ff88;color:#04140a}
 .choice[value=ai]:checked~.choices [for=skill-ai] .discipline,
 .choice[value=software]:checked~.choices [for=skill-software] .discipline,
 .choice[value=security]:checked~.choices [for=skill-security] .discipline,
-.choice[value=delivery]:checked~.choices [for=skill-delivery] .discipline{color:#c4381f}
-.selectionLine{border-radius:999px;box-shadow:0 0 10px #ff624880}
-.ribbon{border-block-color:#14152014}
-.ribbonTool{color:#3a3e4b}.ribbonTool .logoTile{background:#ffffffcc;box-shadow:0 0 0 1px #14152012}.ribbonTool i{background:#ff6248}
+.choice[value=delivery]:checked~.choices [for=skill-delivery] .discipline{color:#5cff9d}
+.choice[value=ai]:focus-visible~.choices [for=skill-ai],
+.choice[value=software]:focus-visible~.choices [for=skill-software],
+.choice[value=security]:focus-visible~.choices [for=skill-security],
+.choice[value=delivery]:focus-visible~.choices [for=skill-delivery]{outline-color:#39ff88}
+.selectionLine{background:#39ff88;border-radius:0;box-shadow:0 0 10px #39ff8880}
+.ribbon{border-block-color:#1d2c24}
+.ribbonTool{color:#b0cdb9}.ribbonTool .logoTile{background:#e2fbe9;border-radius:4px}.ribbonTool i{background:#39ff88;border-radius:0}
 
-.panels{color:#14151b;border-top:0;border-radius:28px;background:#fffffff7;box-shadow:0 0 0 1px #1a1d2a14,0 1px 2px #1a1d2a0a,0 24px 48px -30px #2b1f4a33}
-.panels::before{inset:0 auto auto 6%;background:linear-gradient(90deg,transparent,#ff6248,transparent)}
-.panel{background:radial-gradient(ellipse at 100% 0,#ff62480f,transparent 60%)}
-.panel:focus-visible{outline-color:#c4381f}
-.panelTop .eyebrow,.diagram .eyebrow,.diagram .diagramFoot,.circuitNote,.nodes span{color:#5a5f6d}
-.index{color:#9a9eab}.index>span{color:#ff6248}
-.story .description,.evidence p{color:#474b58}
-.evidence{border-left-color:#ff6248}.evidence>.eyebrow{color:#c4381f}.evidence a:hover{color:#c4381f}
-.diagram{border-color:#1415201a;border-radius:20px;background-color:#f8f7f5;background-image:radial-gradient(#14152024 1px,transparent 1px)}
-.diagram::before{background:linear-gradient(180deg,transparent 45%,#ff624812 50%,transparent 55%)}
-.diagram .diagramFoot,.inventory{border-top-color:#14152014}
-.circuitNote{background:#fffffff2;border-radius:6px;box-shadow:0 0 0 1px #14152012}
-.baseWire{stroke:#ff624866}.signal{stroke:#ff6248;filter:drop-shadow(0 0 3px #ff624899)}
-.nodes li{border-radius:12px;border-color:#14152024;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 4px 10px -6px #2b1f4a33}
-.nodes li:nth-child(4){border-color:#ff6248}
-.nodeLight{background:#c9c6c2}
-.packetGlow i{background:radial-gradient(circle,#ff624873 0,#ff624826 38%,transparent 70%)}
-.toolGroup h5{color:#c4381f}
-.toolGroup li{border-radius:14px;color:#2c2f3a;background:#f6f4f1;border-color:#14152012;box-shadow:none}
-.toolGroup li::before{background:radial-gradient(140px circle at var(--pointer-x,50%) var(--pointer-y,50%),#ff62481f,transparent 80%)}
-.logoTile{border-radius:6px;background:#fff;box-shadow:0 0 0 1px #14152012}
-.conceptTile{background:#ff624814;color:#c4381f;border-color:#ff624833}
-@keyframes nodeBreathe{0%,32%,100%{border-color:#14152024;background:#fff}10%,20%{border-color:#ff6248;background:#fff1ed}}
-@keyframes nodeLight{0%,32%,100%{background:#c9c6c2;box-shadow:none}10%,20%{background:#ff6248;box-shadow:0 0 9px #ff6248}}
-@media(hover:hover) and (pointer:fine){:global([data-motion=running]) .toolGroup li:hover{border-color:#ff624866;background:#fff;box-shadow:0 12px 24px -12px #2b1f4a4d}}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nodes li{background:#fff}}
-@media(max-width:680px){.selector{border-bottom-color:#1415201a}}
+.panels{color:#e2fbe9;border:1px solid #1d2c24;border-top:2px solid #39ff88;border-radius:8px;background:#0b110e;box-shadow:0 24px 48px -30px #000}
+.panels::before{inset:0 auto auto 0;background:linear-gradient(90deg,transparent,#5cff9d,transparent)}
+.panel{background:radial-gradient(ellipse at 100% 0,#39ff880a,transparent 60%)}
+.panel:focus-visible{outline-color:#39ff88}
+.panelTop .eyebrow,.diagram .eyebrow,.diagram .diagramFoot,.circuitNote,.nodes span{color:#809e8a}
+.index{color:#2c4637;font-weight:700}.index>span{color:#39ff88}
+.story h4{font-weight:700;letter-spacing:-.03em}
+.story .description,.evidence p{color:#b0cdb9}
+.evidence{border-left-color:#39ff88}.evidence>.eyebrow{color:#5cff9d}.evidence a:hover{color:#5cff9d}
+.diagram{border-color:#1d2c24;border-radius:6px;background-color:#070a09;background-image:radial-gradient(#1d2c24 1px,transparent 1px)}
+.diagram::before{background:linear-gradient(180deg,transparent 45%,#39ff880f 50%,transparent 55%)}
+.diagram .diagramFoot,.inventory{border-top-color:#1d2c24}
+.circuitNote{background:#0b110e;border-radius:3px;box-shadow:0 0 0 1px #1d2c24}
+.wires{stroke:#39ff88}
+.baseWire{stroke:#39ff8855}.signal{stroke:#b8ffd3;filter:drop-shadow(0 0 3px #39ff88)}
+.nodes li{border-radius:4px;border-color:#2c4637;background:#0b110e;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.nodes li:nth-child(4){border-color:#39ff88}
+.nodeLight{background:#2c4637;border-radius:1px}
+.packetGlow i{background:radial-gradient(circle,#39ff8859 0,#39ff881f 38%,transparent 70%)}
+.toolGroup h5{color:#5cff9d}
+.toolGroup li{border-radius:4px;color:#e2fbe9;background:#101914;border-color:#1d2c24;box-shadow:none}
+.toolGroup li::before{background:radial-gradient(140px circle at var(--pointer-x,50%) var(--pointer-y,50%),#39ff881f,transparent 80%)}
+.logoTile{border-radius:3px;background:#e2fbe9;box-shadow:none}
+.conceptTile{background:#39ff8814;color:#5cff9d;border-color:#39ff8840}
+@keyframes connectionBreathe{0%,100%{box-shadow:0 0 0 0 #39ff8840}50%{box-shadow:0 0 0 5px #39ff8800}}
+@keyframes nodeBreathe{0%,32%,100%{border-color:#2c4637;background:#0b110e}10%,20%{border-color:#39ff88;background:#0f2418}}
+@keyframes nodeLight{0%,32%,100%{background:#2c4637;box-shadow:none}10%,20%{background:#39ff88;box-shadow:0 0 9px #39ff88}}
+@media(hover:hover) and (pointer:fine){:global([data-motion=running]) .toolGroup li:hover{border-color:#39ff8880;background:#0f2418;box-shadow:0 0 0 1px #39ff8833,0 12px 24px -12px #000}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nodes li{background:#0b110e}}
+@media(max-width:680px){.selector{border-bottom-color:#1d2c24}.panels{border-top-width:2px}
+.choice[value=ai]:checked~.choices [for=skill-ai],.choice[value=software]:checked~.choices [for=skill-software],.choice[value=security]:checked~.choices [for=skill-security],.choice[value=delivery]:checked~.choices [for=skill-delivery]{border-bottom-color:#39ff88}}
 
-.glassLens{box-shadow:0 1px 1px #1415200f,0 10px 22px -10px #2b1f4a59,0 26px 44px -26px #f24a2f80}
-.lensContent{background:linear-gradient(180deg,#ffffff,#f7f4f1)}
-.lensCopy .number{background:linear-gradient(180deg,#ff8063,#f24a2f);border-color:transparent;color:#1d0804}
-.lensCopy .discipline{color:#c4381f}
-.lensCopy .connector{background:#c4381f}
-.lensCopy .connector::after{border-color:#c4381f}
-.lensCopy .selector{border-bottom-color:#c4381f}
-@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.panels{box-shadow:0 0 0 1px #14152047}.nodes li,.toolGroup li,.number{background:#fff;border-color:#14152059}}
+/* The selection lens becomes a highlighted, outlined cell, like a focused pane. */
+.glassLens{border-radius:6px;box-shadow:0 0 0 1px #39ff88,0 0 18px -4px #39ff8880}
+.glassLens::before{display:none}
+.glassLens::after{background:repeating-linear-gradient(180deg,#ffffff05 0 1px,#00000000 1px 3px);box-shadow:none}
+.lensContent{background:#0f2418}
+.lensCopy .number{background:#39ff88;border-color:#39ff88;color:#04140a}
+.lensCopy .discipline{color:#5cff9d}
+.lensCopy .verb{color:#e2fbe9}
+.lensCopy .connector{background:#39ff88}
+.lensCopy .connector::after{border-color:#39ff88}
+.lensCopy .selector{border-bottom-color:#39ff88}
+.choice:focus-visible~.choices .glassLens{outline-color:#39ff88}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.panels{border-color:#2c4637}.nodes li,.toolGroup li,.number{background:#070a09;border-color:#4f7a60}.heading .intro,.discipline,.explorerTop>span,.nodes span{color:#b0cdb9}}
 /* Phones: the lens covers the whole option, so the copy inside it drops the underline the rim would bend. */
-@media(max-width:680px){.lensCopy .selector{border-bottom-color:transparent}.choices[data-lens] > .selector{border-bottom-color:#1415201f!important}}
+@media(max-width:680px){.lensCopy .selector{border-bottom-color:transparent}.choices[data-lens] > .selector{border-bottom-color:#1d2c24!important}}

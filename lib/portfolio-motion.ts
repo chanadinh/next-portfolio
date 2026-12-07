@@ -1,7 +1,7 @@
 // Shared by the React island and the portable preview. Content is visible until
 // this enhancement is mounted; native links, details, and skill radios stand alone.
 const INTRO_KEY = 'portfolio-intro-seen';
-// Matches the lights-out timeline in portfolio.module.css: the last hero
+// Matches the boot-log timeline in portfolio.module.css: the last hero
 // entrance finishes a little after 3.2s.
 const INTRO_MS = 3400;
 const LAP_TICK_MS = 100;
@@ -112,7 +112,7 @@ export function mountPortfolioMotion(root: HTMLElement) {
     clearInterval(lapTimer); lapTimer = undefined;
     lapState = 'finished';
     root.dataset.lap = 'finished';
-    if (lapLabel) lapLabel.textContent = 'Fastest lap';
+    if (lapLabel) lapLabel.textContent = 'Scan complete';
   }
   function endIntro() {
     clearTimeout(introTimer); introTimer = undefined;

@@ -9,8 +9,9 @@ export default function ProjectArticle({ project, compact = false, headingLevel 
   const Heading = headingLevel || (compact ? 'h3' : 'h2');
   const [failedImage, setFailedImage] = useState('');
   const cover = project.imageUrl && safeProjectUrl(project.imageUrl) && failedImage !== project.imageUrl;
+  const file = (project.title || 'untitled').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'untitled';
   return (
-    <article className={`${styles.article} ${compact ? styles.compact : ''} ${displayFont.variable} ${labelFont.variable}`}>
+    <article className={`${styles.article} ${compact ? styles.compact : ''} ${displayFont.variable} ${labelFont.variable}`} data-title={`~/projects/${file}`}>
       <div className={styles.cover}>
         {cover ? <img src={project.imageUrl} alt={`${project.title} project preview`} loading="lazy" onError={() => setFailedImage(project.imageUrl)} /> :
           <div className={styles.fallback}>{project.title || 'Project preview'}<span aria-hidden="true"> /</span></div>}
@@ -26,7 +27,7 @@ export default function ProjectArticle({ project, compact = false, headingLevel 
         </ul>
         {!compact && <>
           {([['My contribution', project.role], ['Technical decisions', project.technicalDecisions], ['Results & lessons', project.outcomes]] as const).map(([label, value], index) => value &&
-            <section key={label} className={styles.chapter}><h3><span>0{index + 1} /</span>{label}</h3><p>{value}</p></section>)}
+            <section key={label} className={styles.chapter}><h3><span>0{index + 1}</span>{label}</h3><p>{value}</p></section>)}
         </>}
         <div className={styles.links}>
           {compact && project._id && <a href={`/work/${project._id}`} className="underline underline-offset-4">Read project story →</a>}

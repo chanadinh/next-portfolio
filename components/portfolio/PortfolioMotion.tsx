@@ -5,7 +5,6 @@ import { mountPortfolioMotion } from '../../lib/portfolio-motion';
 import { mountFloatingHeader } from '../../lib/floating-header';
 import GlassFilter, { useGlassMap } from './GlassFilter';
 import Aurora from './Aurora';
-import HeaderRefraction from './HeaderRefraction';
 import styles from './portfolio.module.css';
 
 const SECTORS = [1, 2, 3, 4];
@@ -22,13 +21,12 @@ export default function PortfolioMotion({ children, className }: { children: Rea
   }, []);
   return <div ref={root} className={className} data-portfolio-motion data-motion="paused">
     <Aurora />
-    <HeaderRefraction />
     <div className={styles.scrollProgress} data-scroll-progress aria-hidden="true">
       {SECTORS.map(sector => <span className={styles.sector} key={sector}><i data-sector-fill /></span>)}
     </div>
     <div className={styles.lapChip} aria-hidden="true">
-      <span className={styles.lapLabel} data-lap-label>Lap</span>
-      <span className={styles.lapSectors}>{SECTORS.map(sector => <i key={sector} data-sector-mark>S{sector}</i>)}</span>
+      <span className={styles.lapLabel} data-lap-label>Scan</span>
+      <span className={styles.lapSectors}>{SECTORS.map(sector => <i key={sector} data-sector-mark>0{sector}</i>)}</span>
       <strong className={styles.lapTime} data-lap-time>0:00.0</strong>
     </div>
     {children}

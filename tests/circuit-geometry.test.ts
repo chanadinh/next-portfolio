@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildCar, buildCircuit, buildTrail, flattenPath, frameAt, kerbSides, resampleLoop, sampleTrack } from '../lib/circuit-geometry';
+import { buildNetwork, buildPacket, buildTrail, flattenPath, frameAt, networkCentre, resampleLoop, routePath, sampleTrack, type Network } from '../lib/circuit-geometry';
 
+// A curved loop, to exercise the path tools on Q segments.
 const circuit = 'M50 236 L176 236 Q208 236 206 204 L200 140 Q198 118 214 104 Q228 90 214 72 Q198 54 172 64 L104 92 Q84 100 78 80 Q72 58 50 62 Q30 66 32 92 L36 150 Q38 172 58 178 Q74 184 64 200 L44 224 Q38 236 50 236 Z';
 
 test('the path flattens into a closed loop that starts at its first point', () => {
@@ -37,21 +38,26 @@ test('the track is centred, its normals face outward and the shared frame wraps'
   assert.ok(Math.abs(wrapped.point[0] - start.point[0]) < 1e-9);
 });
 
-test('kerbs sit only in corners, on the outside', () => {
-  const track = sampleTrack(circuit, 360);
-  const sides = kerbSides(track);
-  // Mid-way along the bottom straight: no kerb.
-  assert.equal(sides[Math.round((60 / track.length) * 360)], 0);
-  // The first corner turns left (up the card), so the outside is the normal's side.
-  const corner = Math.round((150 / track.length) * 360);
-  assert.ok(sides.slice(corner - 4, corner + 4).some(side => side === 1));
-  assert.ok(sides.some(side => side === -1), 'the S-bends put some kerbs on the other side');
+const network: Network = {
+  nodes: [
+    { id: 'gw', x: 48, y: 228 }, { id: 'edge', x: 150, y: 232, size: 12 }, { id: 'fw', x: 200, y: 180, height: 18 },
+    { id: 'db', x: 136, y: 66, size: 16, height: 22 }, { id: 'soc', x: 36, y: 152 }, { id: 'hub', x: 118, y: 150, size: 20 },
+  ],
+  route: ['gw', 'edge', 'fw', 'db', 'soc'],
+  links: [['hub', 'gw'], ['hub', 'db']],
+};
+
+test('the route becomes a closed path through its nodes, starting at the first', () => {
+  assert.equal(routePath(network), 'M48 228 L150 232 L200 180 L136 66 L36 152 Z');
+  assert.deepEqual(networkCentre(network), [118, 149]);
+  const track = sampleTrack(routePath(network), 200, networkCentre(network));
+  // The packet starts on the gateway, in the model's centred coordinates.
+  assert.deepEqual(track.points[0], [48 - 118, 228 - 149]);
 });
 
-test('the meshes are well formed for 16-bit WebGL buffers', () => {
-  const track = sampleTrack(circuit);
-  const built = buildCircuit(track);
-  for (const mesh of [built.solid, built.slab, built.shadow, buildCar()]) {
+test('the network meshes are well formed for 16-bit WebGL buffers', () => {
+  const built = buildNetwork(network);
+  for (const mesh of [built.solid, built.slab, built.overlay, buildPacket()]) {
     const vertices = mesh.positions.length / 3;
     assert.equal(mesh.normals.length, vertices * 3);
     assert.equal(mesh.colors.length, vertices * 4);
@@ -59,9 +65,16 @@ test('the meshes are well formed for 16-bit WebGL buffers', () => {
     assert.ok(Math.max(...mesh.indices) < vertices);
     assert.ok(mesh.positions.every(Number.isFinite));
   }
-  // The slab reaches past every point of the track.
+  // The tallest node reaches its height; the slab reaches past every node.
+  const heights = Array.from(built.solid.positions).filter((_, i) => i % 3 === 1);
+  assert.ok(Math.abs(Math.max(...heights) - 22.05) < 1e-6);
   const slabX = Math.max(...Array.from(built.slab.positions).filter((_, i) => i % 3 === 0));
-  assert.ok(slabX > Math.max(...track.points.map(p => p[0])) + built.halfWidth);
+  assert.ok(slabX > 200 - 118 + 10);
+  assert.deepEqual(built.centre, [118, 149]);
+});
+
+test('the trail fades in toward the packet', () => {
+  const track = sampleTrack(routePath(network), 200, networkCentre(network));
   const trail = buildTrail(track, 0, 50, 5, 10);
   assert.equal(trail.count, 22);
   assert.equal(trail.colors[3], 0);

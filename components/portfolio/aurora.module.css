@@ -1,7 +1,6 @@
-/* The canvas behind the glass: a bright white room washed with slow, drifting
-   pools of coral, violet and teal light. Glass only reads as glass when something with
-   colour sits behind it, and this is that something. Pure gradients animated
-   with transforms, so it costs almost nothing to draw. */
+/* The terminal behind everything: a near-black screen with a faint grid,
+   two dim pools of phosphor light that drift slowly, scanlines and a vignette.
+   Pure gradients animated with transforms, so it costs almost nothing to draw. */
 
 .aurora {
   position: fixed;
@@ -10,8 +9,9 @@
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(120% 70% at 50% -10%, #ffffff 0%, #f6f4f1 58%),
-    #f6f4f1;
+    linear-gradient(#39ff880a 1px, transparent 1px) 0 0 / 100% 32px,
+    linear-gradient(90deg, #39ff880a 1px, transparent 1px) 0 0 / 32px 100%,
+    #070a09;
 }
 
 /* Scrolling shifts the light a little, so each chapter sits in its own glow. */
@@ -29,62 +29,48 @@
 }
 
 .shift i:nth-child(1) {
-  width: 64vmax; height: 64vmax; left: -16vmax; top: -8vmax;
-  background: radial-gradient(closest-side, #ff7a5c80, #ff7a5c29 45%, #ff624800);
+  top: 4%; left: -6%; width: 60vw; height: 60vw;
+  background: radial-gradient(circle, #39ff881f 0%, #39ff8800 65%);
   animation: driftA 38s ease-in-out infinite alternate;
 }
-
 .shift i:nth-child(2) {
-  width: 58vmax; height: 58vmax; right: -20vmax; top: 18vh;
-  background: radial-gradient(closest-side, #8b6cff66, #8b6cff1f 48%, #7c5cff00);
+  top: 30%; right: -12%; width: 55vw; height: 55vw;
+  background: radial-gradient(circle, #5ad7ff14 0%, #5ad7ff00 65%);
   animation: driftB 44s ease-in-out infinite alternate;
 }
-
 .shift i:nth-child(3) {
-  width: 52vmax; height: 52vmax; left: 6vw; bottom: -18vmax;
-  background: radial-gradient(closest-side, #22c8b352, #22c8b317 50%, #22c8b300);
+  top: 62%; left: 10%; width: 50vw; height: 50vw;
+  background: radial-gradient(circle, #39ff8814 0%, #39ff8800 65%);
   animation: driftC 52s ease-in-out infinite alternate;
 }
-
 .shift i:nth-child(4) {
-  width: 30vmax; height: 30vmax; right: 18vw; bottom: 8vh;
-  background: radial-gradient(closest-side, #ffb3664d, #ffb36600);
+  top: 88%; right: 6%; width: 45vw; height: 45vw;
+  background: radial-gradient(circle, #ffb5470d 0%, #ffb54700 65%);
   animation: driftB 36s -12s ease-in-out infinite alternate-reverse;
 }
 
-/* Film grain keeps the gradients from banding; a soft white haze frames the room. */
+/* Vignette: the screen darkens toward its edges like a tube. */
 .aurora::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(130% 90% at 50% 40%, transparent 60%, #ffffff8c 100%);
+  z-index: 1;
+  background: radial-gradient(130% 90% at 50% 40%, #00000000 55%, #000000b3 100%);
 }
 
+/* Scanlines: fine horizontal lines over everything behind the content. */
 .aurora::after {
   content: '';
   position: absolute;
   inset: 0;
-  opacity: .05;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 2;
+  background: repeating-linear-gradient(180deg, #ffffff06 0 1px, #00000000 1px 3px);
 }
 
-@keyframes driftA {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(14vw, 10vh, 0) scale(1.12); }
-}
+@keyframes driftA { to { transform: translate3d(8vw, 6vh, 0) scale(1.08); } }
+@keyframes driftB { to { transform: translate3d(-7vw, 8vh, 0) scale(.94); } }
+@keyframes driftC { to { transform: translate3d(6vw, -6vh, 0) scale(1.06); } }
 
-@keyframes driftB {
-  from { transform: translate3d(0, 0, 0) scale(1.05); }
-  to { transform: translate3d(-12vw, 14vh, 0) scale(.92); }
-}
-
-@keyframes driftC {
-  from { transform: translate3d(0, 0, 0) scale(.95); }
-  to { transform: translate3d(16vw, -12vh, 0) scale(1.1); }
-}
-
-/* The drift follows the site's motion setting, and stops for reduced motion. */
 :global([data-motion=paused]) .shift i { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -95,7 +81,7 @@
   .aurora { display: none; }
 }
 
-/* Less to see through means less behind it, too: the colour stays, faintly. */
+/* Less to see through means less behind it, too: the glow and lines step back. */
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .aurora { opacity: .4; }
+  .shift, .aurora::after { display: none; }
 }

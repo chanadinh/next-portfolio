@@ -44,8 +44,32 @@
 .stateCode{font-size:clamp(54px,14vw,160px)}
 .gameStage{position:relative;isolation:isolate;color:var(--ink)}
 
-/* Liquid glass shell: work surfaces are solid cards; glass is kept for the header and footer. */
-.paper{--paper:#fffffff7;background:#fffffff7;border-top:0;border-radius:26px;box-shadow:0 0 0 1px #1a1d2a14,0 1px 2px #1a1d2a0a,0 24px 48px -30px #2b1f4a33}
-.button{border-radius:999px;background:linear-gradient(180deg,#ff8063,#f24a2f);box-shadow:inset 0 1px 0 #ffffff66,0 12px 26px -12px #ff6248b3}.button:hover{background:linear-gradient(180deg,#ff917a,#ff5a3f)}.secondary{border-radius:999px}
-.field input{border-radius:12px}
-@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.footer{background:#fff;box-shadow:0 0 0 1px #14152059}.footer a{background:#fff;box-shadow:inset 0 0 0 1px #14152059}.paper{box-shadow:0 0 0 1px #14152047,0 24px 48px -30px #2b1f4a33}}
+/* Terminal shell: the same dark screen as the homepage. Work surfaces are solid
+   panes with a green rule; buttons and fields are squared off like a console. */
+.shell{--ink:#e2fbe9;--paper:#0b110e;--muted:#809e8a;--red:#39ff88;--line:#1d2c24;background:#070a09;color:#e2fbe9;font-family:var(--font-display),ui-monospace,SFMono-Regular,Menlo,monospace}
+.skipLink{background:#39ff88;color:#04140a}
+.eyebrow::before{content:'$ ';color:#39ff88}
+.intro h1,.state h1{font-weight:700;letter-spacing:-.035em}
+.description{color:#b0cdb9}
+.paper{--paper:#0b110e;--line:#1d2c24;--muted:#809e8a;background:#0b110e;color:#e2fbe9;border:1px solid #1d2c24;border-top:2px solid #39ff88;border-radius:8px;box-shadow:0 24px 48px -30px #000}
+.paper h2,.paper h3,.paper legend{font-weight:700;letter-spacing:-.02em}
+.paper input,.paper textarea,.paper select{color:#e2fbe9;accent-color:#39ff88}
+.paper input:focus-visible,.paper textarea:focus-visible,.paper select:focus-visible{outline-color:#39ff88}
+.tabs button{color:#809e8a}.tabs button:hover{background:#101914;color:#e2fbe9}.tabs button[aria-pressed=true]{color:#5cff9d;border-color:#39ff88;background:#0f2418}
+.button{border-radius:4px;background:#39ff88;color:#04140a;box-shadow:0 0 18px -6px #39ff88}.button:hover{background:#5cff9d}
+.secondary{border-radius:4px;border-color:#2c4637}.secondary:hover,.paper .secondary:hover{background:#0f2418;border-color:#39ff88}
+.field input{border-radius:4px;background:#070a09;border-color:#2c4637;color:#e2fbe9}
+.help{color:#809e8a}
+.error{background:#2a0f0d;color:#ff9b94;border-color:#ff5f56}.success{background:#0f2418;color:#8dffb9;border-color:#39ff88}
+.stateCode{color:#39ff88;text-shadow:0 0 30px #39ff8866}
+.details{color:#809e8a}
+.footer{border-radius:6px;color:#809e8a;background:#0b110ee6;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px #1d2c24,0 18px 40px -26px #000}
+.footer a{border-radius:4px;color:#e2fbe9;background:#101914;box-shadow:inset 0 0 0 1px #2c4637}.footer a:hover{box-shadow:inset 0 0 0 1px #39ff88;color:#5cff9d}
+.calculator{background:#070a09;border-color:#2c4637;color:#e2fbe9;border-radius:4px}
+.exampleGrid button{background:#101914;border-color:#1d2c24;color:#e2fbe9;border-radius:4px}.exampleGrid button:hover{border-color:#39ff88}.exampleGrid small{color:#809e8a}
+.weather p{color:#b0cdb9}.weatherSymbol{border-color:#1d2c24;border-radius:4px;background:repeating-linear-gradient(0deg,transparent,transparent 39px,#1d2c24 39px,#1d2c24 40px)}.weatherSymbol svg{color:#39ff88}
+.gameBar span{color:#809e8a}
+.inlineLoading{color:#809e8a}.inlineLoading::before{background:#39ff88}
+@media(max-width:640px){.footer{border-radius:6px}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.shell{--muted:#b0cdb9}.footer{background:#0b110e;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 1px #4f7a60}.footer a,.paper{box-shadow:0 0 0 1px #4f7a60}.description{color:#d2ecd9}}
+@media(forced-colors:active){.paper,.footer{border:1px solid CanvasText}}

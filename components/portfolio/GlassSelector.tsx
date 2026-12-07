@@ -13,13 +13,13 @@ type Box = { x: number; y: number; width: number; height: number; track: number;
 const REACH_LEFT = 16;
 const REACH_Y = 10;
 const TRIM_RIGHT = 4;
-const LENS = { radius: 22, bevel: 12, shift: 10, chroma: 0.08 };
+const LENS = { radius: 6, bevel: 6, shift: 5, chroma: 0.04 };
 // On phones the options sit in two columns with no gutter to borrow: the lens
 // barely leaves the column, covers the whole option (its underline too, so the
 // rim never bends it), and has a thinner rim so the number and the arrow stay
 // on the flat glass. Matches the stylesheet's two-column breakpoint.
 const COMPACT = '(max-width: 680px)';
-const COMPACT_LENS = { reachLeft: 8, reachY: 8, trimRight: 0, bevel: 8, shift: 8 };
+const COMPACT_LENS = { reachLeft: 8, reachY: 8, trimRight: 0, bevel: 5, shift: 4 };
 
 /**
  * The selection indicator for the skill disciplines: a glass lens that springs
